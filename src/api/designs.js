@@ -38,3 +38,28 @@ export async function getDesign({ designId, key }) {
   const response = await fetch(url);
   return handleResponse(response);
 }
+
+export async function submitDesignJob({ designId, key, payload = {} }) {
+  const response = await fetch(`${API_BASE_URL}/designs/${designId}/jobs`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      key,
+      payload,
+    }),
+  });
+
+  return handleResponse(response);
+}
+
+export async function getJobStatus({ jobId }) {
+  const response = await fetch(`${API_BASE_URL}/jobs/${jobId}`);
+  return handleResponse(response);
+}
+
+export async function getJobResult({ jobId }) {
+  const response = await fetch(`${API_BASE_URL}/jobs/${jobId}/result`);
+  return handleResponse(response);
+}
