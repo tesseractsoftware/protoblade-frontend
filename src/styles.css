@@ -98,3 +98,22 @@ pre {
   border-radius: 8px;
   padding: 0.8rem;
 }
+
+.jobs-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.job-row {
+  line-height: 1.35;
+}
+
+.job-error {
+  color: #991b1b;
+}
+
+.job-result-block {
+  margin-top: 0.75rem;
+}

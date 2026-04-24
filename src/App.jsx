@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   createDesign,
   getDesign,
+  getDesignJobs,
   getJobResult,
   getJobStatus,
   submitDesignJob,
@@ -17,13 +18,14 @@ function App() {
   const [ttlHours, setTtlHours] = useState(24);
   const [currentDesign, setCurrentDesign] = useState(null);
   const [designData, setDesignData] = useState(null);
-  const [jobData, setJobData] = useState(null);
-  const [jobStatus, setJobStatus] = useState(null);
-  const [jobResult, setJobResult] = useState(null);
-  const [monitoredJobId, setMonitoredJobId] = useState(null);
+  const [jobs, setJobs] = useState([]);
+  const [jobResults, setJobResults] = useState({});
+  const [latestJobId, setLatestJobId] = useState(null);
+  const [monitoringEnabled, setMonitoringEnabled] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const statusByJobIdRef = useRef({});
 
   useEffect(() => {
     const savedDesign = getCurrentDesign();
@@ -39,12 +41,64 @@ function App() {
     return new Date(currentDesign.expiresAt).getTime() < Date.now();
   }, [currentDesign]);
 
-  const isTerminalJobStatus = useMemo(() => {
-    if (!jobStatus) {
-      return false;
+  const activeJobs = useMemo(
+    () =>
+      jobs.filter((job) => {
+        const status = (job.status || "unknown").toLowerCase();
+        return status === "queued" || status === "running";
+      }),
+    [jobs],
+  );
+
+  const latestJob = useMemo(
+    () => jobs.find((job) => (job.job_id || job.id) === latestJobId) || null,
+    [jobs, latestJobId],
+  );
+
+  function upsertJob(nextJob) {
+    const nextJobId = nextJob.job_id || nextJob.id;
+    if (!nextJobId) {
+      return;
     }
-    return ["succeeded", "failed", "cancelled"].includes(jobStatus.toLowerCase());
-  }, [jobStatus]);
+
+    const nextStatus = (nextJob.status || "unknown").toLowerCase();
+    statusByJobIdRef.current[nextJobId] = nextStatus;
+
+    setJobs((prevJobs) => {
+      const idx = prevJobs.findIndex((job) => (job.job_id || job.id) === nextJobId);
+      if (idx === -1) {
+        return [nextJob, ...prevJobs];
+      }
+      const updated = [...prevJobs];
+      updated[idx] = { ...prevJobs[idx], ...nextJob };
+      return updated;
+    });
+  }
+
+  function resetJobState() {
+    setJobs([]);
+    setJobResults({});
+    setLatestJobId(null);
+    setMonitoringEnabled(false);
+    statusByJobIdRef.current = {};
+  }
+
+  function handleDesignExpired() {
+    clearCurrentDesign();
+    setCurrentDesign(null);
+    setDesignData(null);
+    resetJobState();
+    setError("Saved design expired. Local record cleared. Create a new design.");
+  }
+
+  async function fetchAndStoreJobResult(jobId) {
+    if (!jobId || jobResults[jobId]) {
+      return;
+    }
+
+    const result = await getJobResult({ jobId });
+    setJobResults((prev) => ({ ...prev, [jobId]: result }));
+  }
 
   async function onCreateDesign(event) {
     event.preventDefault();
@@ -52,10 +106,7 @@ function App() {
     setMessage("");
     setLoading(true);
     setDesignData(null);
-    setJobData(null);
-    setJobStatus(null);
-    setJobResult(null);
-    setMonitoredJobId(null);
+    resetJobState();
 
     try {
       const created = await createDesign({
@@ -95,21 +146,11 @@ function App() {
         key: currentDesign.viewKey || currentDesign.editKey,
       });
       setDesignData(design);
-      setJobData(null);
-      setJobStatus(null);
-      setJobResult(null);
-      setMonitoredJobId(null);
+      resetJobState();
       setMessage("Loaded saved design from backend.");
     } catch (err) {
       if (err.status === 410) {
-        clearCurrentDesign();
-        setCurrentDesign(null);
-        setDesignData(null);
-        setJobData(null);
-        setJobStatus(null);
-        setJobResult(null);
-        setMonitoredJobId(null);
-        setError("Saved design expired. Local record cleared. Create a new design.");
+        handleDesignExpired();
       } else {
         setError(err.message || "Failed to load saved design.");
       }
@@ -122,10 +163,7 @@ function App() {
     clearCurrentDesign();
     setCurrentDesign(null);
     setDesignData(null);
-    setJobData(null);
-    setJobStatus(null);
-    setJobResult(null);
-    setMonitoredJobId(null);
+    resetJobState();
     setMessage("Saved design cleared from this browser.");
     setError("");
   }
@@ -138,8 +176,6 @@ function App() {
     setError("");
     setMessage("");
     setLoading(true);
-    setJobResult(null);
-    setMonitoredJobId(null);
 
     try {
       const job = await submitDesignJob({
@@ -149,22 +185,14 @@ function App() {
           run_name: "frontend-mvp-job",
         },
       });
-      setJobData(job);
       const nextJobId = job.job_id || job.id;
-      const nextStatus = job.status || "queued";
-      setJobStatus(nextStatus);
-      setMonitoredJobId(nextJobId || null);
+      upsertJob(job);
+      setLatestJobId(nextJobId || null);
+      setMonitoringEnabled(true);
       setMessage(`Submitted compute job${nextJobId ? ` (${nextJobId})` : ""}.`);
     } catch (err) {
       if (err.status === 410) {
-        clearCurrentDesign();
-        setCurrentDesign(null);
-        setDesignData(null);
-        setJobData(null);
-        setJobStatus(null);
-        setJobResult(null);
-        setMonitoredJobId(null);
-        setError("Saved design expired. Local record cleared. Create a new design.");
+        handleDesignExpired();
       } else {
         setError(err.message || "Failed to submit job.");
       }
@@ -173,48 +201,116 @@ function App() {
     }
   }
 
+  async function onLoadJobHistory() {
+    if (!currentDesign) {
+      return;
+    }
+
+    setError("");
+    setMessage("");
+    setLoading(true);
+
+    try {
+      const response = await getDesignJobs({
+        designId: currentDesign.designId,
+        key: currentDesign.viewKey || currentDesign.editKey,
+      });
+      const history = response.jobs || [];
+      setJobs(history);
+
+      const nextStatusMap = {};
+      history.forEach((job) => {
+        const jobId = job.job_id || job.id;
+        if (jobId) {
+          nextStatusMap[jobId] = (job.status || "unknown").toLowerCase();
+        }
+      });
+      statusByJobIdRef.current = nextStatusMap;
+
+      if (history.length > 0) {
+        setLatestJobId(history[0].job_id || history[0].id || null);
+      } else {
+        setLatestJobId(null);
+      }
+
+      const succeededJobs = history.filter(
+        (job) => (job.status || "").toLowerCase() === "succeeded",
+      );
+      await Promise.all(
+        succeededJobs.map((job) => fetchAndStoreJobResult(job.job_id || job.id)),
+      );
+
+      const hasActiveJobs = history.some((job) => {
+        const status = (job.status || "unknown").toLowerCase();
+        return status === "queued" || status === "running";
+      });
+      setMonitoringEnabled(hasActiveJobs);
+
+      setMessage(`Loaded ${history.length} jobs from backend history.`);
+    } catch (err) {
+      if (err.status === 410) {
+        handleDesignExpired();
+      } else if (err.status === 403) {
+        setError("Key mismatch. The saved key cannot access this design.");
+      } else if (err.status === 404) {
+        setError("Design not found on backend. It may have been removed.");
+      } else {
+        setError(err.message || "Failed to load job history.");
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
   useEffect(() => {
-    if (!monitoredJobId || isTerminalJobStatus) {
+    if (!monitoringEnabled || activeJobs.length === 0) {
       return undefined;
     }
 
     let cancelled = false;
-    let timeoutId;
-    let previousStatus = jobStatus;
+    let intervalId;
 
-    const poll = async () => {
+    const pollActiveJobs = async () => {
       try {
-        const statusResponse = await getJobStatus({ jobId: monitoredJobId });
-        if (cancelled) {
-          return;
-        }
-
-        setJobData((prev) => ({ ...(prev || {}), ...statusResponse }));
-
-        const nextStatus = statusResponse.status || "unknown";
-        setJobStatus(nextStatus);
-
-        if (previousStatus !== nextStatus) {
-          previousStatus = nextStatus;
-          setMessage(`Job ${monitoredJobId} status: ${nextStatus}`);
-        }
-
-        const terminal = ["succeeded", "failed", "cancelled"].includes(
-          nextStatus.toLowerCase(),
+        const snapshots = await Promise.all(
+          activeJobs.map(async (job) => {
+            const jobId = job.job_id || job.id;
+            const statusResponse = await getJobStatus({ jobId });
+            return { jobId, statusResponse };
+          }),
         );
 
-        if (terminal) {
-          if (nextStatus.toLowerCase() === "succeeded") {
-            const result = await getJobResult({ jobId: monitoredJobId });
-            if (!cancelled) {
-              setJobResult(result);
-              setMessage(`Job ${monitoredJobId} completed successfully.`);
+        for (const snapshot of snapshots) {
+          if (cancelled) {
+            return;
+          }
+
+          const { jobId, statusResponse } = snapshot;
+          const nextStatus = (statusResponse.status || "unknown").toLowerCase();
+          const previousStatus = statusByJobIdRef.current[jobId];
+
+          upsertJob(statusResponse);
+
+          if (previousStatus !== nextStatus) {
+            statusByJobIdRef.current[jobId] = nextStatus;
+            setLatestJobId(jobId);
+            setMessage(`Job ${jobId} status: ${nextStatus}`);
+          }
+
+          if (nextStatus === "succeeded" && !jobResults[jobId]) {
+            try {
+              const result = await getJobResult({ jobId });
+              if (!cancelled) {
+                setJobResults((prev) => ({ ...prev, [jobId]: result }));
+                setMessage(`Job ${jobId} completed successfully.`);
+              }
+            } catch (err) {
+              if (!cancelled) {
+                setError(err.message || `Failed to fetch result for job ${jobId}.`);
+              }
             }
           }
-          return;
         }
-
-        timeoutId = window.setTimeout(poll, 2000);
       } catch (err) {
         if (!cancelled) {
           setError(err.message || "Failed to poll job status.");
@@ -222,13 +318,14 @@ function App() {
       }
     };
 
-    timeoutId = window.setTimeout(poll, 2000);
+    intervalId = window.setInterval(pollActiveJobs, 2000);
+    pollActiveJobs();
 
     return () => {
       cancelled = true;
-      window.clearTimeout(timeoutId);
+      window.clearInterval(intervalId);
     };
-  }, [isTerminalJobStatus, jobStatus, monitoredJobId]);
+  }, [activeJobs, jobResults, monitoringEnabled]);
 
   return (
     <main className="app">
@@ -284,6 +381,9 @@ function App() {
               <button onClick={onLoadSavedDesign} disabled={loading || isExpired}>
                 Load Saved Design
               </button>
+              <button onClick={onLoadJobHistory} disabled={loading || isExpired}>
+                Load Job History
+              </button>
               <button onClick={onSubmitJob} disabled={loading || isExpired}>
                 Submit Job
               </button>
@@ -305,20 +405,44 @@ function App() {
         </section>
       ) : null}
 
-      {jobData ? (
+      {latestJob ? (
         <section className="card">
-          <h2>Job Response</h2>
+          <h2>Latest Job</h2>
           <p>
-            <strong>live status:</strong> {jobStatus || "unknown"}
+            <strong>live status:</strong> {latestJob.status || "unknown"}
           </p>
-          <pre>{JSON.stringify(jobData, null, 2)}</pre>
+          <pre>{JSON.stringify(latestJob, null, 2)}</pre>
         </section>
       ) : null}
 
-      {jobResult ? (
+      {jobs.length > 0 ? (
         <section className="card">
-          <h2>Job Result</h2>
-          <pre>{JSON.stringify(jobResult, null, 2)}</pre>
+          <h2>Job History</h2>
+          <ul className="jobs-list">
+            {jobs.map((job) => {
+              const jobId = job.job_id || job.id;
+              return (
+                <li key={jobId} className="job-row">
+                  <strong>{jobId}</strong> - {job.status || "unknown"}
+                  {job.error ? <span className="job-error"> (error: {job.error})</span> : null}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
+      {Object.keys(jobResults).length > 0 ? (
+        <section className="card">
+          <h2>Job Results</h2>
+          {Object.entries(jobResults).map(([jobId, result]) => (
+            <div key={jobId} className="job-result-block">
+              <p>
+                <strong>{jobId}</strong>
+              </p>
+              <pre>{JSON.stringify(result, null, 2)}</pre>
+            </div>
+          ))}
         </section>
       ) : null}
     </main>
