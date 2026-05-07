@@ -182,7 +182,60 @@ function App() {
         designId: currentDesign.designId,
         key: currentDesign.editKey,
         payload: {
-          run_name: "frontend-mvp-job",
+          inlet: {
+            Po: 1e5,
+            To: 300.0,
+            cp: 1005.0,
+            gamma: 1.4,
+          },
+          Re_surf: 4e5,
+          mean_line: {
+            type: "turbine_cascade",
+            span: [0.01, 0.011],
+            Alpha: [40.0, -65.0],
+            Ma2: 0.6,
+            Yh: 0.029,
+            htr: 0.99,
+          },
+          annulus: {
+            AR_gap: [1.0, 1.0],
+            AR_chord: 2.0,
+          },
+          blades: [
+            {
+              spf: 0.5,
+              thick: [0.05, 0.12, 0.3, 0.0, 0.03, 0.18],
+              camber: [10.0, -2.0, 0.0],
+            },
+          ],
+          mesh: {
+            type: "h",
+            AR_cusp: 2.0,
+            ni_cusp: 5,
+            yplus: 30.0,
+            resolution_factor: 0.5,
+          },
+          nblade: [
+            {
+              Co: 0.7,
+            },
+          ],
+          solver: {
+            type: "ember",
+            n_step: 2000,
+            n_step_avg: 500,
+          },
+          post_process: [
+            {
+              type: "sections",
+            },
+            {
+              type: "contour",
+              coord: "spf",
+              value: 0.5,
+              variable: "Ma_rel",
+            },
+          ],
         },
       });
       const nextJobId = job.job_id || job.id;
