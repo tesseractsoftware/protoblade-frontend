@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protoblade Frontend Specification</title>
+    <style>
+      :root {
+        color: #172033;
+        background: #f5f7fb;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        line-height: 1.55;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 40px 20px 72px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.15;
+        margin: 0 0 12px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 4rem);
+        letter-spacing: -0.04em;
+      }
+
+      h2 {
+        font-size: 1.6rem;
+        margin-top: 0;
+      }
+
+      h3 {
+        font-size: 1.05rem;
+      }
+
+      p {
+        margin: 0 0 14px;
+      }
+
+      ul,
+      ol {
+        margin: 0;
+        padding-left: 1.25rem;
+      }
+
+      li + li {
+        margin-top: 0.4rem;
+      }
+
+      code {
+        background: #eef2ff;
+        border-radius: 6px;
+        color: #3730a3;
+        padding: 0.08rem 0.28rem;
+      }
+
+      .hero {
+        background:
+          radial-gradient(circle at top right, rgba(37, 99, 235, 0.16), transparent 38%),
+          #ffffff;
+        border: 1px solid #dde5f3;
+        border-radius: 28px;
+        box-shadow: 0 24px 70px rgba(30, 41, 59, 0.08);
+        padding: clamp(28px, 5vw, 56px);
+      }
+
+      .eyebrow {
+        color: #2563eb;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+      }
+
+      .lead {
+        color: #4b5563;
+        font-size: 1.15rem;
+        max-width: 780px;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .pill {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 999px;
+        color: #1d4ed8;
+        font-size: 0.88rem;
+        font-weight: 700;
+        padding: 7px 12px;
+      }
+
+      .section {
+        background: #ffffff;
+        border: 1px solid #dde5f3;
+        border-radius: 22px;
+        margin-top: 22px;
+        padding: 26px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .callout {
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .warning {
+        background: #fff7ed;
+        border-color: #fed7aa;
+      }
+
+      table {
+        border-collapse: collapse;
+        margin-top: 12px;
+        width: 100%;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid #e2e8f0;
+        padding: 12px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: #475569;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .flow {
+        counter-reset: flow-step;
+        display: grid;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .flow-item {
+        align-items: flex-start;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        display: grid;
+        gap: 12px;
+        grid-template-columns: auto 1fr;
+        padding: 14px;
+      }
+
+      .flow-item::before {
+        align-items: center;
+        background: #2563eb;
+        border-radius: 999px;
+        color: #ffffff;
+        content: counter(flow-step);
+        counter-increment: flow-step;
+        display: inline-flex;
+        font-weight: 800;
+        height: 30px;
+        justify-content: center;
+        width: 30px;
+      }
+
+      .wireframe {
+        background: #111827;
+        border-radius: 18px;
+        color: #e5e7eb;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        padding: 18px;
+        white-space: pre;
+      }
+
+      .mock-browser {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 18px;
+        overflow: hidden;
+      }
+
+      .mock-topbar {
+        align-items: center;
+        background: #e2e8f0;
+        display: flex;
+        gap: 7px;
+        padding: 10px 14px;
+      }
+
+      .dot {
+        background: #94a3b8;
+        border-radius: 999px;
+        height: 10px;
+        width: 10px;
+      }
+
+      .mock-page {
+        display: grid;
+        gap: 14px;
+        padding: 18px;
+      }
+
+      .mock-row {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mock-block {
+        background: #ffffff;
+        border: 1px solid #dbe3ef;
+        border-radius: 14px;
+        min-height: 72px;
+        padding: 14px;
+      }
+
+      .mock-title {
+        background: #2563eb;
+        border-radius: 999px;
+        height: 12px;
+        margin-bottom: 10px;
+        max-width: 180px;
+      }
+
+      .mock-line {
+        background: #cbd5e1;
+        border-radius: 999px;
+        height: 10px;
+        margin-top: 8px;
+      }
+
+      .mock-line.short {
+        width: 55%;
+      }
+
+      .mock-button {
+        background: #2563eb;
+        border-radius: 10px;
+        color: #ffffff;
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        margin-top: 12px;
+        padding: 7px 10px;
+      }
+
+      .footer-note {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-top: 18px;
+      }
+
+      @media (max-width: 760px) {
+        .grid.two,
+        .grid.three,
+        .mock-row {
+          grid-template-columns: 1fr;
+        }
+
+        .section {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Frontend specification</p>
+        <h1>Protoblade Frontend Next Steps</h1>
+        <p class="lead">
+          This document translates the rough prototype into a shareable product and implementation brief
+          for a frontend engineer. The goal is to keep the app lightweight, preserve the no-login design
+          flow, and give users a clearer path from project overview to design submission to computed data.
+        </p>
+        <div class="meta">
+          <span class="pill">React + Vite prototype</span>
+          <span class="pill">FastAPI backend integration</span>
+          <span class="pill">No account required</span>
+          <span class="pill">Local browser persistence</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Current Prototype Summary</h2>
+        <div class="grid two">
+          <div class="card">
+            <h3>What works today</h3>
+            <ul>
+              <li>Create a design by name and TTL through <code>POST /designs</code>.</li>
+              <li>Save returned <code>designId</code>, <code>editKey</code>, <code>viewKey</code>, and expiry in <code>localStorage</code>.</li>
+              <li>Reload a saved design with <code>GET /designs/{design_id}?key=...</code>.</li>
+              <li>Submit a hard-coded job payload, poll job status, and fetch result JSON.</li>
+              <li>Clear local state when the backend reports an expired design.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What needs productization</h3>
+            <ul>
+              <li>Replace the one-page starter UI with clear routes for landing, design, and job/data review.</li>
+              <li>Replace the hard-coded job payload with structured design inputs supplied separately.</li>
+              <li>Make saved designs and submitted jobs understandable to a returning user on the same browser.</li>
+              <li>Show useful computed outputs, including 1D metrics and 2D plots, instead of raw JSON.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>How The Site Should Work</h2>
+        <div class="flow">
+          <div class="flow-item">
+            <div>
+              <h3>User arrives on landing page</h3>
+              <p>
+                The landing page explains Protoblade, describes the backends being used, and gives the
+                primary call to action: start or resume a design.
+              </p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div>
+              <h3>Browser creates or resumes local identity</h3>
+              <p>
+                The app should not require login. It should use browser storage to remember active designs,
+                job IDs, access keys, UI preferences, and draft inputs for this browser.
+              </p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div>
+              <h3>User builds a design</h3>
+              <p>
+                The design page supports guided mode for step-by-step input and standard mode for editing
+                all inputs in a single structured table.
+              </p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div>
+              <h3>User saves or submits</h3>
+              <p>
+                Save should persist the design draft and backend keys. Submit should send the complete
+                design payload to the backend, create a job, and store the returned job reference locally.
+              </p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div>
+              <h3>User reviews computed data</h3>
+              <p>
+                The job/data page shows job status, input summaries, output summaries, and required plots.
+                Polling should continue for active jobs while the page is open.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Local Storage And Cookies</h2>
+        <div class="grid two">
+          <div class="callout">
+            <h3>Recommended approach</h3>
+            <p>
+              Use <code>localStorage</code> for non-secret, browser-scoped state that lets a user return to
+              their designs without logging in. Keep the existing concept of backend-issued keys and expiry.
+            </p>
+            <ul>
+              <li><code>protoblade.currentDesignId</code>: last active design ID.</li>
+              <li><code>protoblade.designs</code>: list of locally known designs with name, IDs, keys, timestamps, and expiry.</li>
+              <li><code>protoblade.drafts.{designId}</code>: unsent or partially completed input payload.</li>
+              <li><code>protoblade.jobs.{designId}</code>: submitted job IDs and last known statuses.</li>
+              <li><code>protoblade.ui</code>: selected design mode, dismissed notices, and last selected template.</li>
+            </ul>
+          </div>
+          <div class="callout warning">
+            <h3>Cookie guidance</h3>
+            <p>
+              Cookies are optional unless the backend needs a browser token for rate limiting, anonymous
+              session continuity, or future server-side analytics. If used, keep them anonymous and avoid
+              storing design payloads in cookies because cookie size is limited and cookies are sent with
+              every request.
+            </p>
+            <ul>
+              <li>Prefer a short anonymous client ID cookie such as <code>pb_client_id</code>.</li>
+              <li>Do not store personal data, large payloads, or computed results in cookies.</li>
+              <li>Expose a clear "clear local data" action for privacy and debugging.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Page Map</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th>Route</th>
+              <th>Purpose</th>
+              <th>Primary actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Landing</td>
+              <td><code>/</code></td>
+              <td>Introduce Protoblade, explain backend workflow, and direct users into design creation.</td>
+              <td>Start design, resume saved design, view examples, view nomenclature.</td>
+            </tr>
+            <tr>
+              <td>Nomenclature</td>
+              <td><code>/nomenclature</code></td>
+              <td>Explain the engineering terms, symbols, and geometry concepts used throughout the design workflow.</td>
+              <td>Browse figures, understand symbols, return to design.</td>
+            </tr>
+            <tr>
+              <td>Main Design</td>
+              <td><code>/design</code> or <code>/design/:designId</code></td>
+              <td>Collect, validate, save, and submit design inputs.</td>
+              <td>Select backend, switch mode, load template, save design, submit design.</td>
+            </tr>
+            <tr>
+              <td>Job/Data</td>
+              <td><code>/jobs/:jobId</code> or <code>/design/:designId/jobs/:jobId</code></td>
+              <td>Track job status and display computed inputs, outputs, and plots.</td>
+              <td>Refresh status, view plots, download/export data, export to CAD, return to design.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Global Layout Requirements</h2>
+        <div class="grid two">
+          <div class="card">
+            <h3>Contact us</h3>
+            <p>
+              Every page should include a visible "Contact us" option. It can be placed in the primary
+              header/navigation or in a consistent utility area, but it should not only appear on the
+              landing page.
+            </p>
+            <ul>
+              <li>Use a simple link or button label: <strong>Contact us</strong>.</li>
+              <li>Destination can initially be a mailto link, contact form route, or placeholder agreed with the product owner.</li>
+              <li>Keep it accessible from landing, nomenclature, design, and job/data pages, including while a job is running.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Footer credit</h3>
+            <p>
+              Every page should include a footer that credits the builder with the text
+              <strong>Built by Tesseract Software</strong>. The footer should be understated, consistent,
+              and present across the whole app.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Landing Page Requirements</h2>
+        <div class="grid two">
+          <div class="card">
+            <h3>Content</h3>
+            <ul>
+              <li>Short overview of what Protoblade does and who it is for.</li>
+              <li>Explanation of the backends used: design persistence, job submission, compute status, and result retrieval.</li>
+              <li>Primary "Start Designing" button that takes the user to the design page.</li>
+              <li>Secondary "Resume Previous Design" path if local data exists.</li>
+              <li>Link to the nomenclature page for users who need definitions, diagrams, or geometry references.</li>
+              <li>Space for the custom loading widget during backend warm-up, route transitions, or design/job creation.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Interaction notes</h3>
+            <ul>
+              <li>Detect saved local designs on load and show a small resume card.</li>
+              <li>Keep the page concise, with enough technical detail for confidence but not enough to slow entry.</li>
+              <li>Use the custom loading widget consistently instead of generic button text like "Working...".</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Nomenclature Page Requirements</h2>
+        <div class="grid two">
+          <div class="card">
+            <h3>Purpose</h3>
+            <p>
+              Add a dedicated page for terminology, symbols, and geometry concepts used by Protoblade.
+              This should help users understand the design inputs before or during form completion.
+            </p>
+            <ul>
+              <li>Use clear headings for major concept groups, such as stage geometry, blade geometry, flow quantities, mesh, and solver terms.</li>
+              <li>Include concise descriptions alongside symbols and units where relevant.</li>
+              <li>Link back to the design page so users can quickly return to their current design.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Figures</h3>
+            <p>
+              The page should be figure-heavy. It should provide space for many diagrams, annotated images,
+              and supporting captions without feeling like a dense glossary.
+            </p>
+            <ul>
+              <li>Support reusable figure blocks with image, title, caption, and optional symbol callouts.</li>
+              <li>Plan for responsive layouts so figures remain readable on smaller screens.</li>
+              <li>Use placeholder figure areas until final diagrams are supplied.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Main Design Page Requirements</h2>
+        <div class="grid two">
+          <div class="card">
+            <h3>Guided / wizard mode</h3>
+            <ul>
+              <li>Walk the user through input groups one step at a time.</li>
+              <li>Show progress, validation, next/back controls, and a final review step.</li>
+              <li>Autosave drafts locally after each step.</li>
+              <li>Allow template/example selection before or during the wizard.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Standard mode</h3>
+            <ul>
+              <li>Show all supplied inputs at once in a four-column table.</li>
+              <li>Columns: <strong>Name</strong>, <strong>Info</strong>, <strong>Value</strong>, <strong>Units</strong>.</li>
+              <li>Group related inputs by domain, such as inlet, mean line, annulus, blades, mesh, solver, and post-processing.</li>
+              <li>Support inline validation and clear messages for missing or invalid values.</li>
+            </ul>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Input column</th>
+              <th>Requirement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Name</td>
+              <td>Human-readable input label, ideally matching supplied metadata and backend payload keys.</td>
+            </tr>
+            <tr>
+              <td>Info</td>
+              <td>Short explanation of what the input represents. Add tooltip support if descriptions become long.</td>
+            </tr>
+            <tr>
+              <td>Value</td>
+              <td>Editable field with type-aware controls for numbers, choices, arrays, and grouped blade parameters.</td>
+            </tr>
+            <tr>
+              <td>Units</td>
+              <td>Supplied unit label. If dimensionless, show <code>-</code> or <code>dimensionless</code> consistently.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="grid three" style="margin-top: 18px">
+          <div class="card">
+            <h3>Backend selector</h3>
+            <p>
+              Add a required <strong>Backend</strong> dropdown near the top of the design page. For the
+              current release it should contain one option: <code>turbigen</code>. Keep the control as a
+              dropdown so additional backends can be added later without changing the page structure.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Templates/examples</h3>
+            <p>
+              Provide predetermined designs that can populate the form. Each template should include a name,
+              short description, recommended use case, and payload.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Save design</h3>
+            <p>
+              Save should update local draft state and backend design metadata. It should not start compute
+              unless the user explicitly submits.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Submit design</h3>
+            <p>
+              Submit validates the full payload, creates a backend job, stores the job reference locally,
+              and routes to the job/data page.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Job/Data Page Requirements</h2>
+        <div class="grid two">
+          <div class="card">
+            <h3>Summary areas</h3>
+            <ul>
+              <li>Job status, timestamps, job ID, design ID, and current backend state.</li>
+              <li>Summary of input data used for the submitted job.</li>
+              <li>Summary of output data, especially 1D metrics.</li>
+              <li>Clear states for queued, running, succeeded, failed, expired, and missing local key.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Plots</h3>
+            <ul>
+              <li>Show stage <code>x-r</code> plot.</li>
+              <li>Show blades <code>x-rtheta</code> plot.</li>
+              <li>Leave room for additional 2D plots as backend output expands.</li>
+              <li>Include loading, empty, and error states for plot data.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 18px">
+          <h3>Export to CAD</h3>
+          <p>
+            Add an option to export completed job data to CAD. The button should be available from the
+            job/data page once the job has succeeded and the required geometry/result data is available.
+            If the backend endpoint or file format is not ready, show the control as disabled with a short
+            explanation.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Bare Bones Mockups</h2>
+        <p>
+          These are intentionally low fidelity. The engineer should use them for layout intent, not final visual design.
+        </p>
+
+        <h3>Landing page</h3>
+        <div class="mock-browser">
+          <div class="mock-topbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="mock-page">
+            <div class="mock-block">
+              <div class="mock-title"></div>
+              <div class="mock-line"></div>
+              <div class="mock-line short"></div>
+              <span class="mock-button">Start Designing</span>
+              <span class="mock-button">Resume Saved Design</span>
+              <span class="mock-button">Nomenclature</span>
+            </div>
+            <div class="mock-row">
+              <div class="mock-block">
+                <div class="mock-title"></div>
+                <div class="mock-line"></div>
+                <div class="mock-line"></div>
+              </div>
+              <div class="mock-block">
+                <div class="mock-title"></div>
+                <div class="mock-line"></div>
+                <div class="mock-line short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 24px">Nomenclature page</h3>
+        <div class="wireframe">+------------------------------------------------------------------+
+| Nomenclature                                      Contact us      |
++------------------------------------------------------------------+
+| Intro: symbols, geometry terms, and flow quantities               |
++------------------------------------------------------------------+
+| Figure: stage x-r diagram       | Figure: blade x-rtheta diagram |
+| Caption and symbol callouts     | Caption and symbol callouts    |
++------------------------------------------------------------------+
+| Figure: mean line inputs        | Figure: mesh / solver terms    |
+| Caption and symbol callouts     | Caption and symbol callouts    |
++------------------------------------------------------------------+
+| [Back to design]                 Built by Tesseract Software      |
++------------------------------------------------------------------+</div>
+
+        <h3 style="margin-top: 24px">Design page</h3>
+        <div class="wireframe">+------------------------------------------------------------------+
+| Protoblade Design     [Guided] [Standard]          Contact us    |
+| Backend: turbigen v        Saved locally 2 min ago                |
+| Template: Example A                                               |
++------------------------------------------------------------------+
+| Sidebar / steps                  | Main input area               |
+| 1. Inlet                         | Name | Info | Value | Units   |
+| 2. Mean line                     | Po   | ...  | 1e5   | Pa      |
+| 3. Annulus                       | To   | ...  | 300   | K       |
+| 4. Blades                        | ...  | ...  | ...   | ...     |
+| 5. Mesh/Solver                   |                                |
++------------------------------------------------------------------+
+| [Save design] [Validate] [Submit design]                         |
+| Built by Tesseract Software                                       |
++------------------------------------------------------------------+</div>
+
+        <h3 style="margin-top: 24px">Job/data page</h3>
+        <div class="wireframe">+------------------------------------------------------------------+
+| Job J-12345: running/succeeded  [Refresh] [Back]   Contact us    |
+| [Export data] [Export to CAD]                                      |
++------------------------------------------------------------------+
+| Input summary                    | Output summary / 1D metrics   |
+| Design name, template, key vals  | eta, pressure ratio, losses    |
++------------------------------------------------------------------+
+| Stage x-r plot                                                    |
+| [plot canvas / SVG / image]                                       |
++------------------------------------------------------------------+
+| Blades x-rtheta plot                                              |
+| [plot canvas / SVG / image]                                       |
+| Built by Tesseract Software                                       |
++------------------------------------------------------------------+</div>
+      </section>
+
+      <section class="section">
+        <h2>Implementation Notes For Engineer</h2>
+        <ul>
+          <li>Introduce routing before building the new pages. React Router is a reasonable fit, but keep the implementation simple.</li>
+          <li>Centralize browser persistence behind a storage module rather than calling <code>localStorage</code> directly from page components.</li>
+          <li>Model backend access through a small API client, continuing the current <code>src/api/designs.js</code> pattern.</li>
+          <li>Keep payload construction separate from form rendering so guided and standard modes share the same data model.</li>
+          <li>Store the selected backend with the design draft and submitted payload. The only current option is <code>turbigen</code>.</li>
+          <li>Build reusable components for loading states, input rows, validation messages, template cards, status badges, and plot panels.</li>
+          <li>Build a reusable figure component for the nomenclature page so many diagrams can be added without custom layout work each time.</li>
+          <li>Build shared layout components for the app header, persistent "Contact us" option, and footer credit.</li>
+          <li>Use supplied input metadata as the source of truth for labels, descriptions, default values, units, validation, and grouping.</li>
+          <li>Design for expired or missing local records. The user should be able to clear local data and start again.</li>
+        </ul>
+        <p class="footer-note">
+          Open question: confirm the final input metadata format, example/template payloads, and backend result schema before building the full form and plots.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

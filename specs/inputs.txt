@@ -1,0 +1,69 @@
+Line 181 of App.jsx submits a design job to the backend. 
+Currently this is hardcoded, but the information that is submitted needs to be controlled by the user. 
+This file forms an intial specification for those inputs. 
+
+The variables required are listed below with symbol, information note for tool tip units and type 
+
+The example payloads we are modifying can be seen here: https://turbigen.org/examples/index.html . Allthough for now we don't need to modify every section
+
+Inlet section (inlet)
+----------------
+Po, total pressure, Pascal [Pa], float
+To, total temperature, Kelvin [K], float 
+cp, specific heat constant, Joules per kilogram per kelvin [Jkg^-1K^-1], float
+gamma, ratio of specific heats, no units [-], float 
+
+Surface Reynolds Number (re_surf)
+-------------------
+Re_surf, Reynolds number based upon suction surface length, no units [-], float 
+
+Mean line (mean_line)
+-----------------------
+
+The variables in this section vary depending on the 'type'; which can currently take two values: turbine_cascade and axial_turbine
+
+turbine_cascade
+span, inlet and outlet spans, metres [m], array of floats (2,)
+Alpha, inlet and outlet yaw angles, degrees [deg], array of floats (2,)
+Ma2, exit mach number, no units [-], float
+Yh, energy loss coefficient, no units [-], float 
+htr, inlet hub to tip ratio, no units [-], float 
+RR, outlet to inlet radius ratio, no units [-], float 
+Beta, inlet and outlet pitch angles, no units [-], array of floats (2,) 
+
+axial_turbine 
+mdot, mass flow rate, kilograms per second [kg/s], float 
+rrms, root mean square radius , metres [m] , float 
+psi, stage loading coefficient, no units [-], float 
+phi2, rotor inlet flow coefficient, no units [-],float 
+Ma2, vane exit mach number, no units [-], float 
+facMa3_rel, rotor relative Mach number factor, no units [-], float 
+zeta, axial velocity ratios, no units [-], array of floats (2,)
+Ys, entropy loss coefficient, no units [-], array of float (2,)
+
+Annulus (annulus)
+-----------------------
+
+The variables in this section can vary depending on the type variable. 
+There are two options for type at the moment, a default value when none is specified (as per the example currently checked in)
+and fixed_axial_chord. 
+
+default 
+AR_gap, meridional chord aspect ratio, array of floats (nrow,)
+AR_chord, span to meridional chord aspect ratio, array of floats (nrow,)
+
+fixed_axial_chord
+cx_gap, axial gap , metres [m], array of floats (nrow,)
+cx_row, axial chord , metres [m], array of floats (nrow,)
+
+Blades (blades)
+----------------------
+Note that this section might have a pop out window to visualise parameters
+
+spf, span fraction to evalute chords, no units [-], array of floats (user_defined,)
+thick, thickness values as a ratio of chord, no units [-], array of floats (user_defined,)
+camber, angle?, degrees [deg], array of floats (user_defined,)
+
+N Blade (nblade)
+--------------------
+Co, circulation coefficient, no units [-], float

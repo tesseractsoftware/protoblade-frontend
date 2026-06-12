@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protoblade Input Page Specification</title>
+    <style>
+      :root {
+        color: #172033;
+        background: #f5f7fb;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        line-height: 1.55;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 40px 20px 72px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.15;
+        margin: 0 0 12px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.8rem);
+        letter-spacing: -0.04em;
+      }
+
+      h2 {
+        font-size: 1.55rem;
+      }
+
+      h3 {
+        color: #334155;
+        font-size: 1.05rem;
+        margin-top: 18px;
+      }
+
+      p {
+        margin: 0 0 14px;
+      }
+
+      a {
+        color: #2563eb;
+      }
+
+      code {
+        background: #eef2ff;
+        border-radius: 6px;
+        color: #3730a3;
+        padding: 0.08rem 0.28rem;
+      }
+
+      .hero {
+        background:
+          radial-gradient(circle at top right, rgba(37, 99, 235, 0.16), transparent 38%),
+          #ffffff;
+        border: 1px solid #dde5f3;
+        border-radius: 28px;
+        box-shadow: 0 24px 70px rgba(30, 41, 59, 0.08);
+        padding: clamp(28px, 5vw, 56px);
+      }
+
+      .eyebrow {
+        color: #2563eb;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+      }
+
+      .lead {
+        color: #4b5563;
+        font-size: 1.12rem;
+        max-width: 820px;
+      }
+
+      .section {
+        background: #ffffff;
+        border: 1px solid #dde5f3;
+        border-radius: 22px;
+        margin-top: 22px;
+        padding: 26px;
+      }
+
+      .note {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 16px;
+        color: #1e3a8a;
+        margin-top: 14px;
+        padding: 14px 16px;
+      }
+
+      .warning {
+        background: #fff7ed;
+        border-color: #fed7aa;
+        color: #7c2d12;
+      }
+
+      table {
+        border-collapse: collapse;
+        margin-top: 12px;
+        width: 100%;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid #e2e8f0;
+        padding: 12px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: #475569;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      tbody tr:hover {
+        background: #f8fafc;
+      }
+
+      .section-key {
+        color: #64748b;
+        font-size: 0.95rem;
+        margin-bottom: 0;
+      }
+
+      .tag {
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        border-radius: 999px;
+        color: #047857;
+        display: inline-block;
+        font-size: 0.82rem;
+        font-weight: 800;
+        padding: 4px 9px;
+      }
+
+      .footer-note {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-top: 18px;
+      }
+
+      @media (max-width: 760px) {
+        .section {
+          padding: 20px;
+        }
+
+        table {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Input page specification</p>
+        <h1>Protoblade Design Inputs</h1>
+        <p class="lead">
+          The current prototype submits a hard-coded payload from <code>src/App.jsx</code>. This specification
+          lists the user-controlled inputs needed for the design page. The frontend should render these as
+          editable fields with labels, tooltip/help text, value controls, and units.
+        </p>
+        <p class="note">
+          Reference examples are available at
+          <a href="https://turbigen.org/examples/index.html">turbigen.org/examples</a>. For the first product
+          pass, not every Turbigen section needs to be editable.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>General Form Requirements</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Requirement</th>
+              <th>Specification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Input table columns</td>
+              <td>Each standard-mode input table should show <strong>Name</strong>, <strong>Info</strong>, <strong>Value</strong>, and <strong>Units</strong>.</td>
+            </tr>
+            <tr>
+              <td>Tooltips/help text</td>
+              <td>Use the information note as tooltip or inline help text, especially in guided mode.</td>
+            </tr>
+            <tr>
+              <td>Types</td>
+              <td>Use number inputs for floats and structured multi-value controls for arrays.</td>
+            </tr>
+            <tr>
+              <td>Payload mapping</td>
+              <td>The section key shown below maps to the backend payload object key.</td>
+            </tr>
+            <tr>
+              <td>Variant sections</td>
+              <td>For sections with a <code>type</code> selector, only show inputs relevant to the selected type.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Inlet</h2>
+        <p class="section-key">Payload key: <code>inlet</code></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Info</th>
+              <th>Units</th>
+              <th>Type</th>
+              <th>UI notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Po</code></td>
+              <td>Total pressure</td>
+              <td>Pascal <code>[Pa]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>To</code></td>
+              <td>Total temperature</td>
+              <td>Kelvin <code>[K]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>cp</code></td>
+              <td>Specific heat constant</td>
+              <td>Joules per kilogram per kelvin <code>[Jkg^-1K^-1]</code></td>
+              <td>Float</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><code>gamma</code></td>
+              <td>Ratio of specific heats</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Surface Reynolds Number</h2>
+        <p class="section-key">Payload key: <code>re_surf</code></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Info</th>
+              <th>Units</th>
+              <th>Type</th>
+              <th>UI notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Re_surf</code></td>
+              <td>Reynolds number based upon suction surface length</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Mean Line</h2>
+        <p class="section-key">Payload key: <code>mean_line</code></p>
+        <p>
+          This section depends on a required <code>type</code> selector. Current values are
+          <span class="tag">turbine_cascade</span> and <span class="tag">axial_turbine</span>.
+        </p>
+
+        <h3>Mean Line Type Selector</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Info</th>
+              <th>Units</th>
+              <th>Type</th>
+              <th>UI notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>type</code></td>
+              <td>Controls which mean-line input set is shown</td>
+              <td>No units <code>[-]</code></td>
+              <td>Enum</td>
+              <td>Dropdown with <code>turbine_cascade</code> and <code>axial_turbine</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>turbine_cascade</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Info</th>
+              <th>Units</th>
+              <th>Type</th>
+              <th>UI notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>span</code></td>
+              <td>Inlet and outlet spans</td>
+              <td>Metres <code>[m]</code></td>
+              <td>Array of floats <code>(2,)</code></td>
+              <td>Two-value array input.</td>
+            </tr>
+            <tr>
+              <td><code>Alpha</code></td>
+              <td>Inlet and outlet yaw angles</td>
+              <td>Degrees <code>[deg]</code></td>
+              <td>Array of floats <code>(2,)</code></td>
+              <td>Two-value array input.</td>
+            </tr>
+            <tr>
+              <td><code>Ma2</code></td>
+              <td>Exit Mach number</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>Yh</code></td>
+              <td>Energy loss coefficient</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>htr</code></td>
+              <td>Inlet hub to tip ratio</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>RR</code></td>
+              <td>Outlet to inlet radius ratio</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>Beta</code></td>
+              <td>Inlet and outlet pitch angles</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>Confirm whether this should be a float or a two-value array.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>axial_turbine</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Info</th>
+              <th>Units</th>
+              <th>Type</th>
+              <th>UI notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>mdot</code></td>
+              <td>Mass flow rate</td>
+              <td>Kilograms per second <code>[kg/s]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>rrms</code></td>
+              <td>Root mean square radius</td>
+              <td>Metres <code>[m]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>psi</code></td>
+              <td>Stage loading coefficient</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>phi2</code></td>
+              <td>Rotor inlet flow coefficient</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>Ma2</code></td>
+              <td>Vane exit Mach number</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>facMa3_rel</code></td>
+              <td>Rotor relative Mach number factor</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+            <tr>
+              <td><code>zeta</code></td>
+              <td>Axial velocity ratios</td>
+              <td>No units <code>[-]</code></td>
+              <td>Array of floats <code>(2,)</code></td>
+              <td>Two-value array input.</td>
+            </tr>
+            <tr>
+              <td><code>Ys</code></td>
+              <td>Entropy loss coefficient</td>
+              <td>No units <code>[-]</code></td>
+              <td>Array of floats <code>(2,)</code></td>
+              <td>Two-value array input.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Annulus</h2>
+        <p class="section-key">Payload key: <code>annulus</code></p>
+        <p>
+          This section can vary depending on a <code>type</code> variable. There are currently two options:
+          the default behavior when no type is specified, and <span class="tag">fixed_axial_chord</span>.
+        </p>
+
+        <h3>Annulus Type Selector</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Info</th>
+              <th>Units</th>
+              <th>Type</th>
+              <th>UI notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>type</code></td>
+              <td>Controls which annulus input set is shown</td>
+              <td>No units <code>[-]</code></td>
+              <td>Enum or blank</td>
+              <td>Dropdown with <code>default</code> and <code>fixed_axial_chord</code>. For default, omit <code>type</code> from payload unless backend requires it.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>default</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Info</th>
+              <th>Units</th>
+              <th>Type</th>
+              <th>UI notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>AR_gap</code></td>
+              <td>Meridional chord aspect ratio</td>
+              <td>No units <code>[-]</code></td>
+              <td>Array of floats <code>(nrow,)</code></td>
+              <td>Array length should match number of rows.</td>
+            </tr>
+            <tr>
+              <td><code>AR_chord</code></td>
+              <td>Span to meridional chord aspect ratio</td>
+              <td>No units <code>[-]</code></td>
+              <td>Array of floats <code>(nrow,)</code></td>
+              <td>Array length should match number of rows.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>fixed_axial_chord</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Info</th>
+              <th>Units</th>
+              <th>Type</th>
+              <th>UI notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>cx_gap</code></td>
+              <td>Axial gap</td>
+              <td>Metres <code>[m]</code></td>
+              <td>Array of floats <code>(nrow,)</code></td>
+              <td>Array length should match number of rows.</td>
+            </tr>
+            <tr>
+              <td><code>cx_row</code></td>
+              <td>Axial chord</td>
+              <td>Metres <code>[m]</code></td>
+              <td>Array of floats <code>(nrow,)</code></td>
+              <td>Array length should match number of rows.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Blades</h2>
+        <p class="section-key">Payload key: <code>blades</code></p>
+        <p class="note warning">
+          This section may need a pop-out visualisation window to help users understand and tune blade
+          parameters while editing.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Info</th>
+              <th>Units</th>
+              <th>Type</th>
+              <th>UI notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>spf</code></td>
+              <td>Span fraction to evaluate chords</td>
+              <td>No units <code>[-]</code></td>
+              <td>Array of floats <code>(user_defined,)</code></td>
+              <td>User-defined array input.</td>
+            </tr>
+            <tr>
+              <td><code>thick</code></td>
+              <td>Thickness values as a ratio of chord</td>
+              <td>No units <code>[-]</code></td>
+              <td>Array of floats <code>(user_defined,)</code></td>
+              <td>User-defined array input, likely paired with visual feedback.</td>
+            </tr>
+            <tr>
+              <td><code>camber</code></td>
+              <td>Camber angle</td>
+              <td>Degrees <code>[deg]</code></td>
+              <td>Array of floats <code>(user_defined,)</code></td>
+              <td>User-defined array input. Confirm final definition of camber values.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>N Blade</h2>
+        <p class="section-key">Payload key: <code>nblade</code></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Info</th>
+              <th>Units</th>
+              <th>Type</th>
+              <th>UI notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Co</code></td>
+              <td>Circulation coefficient</td>
+              <td>No units <code>[-]</code></td>
+              <td>Float</td>
+              <td>Numeric input.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>Open Questions</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Question</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rows</td>
+              <td>Define how the user sets <code>nrow</code>, since annulus array lengths depend on it. For now, take nrows =2 if axial_turbine</td>
+            </tr>
+            <tr>
+              <td>Blade visualisation</td>
+              <td>Confirm what the pop-out blade visualisation should show and whether it updates live.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="footer-note">Built by Tesseract Software</p>
+      </section>
+    </main>
+  </body>
+</html>
