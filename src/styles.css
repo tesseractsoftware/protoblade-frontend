@@ -39,8 +39,9 @@ main {
 
 .header_logo a {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 0.4rem;
+  gap: 10px;
   text-decoration: none;
 }
 
@@ -78,16 +79,21 @@ main {
     padding: 0.55rem 0.9rem;
     border-radius: 999px;
     transition:
+        color 0.2s ease,
         background-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .header_links a:hover {
   color: #2563eb;
+  background-color: #eef2ff;
 }
 
 .header_links a.active {
   color: #2563eb;
   font-weight: 700;
+  background-color: #dbeafe;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.18);
 }
 
 /* Footer */

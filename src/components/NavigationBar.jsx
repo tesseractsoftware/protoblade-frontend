@@ -11,8 +11,10 @@ export default function NavigationBar() {
             alt="Tesseract Software"
           />
 
-          <span>Tesseract</span>
-          <span>Software</span>
+          <span className="header_logo_text">
+            <span>Proto</span>
+            <span>blade</span>
+          </span>
         </NavLink>
       </div>
       <div className="header_links">
