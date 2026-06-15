@@ -1,6 +1,29 @@
 :root {
   font-family: "Ubuntu", sans-serif;
-  color: #333;
+  
+  --colour-text-primary: #111827;
+  --colour-text-secondary: #424ef5;
+  --colour-text-muted: #4b5563;
+
+  --colour-bg-page: #f9fafb;
+  --colour-bg-surface: #ffffff;
+  --colour-bg-soft-blue: #eff6ff;
+  --colour-bg-blue: #dbeafe;
+
+  --colour-primary: #424ef5;
+  --colour-primary-hover: #1d4ed8;
+
+  --colour-border-light: #e5e7eb;
+  --colour-border: #d4d4d4;
+
+  --shadow-soft: 0 8px 24px rgba(149, 157, 165, 0.2);
+  --shadow-primary: 0 8px 20px rgba(37, 99, 235, 0.25);
+
+  --radius-pill: 999px;
+  --radius-card: 2rem;
+
+  color: var(--colour-text-primary);
+
 }
 
 * {
@@ -12,6 +35,10 @@ body,
 #root {
   min-height: 100vh;
   margin: 0;
+}
+
+body {
+  background-color: var(--colour-bg-page);
 }
 
 #root {
@@ -31,9 +58,9 @@ main {
     flex-direction: row;
     justify-content: space-between;
     padding: 10px 20px 10px 20px;
-    border-bottom: #e5e7eb 2px solid;
+    border-bottom: var(--colour-border-light) 2px solid;
     align-items: center;
-    background: #ffffff;
+    background: var(--colour-bg-surface);
 
 }
 
@@ -56,13 +83,13 @@ main {
 .header_logo span:first-of-type {
     font-size: 1.4rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--colour-text-primary);
 }
 
 .header_logo span:last-of-type {
     font-size: 1.4rem;
     font-weight: 700;
-    color: #424ef5;
+    color: var(--colour-text-secondary);
 }
 
 .header_links {
@@ -72,12 +99,12 @@ main {
 }
 
 .header_links a {
-    color: #4b5563;
+    color: var(--colour-text-muted);
     text-decoration: none;
     font-size: 1.1rem;
     font-weight: 600;
     padding: 0.55rem 0.9rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     transition:
         color 0.2s ease,
         background-color 0.2s ease,
@@ -85,15 +112,15 @@ main {
 }
 
 .header_links a:hover {
-  color: #424ef5;
-  background-color: #eef2ff;
+  color: var(--colour-text-primary);
+  background-color: var(--colour-bg-soft-blue);
 }
 
 .header_links a.active {
-  color: #424ef5;
+  color: var(--colour-text-secondary);
   font-weight: 700;
-  background-color: #dbeafe;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.18);
+  background-color: var(--colour-bg-blue);
+  box-shadow: var(--shadow-soft);
 }
 
 /* Footer */
@@ -101,10 +128,11 @@ footer {
     width: 100%;
     padding-top: 20px;
     padding-bottom: 20px;
-    border-top: 2px solid #e0e0e0;
+    border-top: 2px solid var(--colour-border-light);
     text-align: center;
-    color: #666;
+    color: var(--colour-text-muted);
     font-size: 0.9em;
+    background-color: var(--colour-bg-surface);
 }
 
 footer p {
@@ -112,14 +140,14 @@ footer p {
 }
 
 footer a {
-    color: #424ef5;
+    color: var(--colour-primary);
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease;
 }
 
 footer a:hover {
-    color: #0c0c0d;
+    color: var(--colour-text-primary);
     text-decoration: underline;
 }
 
@@ -134,9 +162,11 @@ footer a:hover {
     justify-content: space-between;
     align-items: center;
     gap: 4rem;
-    border: 1px solid #d4d4d4;
+    border: 1px solid var(--colour-border-light);
     padding: 4rem;
-    border-radius: 2rem;
+    border-radius: var(--radius-card);
+    background-color: var(--colour-bg-surface);
+    box-shadow: var(--shadow-soft);
 }
 
 .landing-hero_text {
@@ -144,19 +174,27 @@ footer a:hover {
 }
 
 .landing-hero_label {
-    color: #424ef5;
-    font-weight: bold;
-    letter-spacing: 0.1rem;
+    margin: 0 0 1rem;
+    color: var(--colour-text-secondary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12rem;
+    text-transform: uppercase;
 }
 
 .landing-hero_title {
-    font-size: 4rem;
-    margin-bottom: 0;
+    margin-bottom: 0.5rem;
+    color: var(--colour-text-primary);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
 }
 
 .landing-hero_description {
+    max-width: 650px;
+    margin: 0 0 2rem;
+    color: var(--colour-text-muted);
     font-size: 1.1rem;
-    color: #4b5563;
+    line-height: 1.7;
 }
 
 .landing-hero_actions {
@@ -168,7 +206,7 @@ footer a:hover {
 .primary_button,
 .secondary_button {
   padding: 0.85rem 1.3rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-weight: 700;
   text-decoration: none;
   transition:
@@ -178,24 +216,24 @@ footer a:hover {
 }
 
 .primary_button {
-  background-color: #2563eb;
+  background-color: var(--colour-primary);
   color: white;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+  box-shadow: var(--shadow-primary);
 }
 
 .primary_button:hover {
-  background-color: #1d4ed8;
+  background-color: var(--colour-primary-hover);
   transform: translateY(-2px);
 }
 
 .secondary_button {
-  background-color: white;
-  color: #2563eb;
-  border: 1px solid #c8d5e6;
+  background-color: var(--colour-bg-surface);
+  color: var(--colour-primary);
+  border: 1px solid var(--colour-bg-blue);
 }
 
 .secondary_button:hover {
-  background-color: #eff6ff;
+  background-color: var(--colour-bg-soft-blue);
   transform: translateY(-2px);
 }
 
@@ -204,8 +242,8 @@ footer a:hover {
     height: 320px;
     padding: 2rem;
     background-color: #dbeafe;
-    border-radius: 2rem;
-    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
 
     display: flex;
     align-items: center;
@@ -214,7 +252,7 @@ footer a:hover {
 
 .landing-hero_icon {
     font-size: 10rem;
-    color: #424ef5;
+    color: var(--colour-primary);
 }
 
 
