@@ -1,0 +1,26 @@
+import { Link, NavLink } from "react-router-dom";
+
+export default function NavigationBar() {
+  return (
+    <nav className="header">
+      <div className="header_logo">
+        <NavLink to="/">
+          <img
+            className="header_logo_img"
+            src="/logo.png"
+            alt="Tesseract Software"
+          />
+
+          <span>Tesseract</span>
+          <span>Software</span>
+        </NavLink>
+      </div>
+      <div className="header_links">
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/nomenclature">Nomenclature</NavLink>
+        <NavLink to="/design">Design</NavLink>
+        <NavLink to="/jobs">Jobs</NavLink>
+      </div>
+    </nav>
+  );
+}

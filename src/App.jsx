@@ -1,10 +1,14 @@
+import { Route, Routes } from "react-router-dom";
 import Footer from "./components/footer";
+import NavigationBar from "./components/NavigationBar";
 
 function App() {
   return (
     <>
       <main>
-        <h1 className="header">Protoblade</h1>
+        <Routes>
+          <Route path="/" element={<NavigationBar />} />
+        </Routes>
       </main>
       <Footer />
     </>

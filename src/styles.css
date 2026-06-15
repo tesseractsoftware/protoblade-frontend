@@ -23,9 +23,71 @@ body,
 main {
   flex: 1;
 }
-    
+   
+/* Header */
+
 .header {
-    color: blue;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 20px 10px 20px;
+    border-bottom: #e5e7eb 2px solid;
+    align-items: center;
+    background: #ffffff;
+
+}
+
+.header_logo a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+
+.header_logo_img {
+    width: 30px;
+    height: auto;
+    display: block;
+    
+}
+
+.header_logo span:first-of-type {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.header_logo span:last-of-type {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #424ef5;
+}
+
+.header_links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.header_links a {
+    color: #4b5563;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    transition:
+        background-color 0.2s ease,
+}
+
+.header_links a:hover {
+  color: #2563eb;
+}
+
+.header_links a.active {
+  color: #2563eb;
+  font-weight: 700;
 }
 
 /* Footer */
