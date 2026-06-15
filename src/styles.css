@@ -7,7 +7,7 @@
 
   --colour-bg-page: #f9fafb;
   --colour-bg-surface: #ffffff;
-  --colour-bg-soft-blue: #eff6ff;
+  --colour-bg-soft-blue: #e7f1ff;
   --colour-bg-blue: #dbeafe;
 
   --colour-primary: #424ef5;
@@ -72,18 +72,41 @@ main {
   text-decoration: none;
 }
 
+.header_logo a:hover {
+    transform: translateY(-2px);
+}
+
 
 .header_logo_img {
     width: 30px;
     height: auto;
     display: block;
-    
+    border-radius: var(--radius-pill);
+}
+
+.header_logo:hover .header_logo_img {
+    transform: scale(1.08);
+    animation: spinOnce 0.6s ease;
+}
+
+@keyframes spinOnce {
+  from {
+    transform: scale(1.08) rotate(0deg);
+  }
+
+  to {
+    transform: scale(1.08) rotate(360deg);
+  }
 }
 
 .header_logo span:first-of-type {
     font-size: 1.4rem;
     font-weight: 700;
     color: var(--colour-text-primary);
+}
+
+.header_logo:hover span:first-of-type {
+    color: var(--colour-text-secondary);
 }
 
 .header_logo span:last-of-type {
@@ -233,7 +256,7 @@ footer a:hover {
 }
 
 .secondary_button:hover {
-  background-color: var(--colour-bg-soft-blue);
+  background-color: var(--colour-bg-blue);
   transform: translateY(-2px);
 }
 
