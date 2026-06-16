@@ -328,8 +328,7 @@ footer a:hover {
 }
 
 .landing-hero {
-  padding: 0rem 6%;
-  margin-bottom: 2rem;
+  padding: 0rem 6% 3rem 6%;
 }
 
 .landing-hero_content {
@@ -362,6 +361,10 @@ footer a:hover {
   color: var(--colour-text-primary);
   font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1.05;
+}
+
+.landing-hero_title span {
+  color: var(--colour-text-secondary);
 }
 
 .landing-hero_description {
@@ -444,10 +447,15 @@ footer a:hover {
   display: flex;
   flex-direction: column;
   background-color:var(--colour-bg-surface);
+  transition: 
+  border 0.2s ease,
+  transform 0.2s ease;
 }
 
 .landing-info_card:hover {
   border: 1px solid var(--colour-primary);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
 }
 
 .landing-info_card_icon {

@@ -14,7 +14,8 @@ export default function LandingPage() {
             <div className="landing-hero_text">
               <p className="landing-hero_label">Protoblade Design Platform</p>
               <h1 className="landing-hero_title">
-                Create, submit and review blade design through a guided workflow
+                Create, submit and review <span className="">blade design</span>{" "}
+                through a guided workflow
               </h1>
               <p className="landing-hero_description">
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure
