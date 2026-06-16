@@ -324,7 +324,12 @@ footer a:hover {
 /* Main Page */
 
 .landing {
-  padding: 4rem 6%;
+  padding: 4rem 0;
+}
+
+.landing-hero {
+  padding: 0rem 6%;
+  margin-bottom: 2rem;
 }
 
 .landing-hero_content {
@@ -423,6 +428,44 @@ footer a:hover {
 .landing-hero_icon {
   font-size: 10rem;
   color: var(--colour-primary);
+}
+
+.landing-info_section {
+  margin: 0rem 3rem 0rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.landing-info_card {
+  padding: 2rem;
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  background-color:var(--colour-bg-surface);
+}
+
+.landing-info_card:hover {
+  border: 1px solid var(--colour-primary);
+}
+
+.landing-info_card_icon {
+  font-size: 3rem;
+  color: var(--colour-text-secondary);
+  background: var(--colour-primary-light);
+  margin-bottom: 1rem;
+}
+
+.landing-info_card h2 {
+  margin: 0 0 0.5rem 0;
+}
+
+.landing-info_card p {
+  margin: 0;
+  color: var(--colour-text-muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
 }
 
 

@@ -1,7 +1,8 @@
-import { FaFan } from "react-icons/fa";
+import { FaCloudUploadAlt, FaDatabase, FaFan } from "react-icons/fa";
 import NavigationBar from "./components/NavigationBar";
 import { TbCarFan } from "react-icons/tb";
 import { NavLink } from "react-router-dom";
+import { FaCirclePlus } from "react-icons/fa6";
 
 export default function LandingPage() {
   return (
@@ -38,6 +39,40 @@ export default function LandingPage() {
                 <TbCarFan className="landing-hero_icon" />
               </div>
             </div>
+          </div>
+        </section>
+        <section className="landing-info_section">
+          <div className="landing-info_card">
+            <div className="landing-info_card_icon">
+              <FaCirclePlus />
+            </div>
+            <h2>Create</h2>
+            <p>
+              Start a new design and build it step by step. Protoblade helps you
+              move from an idea to a complete blade design without needing to
+              set everything up manually.
+            </p>
+          </div>
+          <div className="landing-info_card">
+            <div className="landing-info_card_icon">
+              <FaDatabase />
+            </div>
+            <h2>Save</h2>
+            <p>
+              Haven't finished everything in one go? Don't worry, your design
+              can be saved so you can return later and continue where you left
+              off.
+            </p>
+          </div>
+          <div className="landing-info_card">
+            <div className="landing-info_card_icon">
+              <FaCloudUploadAlt />
+            </div>
+            <h2>Submit</h2>
+            <p>
+              When the design is ready, send it for processing. Protoblade will
+              handle all of the calculations and prepare the results for you .
+            </p>
           </div>
         </section>
       </div>

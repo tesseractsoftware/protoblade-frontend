@@ -7,7 +7,7 @@ export default function NavigationBar() {
         <NavLink to="/">
           <img
             className="header_logo_img"
-            src="/logo.png"
+            src="/logo_50x50.png"
             alt="Tesseract Software"
           />
 
