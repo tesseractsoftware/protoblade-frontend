@@ -336,7 +336,7 @@ footer a:hover {
 }
 
 .landing-hero {
-  padding: 0rem 6% 3rem 6%;
+  padding: 0rem 6% 0rem 6%;
 }
 
 .landing-hero_content {
@@ -356,7 +356,7 @@ footer a:hover {
 }
 
 .landing-hero_label {
-  margin: 0 0 1rem;
+  margin: 0 0 2rem;
   color: var(--colour-text-secondary);
   font-size: 0.85rem;
   font-weight: 700;
@@ -367,7 +367,7 @@ footer a:hover {
 }
 
 .landing-hero_title {
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
   color: var(--colour-text-primary);
   font-size: clamp(2rem, 3.8vw, 3rem);
   font-weight: 500;
@@ -381,7 +381,7 @@ footer a:hover {
 
 .landing-hero_description {
   max-width: 650px;
-  margin: 0 0 2rem;
+  margin: 0 0 2.5rem;
   color: var(--colour-text-muted);
   font-size: 1.1rem;
   line-height: 1.7;
@@ -398,7 +398,7 @@ footer a:hover {
 .secondary_button {
   padding: 0.85rem 1.3rem;
   border-radius: var(--radius-pill);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   letter-spacing: 0.03rem;
   transition:
@@ -430,8 +430,8 @@ footer a:hover {
 }
 
 .landing-hero_icon_container {
-  width: 320px;
-  height: 320px;
+  width: 360px;
+  height: 360px;
   padding: 2rem;
   background-color: #dbeafe;
   border-radius: var(--radius-card);
@@ -443,12 +443,12 @@ footer a:hover {
 }
 
 .landing-hero_icon {
-  font-size: 10rem;
+  font-size: 12rem;
   color: var(--colour-primary);
 }
 
 .landing-info_section {
-  margin: 0rem 3rem 0rem 3rem;
+  margin: 3.5rem 3rem 3.5rem 3rem;
 }
 
 .landing-info_heading {
@@ -525,6 +525,9 @@ footer a:hover {
   font-weight: 300;
 }
 
+.landing-defailed_section {
+  padding: 3rem 3rem 0rem 3rem;
+}
 
 
 

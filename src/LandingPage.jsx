@@ -1,8 +1,14 @@
 import { FaCloudUploadAlt, FaDatabase, FaFan } from "react-icons/fa";
 import NavigationBar from "./components/NavigationBar";
-import { TbCarFan, TbChartBar } from "react-icons/tb";
+import { TbCarFan, TbChartBar, TbServer } from "react-icons/tb";
 import { NavLink } from "react-router-dom";
-import { FaCirclePlus } from "react-icons/fa6";
+import {
+  FiDatabase,
+  FiPlusCircle,
+  FiSave,
+  FiUploadCloud,
+} from "react-icons/fi";
+import { VscSendToRemoteAgent } from "react-icons/vsc";
 
 export default function LandingPage() {
   return (
@@ -54,18 +60,18 @@ export default function LandingPage() {
           <div className="landing-info_cards">
             <div className="landing-info_card">
               <div className="landing-info_card_icon">
-                <FaCirclePlus />
+                <FiPlusCircle />
               </div>
               <h2>Create</h2>
               <p>
                 Start a new design and work through inputs step by step.
                 Protoblade helps you move from an idea to a complete blade
-                design without needing to set everything up manually.
+                design.
               </p>
             </div>
             <div className="landing-info_card">
               <div className="landing-info_card_icon">
-                <FaDatabase />
+                <FiDatabase />
               </div>
               <h2>Save</h2>
               <p>
@@ -76,13 +82,12 @@ export default function LandingPage() {
             </div>
             <div className="landing-info_card">
               <div className="landing-info_card_icon">
-                <FaCloudUploadAlt />
+                <FiUploadCloud />
               </div>
               <h2>Submit</h2>
               <p>
-                When the design is ready, send it for processing to the turbigen
-                backend. Protoblade will handle all of the calculations and
-                prepare the results for you .
+                When the design is ready, click submit. Protoblade will handle
+                all of the calculations and prepare the results for you .
               </p>
             </div>
             <div className="landing-info_card">
@@ -93,6 +98,61 @@ export default function LandingPage() {
               <p>
                 Track job status and explore computed metrics and blade geometry
                 outputs when processing is complete
+              </p>
+            </div>
+          </div>
+        </section>
+        <section className="landing-info_section">
+          <div className="landing-info_heading">
+            <span className="landing-info_label">Under the Hood</span>
+            <h2 className="landing-info_title">What Powers Protoblade</h2>
+            <p className="landing-info_text">
+              Powered by heavy computing software produced for specifically
+              creating fans.
+            </p>
+          </div>
+          <div className="landing-info_cards">
+            <div className="landing-info_card">
+              <div className="landing-info_card_icon">
+                <FiSave />
+              </div>
+              <h2>Design Persistence</h2>
+              <p>
+                Incomplete design can be saved and stored via the backend API.
+                Each design has a view key and edit key so you can return
+                without needing an account.
+              </p>
+            </div>
+            <div className="landing-info_card">
+              <div className="landing-info_card_icon">
+                <VscSendToRemoteAgent />
+              </div>
+              <h2>Job Submission</h2>
+              <p>
+                Submitting a design sends a compute job to the turbigen backend.
+                The job Id is stored locally so you can track it across
+                sessions.
+              </p>
+            </div>
+            <div className="landing-info_card">
+              <div className="landing-info_card_icon">
+                <TbServer />
+              </div>
+              <h2>Status Updates</h2>
+              <p>
+                The website requests the backend for live status updates while
+                the page is open.
+              </p>
+            </div>
+            <div className="landing-info_card">
+              <div className="landing-info_card_icon">
+                <TbChartBar />
+              </div>
+              <h2>Result Retrieval</h2>
+              <p>
+                Once complete, stage x-r plot, blades x-rtheta plots and 2D
+                metrics are fetched and displayed. Data can be exported for use
+                in CAD tools.
               </p>
             </div>
           </div>
