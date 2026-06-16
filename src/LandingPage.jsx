@@ -21,16 +21,14 @@ export default function LandingPage() {
             <div className="landing-hero_text">
               <p className="landing-hero_label">Protoblade Design Platform</p>
               <h1 className="landing-hero_title">
-                Create, submit and review <span className="">blades</span>{" "}
-                through a guided workflow
+                Go from <span className="">blade design</span> <br /> to
+                computed results, faster.
               </h1>
               <p className="landing-hero_description">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure
-                reiciendis ipsam dicta! Eos saepe delectus repellendus molestiae
-                voluptates id qui iusto, quam similique explicabo aperiam
-                corporis impedit ipsa enim vero quo officiis iure dolore ab?
-                Dolorum sed iusto expedita nobis quae sint perspiciatis modi
-                itaque.
+                Protoblade keeps your design inputs in one place and handles the
+                workflow so you don't have to. Set up your inputs, submit your
+                design, and retreive 1D metrics and geometric plots, without any
+                of the complicated calculations.
               </p>
               <div className="landing-hero_actions">
                 <NavLink to="/" className="primary_button">

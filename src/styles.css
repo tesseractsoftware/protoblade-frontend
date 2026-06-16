@@ -351,10 +351,6 @@ footer a:hover {
   box-shadow: var(--shadow-soft);
 }
 
-.landing-hero_text {
-  flex: 6;
-}
-
 .landing-hero_label {
   margin: 0 0 2rem;
   color: var(--colour-text-secondary);
@@ -369,7 +365,7 @@ footer a:hover {
 .landing-hero_title {
   margin-bottom: 1rem;
   color: var(--colour-text-primary);
-  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.02rem;
