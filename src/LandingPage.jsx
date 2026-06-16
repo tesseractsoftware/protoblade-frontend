@@ -1,7 +1,10 @@
-import { FaCloudUploadAlt, FaDatabase, FaFan } from "react-icons/fa";
+import "./styles/LandingPage.css";
+
 import NavigationBar from "./components/NavigationBar";
-import { TbCarFan, TbChartBar, TbServer } from "react-icons/tb";
+
 import { NavLink } from "react-router-dom";
+
+import { TbCarFan, TbChartBar, TbServer } from "react-icons/tb";
 import {
   FiDatabase,
   FiPlusCircle,
