@@ -1,6 +1,6 @@
 import { FaCloudUploadAlt, FaDatabase, FaFan } from "react-icons/fa";
 import NavigationBar from "./components/NavigationBar";
-import { TbCarFan } from "react-icons/tb";
+import { TbCarFan, TbChartBar } from "react-icons/tb";
 import { NavLink } from "react-router-dom";
 import { FaCirclePlus } from "react-icons/fa6";
 
@@ -43,37 +43,58 @@ export default function LandingPage() {
           </div>
         </section>
         <section className="landing-info_section">
-          <div className="landing-info_card">
-            <div className="landing-info_card_icon">
-              <FaCirclePlus />
-            </div>
-            <h2>Create</h2>
-            <p>
-              Start a new design and build it step by step. Protoblade helps you
-              move from an idea to a complete blade design without needing to
-              set everything up manually.
+          <div className="landing-info_heading">
+            <span className="landing-info_label">Simple process</span>
+            <h2 className="landing-info_title">How it works</h2>
+            <p className="landing-info_text">
+              Create, save, submit, and review your design in a clear
+              step-by-step flow.
             </p>
           </div>
-          <div className="landing-info_card">
-            <div className="landing-info_card_icon">
-              <FaDatabase />
+          <div className="landing-info_cards">
+            <div className="landing-info_card">
+              <div className="landing-info_card_icon">
+                <FaCirclePlus />
+              </div>
+              <h2>Create</h2>
+              <p>
+                Start a new design and work through inputs step by step.
+                Protoblade helps you move from an idea to a complete blade
+                design without needing to set everything up manually.
+              </p>
             </div>
-            <h2>Save</h2>
-            <p>
-              Haven't finished everything in one go? Don't worry, your design
-              can be saved so you can return later and continue where you left
-              off.
-            </p>
-          </div>
-          <div className="landing-info_card">
-            <div className="landing-info_card_icon">
-              <FaCloudUploadAlt />
+            <div className="landing-info_card">
+              <div className="landing-info_card_icon">
+                <FaDatabase />
+              </div>
+              <h2>Save</h2>
+              <p>
+                Haven't finished everything in one go? Don't worry, your design
+                can be saved so you can return later and continue where you left
+                off.
+              </p>
             </div>
-            <h2>Submit</h2>
-            <p>
-              When the design is ready, send it for processing. Protoblade will
-              handle all of the calculations and prepare the results for you .
-            </p>
+            <div className="landing-info_card">
+              <div className="landing-info_card_icon">
+                <FaCloudUploadAlt />
+              </div>
+              <h2>Submit</h2>
+              <p>
+                When the design is ready, send it for processing to the turbigen
+                backend. Protoblade will handle all of the calculations and
+                prepare the results for you .
+              </p>
+            </div>
+            <div className="landing-info_card">
+              <div className="landing-info_card_icon">
+                <TbChartBar />
+              </div>
+              <h2>Review</h2>
+              <p>
+                Track job status and explore computed metrics and blade geometry
+                outputs when processing is complete
+              </p>
+            </div>
           </div>
         </section>
       </div>
