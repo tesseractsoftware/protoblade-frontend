@@ -257,7 +257,7 @@ footer a:hover {
   font-weight: 500;
   color: var(--colour-text-white-muted);
   text-decoration: none;
-  padding: 0.7rem 0.6rem;
+  padding: 0.7rem 1.2rem;
   border-radius: var(--radius-pill);
   transition: 
     background-color 0.2s ease,
@@ -270,7 +270,7 @@ footer a:hover {
   color: var(--colour-text-white);
   opacity: 1;
   background-color: var(--colour-bg-white-transparent);
-  padding: 0.7rem 0.6rem;
+  padding: 0.7rem 1.2rem;
   text-decoration: none;
   transform: translateY(-2px);
 }
@@ -278,7 +278,7 @@ footer a:hover {
 .footer_links_group a.active {
   color: var(--colour-text-white);
   background-color: var(--colour-bg-white-transparent);
-  padding: 0.7rem 0.6rem;
+  padding: 0.7rem 1.2rem;
 }
 
 .footer_other {
@@ -529,6 +529,66 @@ footer a:hover {
   padding: 3rem 3rem 0rem 3rem;
 }
 
+.landing-nomenclature {
+  margin: 0rem 3rem 0rem 3rem;
+  padding: 2rem;
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
 
+.landing-nomenclature_icon_text {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.landing_nomenclature_text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.landing_nomenclature_text h2 {
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.landing_nomenclature_text p {
+  font-weight: 300;
+}
+
+.landing-nomenclature_icon {
+  font-size: 3rem;
+  color: var(--colour-primary);
+}
+
+.landing-nomenclature_button {
+  padding: 0.85rem 1.3rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  letter-spacing: 0.03rem;
+  border: 0px;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.landing-nomenclature_button {
+  background-color: var(--colour-primary);
+  color: white;
+  box-shadow: var(--shadow-primary);
+}
+
+.landing-nomenclature_button:hover {
+  background-color: var(--colour-primary-hover);
+  cursor: pointer;
+}
 
 

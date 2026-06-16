@@ -9,6 +9,7 @@ import {
   FiUploadCloud,
 } from "react-icons/fi";
 import { VscSendToRemoteAgent } from "react-icons/vsc";
+import { LuBookText } from "react-icons/lu";
 
 export default function LandingPage() {
   return (
@@ -20,7 +21,7 @@ export default function LandingPage() {
             <div className="landing-hero_text">
               <p className="landing-hero_label">Protoblade Design Platform</p>
               <h1 className="landing-hero_title">
-                Create, submit and review <span className="">blade design</span>{" "}
+                Create, submit and review <span className="">blades</span>{" "}
                 through a guided workflow
               </h1>
               <p className="landing-hero_description">
@@ -156,6 +157,24 @@ export default function LandingPage() {
               </p>
             </div>
           </div>
+        </section>
+        <section className="landing-nomenclature">
+          <div className="landing-nomenclature_icon_text">
+            <div className="landing-nomenclature_icon">
+              <LuBookText />
+            </div>
+            <div className="landing_nomenclature_text">
+              <h2>New to blade design terminology?</h2>
+              <p>
+                The nomenclature page explores the symbols, concepts used
+                throughout the design workflow with annotated diagrams for
+                reference
+              </p>
+            </div>
+          </div>
+          <button className="landing-nomenclature_button">
+            View Nomenclature
+          </button>
         </section>
       </div>
     </main>

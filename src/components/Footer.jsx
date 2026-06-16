@@ -53,13 +53,16 @@ export default function Footer() {
             <FaArrowUp />
           </div>
           <div className="footer_socials">
-            <a href="">
+            <a
+              href="https://www.linkedin.com/company/tesseract-software-limited/"
+              target="_blank"
+            >
               <FaLinkedin />
             </a>
             <a href="">
               <MdMail />
             </a>
-            <a href="">
+            <a href="https://github.com/tesseractsoftware" target="_blank">
               <IoLogoGithub />
             </a>
           </div>
