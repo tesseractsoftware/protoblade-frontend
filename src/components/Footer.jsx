@@ -1,8 +1,73 @@
+import { FaArrowUp, FaLinkedin } from "react-icons/fa";
+import { IoLogoGithub } from "react-icons/io";
+import { MdMail } from "react-icons/md";
+import { Link, NavLink } from "react-router-dom";
+
 export default function Footer() {
-    return (
-        <footer>
-            <p>Built by <a href="https://www.tesseractsoftware.co.uk" target="_blank"
-                    rel="noopener noreferrer">Tesseract Software</a></p>
-        </footer>
-    )
+  return (
+    <footer>
+      <div className="footer_main">
+        <div className="footer_brand">
+          <NavLink to="/" className="footer_logo_link">
+            <img
+              className="footer_logo_img"
+              src="/logo.png"
+              alt="Tesseract Software"
+            />
+            <span className="footer_logo_text">
+              <span>Proto</span>
+              <span>blade</span>
+            </span>
+          </NavLink>
+          <p className="footer_parent_brand">
+            Built by{" "}
+            <a
+              href="https://www.tesseractsoftware.co.uk"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Tesseract Software
+            </a>
+          </p>
+        </div>
+        <div>
+          <div className="footer_links">
+            <div className="footer_links_group">
+              <h3>Navigation</h3>
+              <NavLink to="/">Home</NavLink>
+              <NavLink to="/nomenclature">Nomenclature</NavLink>
+              <NavLink to="/design">Design</NavLink>
+              <NavLink to="/jobs">Jobs</NavLink>
+            </div>
+            <div className="footer_links_group">
+              <h3>Company</h3>
+              <NavLink to="/about">About Us</NavLink>
+              <NavLink to="/contact">Contact Us</NavLink>
+              <NavLink to="/privacy-policy">Privacy Policy</NavLink>
+              <NavLink to="/terms-of-service">Terms of Service</NavLink>
+            </div>
+          </div>
+        </div>
+        <div className="footer_other">
+          <div className="scroll-up_container">
+            <FaArrowUp />
+          </div>
+          <div className="footer_socials">
+            <a href="">
+              <FaLinkedin />
+            </a>
+            <a href="">
+              <MdMail />
+            </a>
+            <a href="">
+              <IoLogoGithub />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div className="footer_bottom">
+        <p>2026 Tesseract Software. All rights reserved</p>
+      </div>
+    </footer>
+  );
 }
