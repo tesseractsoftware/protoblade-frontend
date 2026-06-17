@@ -67,6 +67,8 @@ main {
 /* Header */
 
 .header {
+  position: sticky;
+  top: 0;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -74,6 +76,7 @@ main {
   border-bottom: var(--colour-border-light) 2px solid;
   align-items: center;
   background: var(--colour-bg-surface);
+  z-index: 100;
 }
 
 .header_logo a {
