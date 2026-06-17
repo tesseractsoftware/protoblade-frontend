@@ -6,7 +6,7 @@
 }
 
 .design_content {
-    width: 100%;
+    width: 80%;
     border: 1px solid var(--colour-border-light);
     border-radius: var(--radius-card);
     padding: 4rem;
@@ -16,6 +16,14 @@
 
 .design_content h1{
     font-weight: 500;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.design_content p{
+    font-weight: 300;
+    text-align: center;
+    color: var(--colour-text-muted);
 }
 
 .design_content_buttons {
@@ -27,7 +35,7 @@
 
 .design_content_buttons button {
     padding: 0.85rem 1.4rem;
-    width: 100%;
+    width: 40%;
     border: 1px solid var(--colour-bg-blue);
     border-radius: var(--radius-pill);
     background-color: var(--colour-bg-surface);
@@ -59,3 +67,94 @@
   background-color: var(--colour-primary-hover);
   color: var(--colour-text-white);
 }
+
+.design-accordion {
+    margin-top: 3rem;
+}
+
+.accordion_item {
+    border: 1px solid var(--colour-border);
+    border-radius: var(--radius-card);
+    padding: 1.3rem;
+}
+
+.accordion_header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.accordion_header_icon {
+    color: var(--colour-primary);
+}
+
+.accordion_inputs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.accordion_inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-weight: 400;
+  color: var(--colour-text-primary);
+}
+
+.accordion_inputs label span {
+  font-size: 0.95rem;
+}
+
+.accordion_inputs input {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--colour-border);
+  border-radius: 0.8rem;
+  background-color: var(--colour-bg-page);
+  font-size: 1rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.accordion_inputs input::placeholder {
+  color: var(--colour-text-muted);
+}
+
+.accordion_inputs input:focus {
+  outline: none;
+  border-color: var(--colour-primary);
+  background-color: var(--colour-bg-surface);
+  box-shadow: 0 0 0 3px var(--colour-bg-blue);
+}
+
+.accordion_controls {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 2rem;
+}
+
+.accordion_controls button {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--colour-primary);
+  color: var(--colour-text-white);
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+
+.accordion_controls button:disabled {
+  background-color: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
