@@ -31,7 +31,7 @@ export default function SurfaceReynoldsNumberInputs({
         </label>
       </div>
       <div className="accordion_controls">
-        <button type="button" disabled>
+        <button type="button" onClick={(e) => setSelectedInputSection("INLET")}>
           Back
         </button>
         <button

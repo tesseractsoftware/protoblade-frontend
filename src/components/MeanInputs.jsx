@@ -17,7 +17,9 @@ export default function MeanInputs({ setSelectedInputSection }) {
     }));
   };
 
-  const hasEmptyInput = Object.values(values).some((value) => value === "");
+  const hasEmptyInput = Object.values(selectValue).some(
+    (select) => select === "",
+  );
   return (
     <div className="accordion_content">
       <div className="accordion_select_wrapper">
@@ -157,7 +159,10 @@ export default function MeanInputs({ setSelectedInputSection }) {
         </div>
       )}
       <div className="accordion_controls">
-        <button type="button" disabled>
+        <button
+          type="button"
+          onClick={(e) => setSelectedInputSection("REYNOLDS_NUMBER")}
+        >
           Back
         </button>
         <button
