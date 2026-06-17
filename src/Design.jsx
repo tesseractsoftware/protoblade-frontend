@@ -22,13 +22,13 @@ export default function Design() {
           <p>Choose how you want to create your blade design</p>
           <div className="design_content_buttons">
             <button
-              onClick={(e) => setSelectedMode(Mode.WIZARD)}
+              onClick={() => setSelectedMode(Mode.WIZARD)}
               className={selectedMode === Mode.WIZARD ? "selected" : ""}
             >
               Wizard Mode
             </button>
             <button
-              onClick={(e) => setSelectedMode(Mode.STANDARD)}
+              onClick={() => setSelectedMode(Mode.STANDARD)}
               className={selectedMode === Mode.STANDARD ? "selected" : ""}
             >
               Standard Mode
@@ -38,7 +38,7 @@ export default function Design() {
             <div className={`accordion_item`}>
               <div
                 className="accordion_header"
-                onClick={(e) => setSelectedInputSection("INLET")}
+                onClick={() => setSelectedInputSection("INLET")}
               >
                 <p>Inlet</p>
                 {selectedInputSection === "INLET" ? (
@@ -61,7 +61,7 @@ export default function Design() {
             <div className={`accordion_item`}>
               <div
                 className="accordion_header"
-                onClick={(e) => setSelectedInputSection("REYNOLDS_NUMBER")}
+                onClick={() => setSelectedInputSection("REYNOLDS_NUMBER")}
               >
                 <p>Surface Reynolds Number</p>
                 {selectedInputSection === "REYNOLDS_NUMBER" ? (
@@ -84,7 +84,7 @@ export default function Design() {
             <div className={`accordion_item`}>
               <div
                 className="accordion_header"
-                onClick={(e) => setSelectedInputSection("MEAN")}
+                onClick={() => setSelectedInputSection("MEAN")}
               >
                 <p>Mean</p>
                 {selectedInputSection === "MEAN" ? (
@@ -107,7 +107,7 @@ export default function Design() {
             </div>
             <div
               className={`accordion_item ${selectedInputSection === "ANNULUS" ? "selected-input-section" : ""}`}
-              onClick={(e) => setSelectedInputSection("ANNULUS")}
+              onClick={() => setSelectedInputSection("ANNULUS")}
             >
               <div className="accordion_header">
                 <p>Annulus</p>

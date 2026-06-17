@@ -161,14 +161,14 @@ export default function MeanInputs({ setSelectedInputSection }) {
       <div className="accordion_controls">
         <button
           type="button"
-          onClick={(e) => setSelectedInputSection("REYNOLDS_NUMBER")}
+          onClick={() => setSelectedInputSection("REYNOLDS_NUMBER")}
         >
           Back
         </button>
         <button
           type="button"
           disabled={hasEmptyInput}
-          onClick={(e) => setSelectedInputSection("ANNULUS")}
+          onClick={() => setSelectedInputSection("ANNULUS")}
         >
           Next
         </button>
