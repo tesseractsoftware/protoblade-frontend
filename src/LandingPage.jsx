@@ -15,6 +15,7 @@ import { VscSendToRemoteAgent } from "react-icons/vsc";
 import { LuBookText } from "react-icons/lu";
 
 export default function LandingPage() {
+
   return (
     <main>
       <NavigationBar />

@@ -308,6 +308,7 @@ footer a:hover {
   background-color: var(--colour-bg-white-transparent);
   color: var(--colour-text-white);
   box-shadow: var(--shadow-strong);
+  cursor: pointer;
 }
 
 .footer_socials {

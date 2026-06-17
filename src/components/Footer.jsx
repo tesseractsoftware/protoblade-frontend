@@ -4,6 +4,13 @@ import { MdMail } from "react-icons/md";
 import { Link, NavLink } from "react-router-dom";
 
 export default function Footer() {
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }
+
   return (
     <footer>
       <div className="footer_main">
@@ -49,7 +56,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer_other">
-          <div className="scroll-up_container">
+          <div className="scroll-up_container" onClick={scrollToTop}>
             <FaArrowUp />
           </div>
           <div className="footer_socials">
