@@ -15,7 +15,6 @@ export default function InletInputs({ setSelectedInputSection }) {
 
   return (
     <div className="accordion_content">
-      <form action="">
         <div className="accordion_inputs">
           <label>
             <span>
@@ -83,7 +82,6 @@ export default function InletInputs({ setSelectedInputSection }) {
             Next
           </button>
         </div>
-      </form>
     </div>
   );
 }

@@ -4,6 +4,8 @@ import NavigationBar from "./components/NavigationBar";
 import { useState } from "react";
 import { FiMinusCircle, FiPlusCircle } from "react-icons/fi";
 import InletInputs from "./components/InletInputs";
+import SurfaceReynoldsNumberInputs from "./components/SurfaceReynoldsNumberInputs";
+import MeanInputs from "./components/MeanInputs";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -56,11 +58,11 @@ export default function Design() {
               )}
             </div>
 
-            <div
-              className={`accordion_item ${selectedInputSection === "REYNOLDS_NUMBER" ? "selected-input-section" : ""}`}
-              onClick={(e) => setSelectedInputSection("REYNOLDS_NUMBER")}
-            >
-              <div className="accordion_header">
+            <div className={`accordion_item`}>
+              <div
+                className="accordion_header"
+                onClick={(e) => setSelectedInputSection("REYNOLDS_NUMBER")}
+              >
                 <p>Surface Reynolds Number</p>
                 {selectedInputSection === "REYNOLDS_NUMBER" ? (
                   <div className="accordion_header_icon">
@@ -72,23 +74,18 @@ export default function Design() {
                   </div>
                 )}
               </div>
-              <div className="accordion_content">
-                {selectedInputSection === "REYNOLDS_NUMBER" && (
-                  <div className="accordion_inputs">
-                    <label>
-                      <span>Surface Reynolds Number</span>
-                      <input type="number" name="re_surf" required />
-                    </label>
-                  </div>
-                )}
-              </div>
+              {selectedInputSection === "REYNOLDS_NUMBER" && (
+                <SurfaceReynoldsNumberInputs
+                  setSelectedInputSection={setSelectedInputSection}
+                />
+              )}
             </div>
 
-            <div
-              className={`accordion_item ${selectedInputSection === "MEAN" ? "selected-input-section" : ""}`}
-              onClick={(e) => setSelectedInputSection("MEAN")}
-            >
-              <div className="accordion_header">
+            <div className={`accordion_item`}>
+              <div
+                className="accordion_header"
+                onClick={(e) => setSelectedInputSection("MEAN")}
+              >
                 <p>Mean</p>
                 {selectedInputSection === "MEAN" ? (
                   <div className="accordion_header_icon">
@@ -101,7 +98,11 @@ export default function Design() {
                 )}
               </div>
               <div className="accordion_content">
-                {selectedInputSection === "MEAN" && <p>Content</p>}
+                {selectedInputSection === "MEAN" && (
+                  <MeanInputs
+                    setSelectedInputSection={setSelectedInputSection}
+                  />
+                )}
               </div>
             </div>
             <div

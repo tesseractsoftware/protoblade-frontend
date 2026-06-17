@@ -103,9 +103,6 @@
   gap: 0.45rem;
   font-weight: 400;
   color: var(--colour-text-primary);
-}
-
-.accordion_inputs label span {
   font-size: 0.95rem;
 }
 
@@ -126,6 +123,34 @@
 }
 
 .accordion_inputs input:focus {
+  outline: none;
+  border-color: var(--colour-primary);
+  background-color: var(--colour-bg-surface);
+  box-shadow: 0 0 0 3px var(--colour-bg-blue);
+}
+
+.accordion_select_wrapper {
+  margin-top: 1.5rem;
+}
+
+.accordion_select_wrapper label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-weight: 400;
+  color: var(--colour-text-primary);
+  font-size: 0.95rem;
+}
+
+.accordion_select_wrapper select {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--colour-border);
+  border-radius: 0.8rem;
+  background-color: var(--colour-bg-page);
+  font-size: 1rem;
+}
+
+.accordion_select_wrapper select:focus {
   outline: none;
   border-color: var(--colour-primary);
   background-color: var(--colour-bg-surface);
