@@ -132,6 +132,10 @@
   box-shadow: 0 0 0 3px var(--colour-bg-blue);
 }
 
+.accordion_input_mandatory {
+    color: red;
+}
+
 .accordion_controls {
     display: flex;
     flex-direction: row;
