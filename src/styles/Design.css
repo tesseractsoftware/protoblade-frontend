@@ -1,0 +1,61 @@
+.design {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4rem;
+}
+
+.design_content {
+    width: 100%;
+    border: 1px solid var(--colour-border-light);
+    border-radius: var(--radius-card);
+    padding: 4rem;
+    background-color: var(--colour-bg-surface);
+    box-shadow: var(--shadow-soft);
+}
+
+.design_content h1{
+    font-weight: 500;
+}
+
+.design_content_buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.design_content_buttons button {
+    padding: 0.85rem 1.4rem;
+    width: 100%;
+    border: 1px solid var(--colour-bg-blue);
+    border-radius: var(--radius-pill);
+    background-color: var(--colour-bg-surface);
+    color: var(--colour-text-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.03rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.design_content_buttons button:hover {
+    background-color: var(--colour-bg-soft-blue);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+.design_content_buttons button:active {
+    background-color: var(--colour-primary);
+    box-shadow: var(--shadow-primary);
+}
+
+.design_content_buttons button.selected {
+  background-color: var(--colour-primary-hover);
+  color: var(--colour-text-white);
+}
