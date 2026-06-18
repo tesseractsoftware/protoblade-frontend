@@ -106,12 +106,6 @@
   font-size: 0.95rem;
 }
 
-.accordion_input_commas {
-  font-size: 0.8rem;
-  font-weight: 200;
-  color: var(--colour-text-muted);
-}
-
 .accordion_inputs input {
   padding: 0.85rem 1rem;
   border: 1px solid var(--colour-border);
@@ -165,6 +159,42 @@
 
 .accordion_input_mandatory {
     color: red;
+}
+
+.annulus_default {
+  margin-top: 1.5rem;
+}
+
+.annulus_single_input label{
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-weight: 400;
+  color: var(--colour-text-primary);
+  font-size: 0.95rem;
+}
+
+.annulus_single_input input {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--colour-border);
+  border-radius: 0.8rem;
+  background-color: var(--colour-bg-page);
+  font-size: 1rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.annulus_single_input input::placeholder {
+  color: var(--colour-text-muted);
+}
+
+.annulus_single_input input:focus {
+  outline: none;
+  border-color: var(--colour-primary);
+  background-color: var(--colour-bg-surface);
+  box-shadow: 0 0 0 3px var(--colour-bg-blue);
 }
 
 .accordion_controls {

@@ -3,12 +3,16 @@ import { useState } from "react";
 export default function AnnulusInputs({ setSelectedInputSection }) {
   const [annulusType, setAnnulusType] = useState("");
 
+  const [numberOfRows, setNumberOfRows] = useState(0);
+
+  const handleNumberOfRowsChange = (e) => {
+    setNumberOfRows(e.target.value);
+  };
+
   //State to manage the inputs
   const [defaultValues, setDefaultValues] = useState({
     AR_gap: [],
-    AR_gapText: "",
     AR_chord: [],
-    AR_chordText: "",
   });
 
   const [fixedAxialChordValues, setFixedAxialChordValues] = useState({
@@ -22,23 +26,18 @@ export default function AnnulusInputs({ setSelectedInputSection }) {
     setAnnulusType(e.target.value);
   };
 
-  const handledefaultValuesChange = (e) => {
+  const handledefaultValuesChange = (e, index) => {
     const name = e.target.name;
     const value = e.target.value;
 
-    const arrayName = name.replace("Text", "");
-
-    const floatArray = value
-      .split(",")
-      .map((item) => item.trim())
-      .filter((item) => item !== "")
-      .map(Number);
-
-    setDefaultValues((prevDefaultValues) => ({
-      ...prevDefaultValues,
-      [name]: value,
-      [arrayName]: floatArray,
-    }));
+    setDefaultValues((prevDefaultValues) => {
+      const updatedArray = [...prevDefaultValues[name]];
+      updatedArray[index] = value;
+      return {
+        ...prevDefaultValues,
+        [name]: updatedArray,
+      };
+    });
   };
 
   const handleAxialChordValuesChange = (e) => {
@@ -90,37 +89,55 @@ export default function AnnulusInputs({ setSelectedInputSection }) {
         </label>
       </div>
       {annulusType === "default" && (
-        <div className="accordion_inputs">
-          <label>
-            <span>
-              Meridional chord aspect ratio <small>(-)</small>
-              <span className="accordion_input_mandatory"> *</span>
-            </span>
-            <span className="accordion_input_commas">
-              Enter multiple values separated by commas, e.g. : 1.0, 1.2
-            </span>
-            <input
-              type="text"
-              name="AR_gapText"
-              value={defaultValues.AR_gapText}
-              onChange={handledefaultValuesChange}
-            />
-          </label>
-          <label>
-            <span>
-              Span to meridional chord aspect ratio <small>(-)</small>
-              <span className="accordion_input_mandatory"> *</span>
-            </span>
-            <span className="accordion_input_commas">
-              Enter multiple values separated by commas, e.g. : 1.0, 1.2
-            </span>
-            <input
-              type="text"
-              name="AR_chordText"
-              value={defaultValues.AR_chordText}
-              onChange={handledefaultValuesChange}
-            />
-          </label>
+        <div className="annulus_default">
+          <div className="annulus_single_input">
+            <label>
+              <span>
+                Enter number of rows
+                <span className="accordion_input_mandatory"> *</span>
+              </span>
+              <input
+                type="number"
+                name="numberOfRowsInput"
+                onChange={handleNumberOfRowsChange}
+              />
+            </label>
+          </div>
+
+          {numberOfRows > 0 && (
+            <div>
+              {Array.from({ length: numberOfRows }).map((_, index) => {
+                return (
+                  <div className="accordion_inputs" key={index}>
+                    <label>
+                      <span>
+                        Meridional chord aspect ratio <small>(-)</small>
+                        <span className="accordion_input_mandatory"> *</span>
+                      </span>
+                      <input
+                        type="number"
+                        name="AR_gap"
+                        value={defaultValues.AR_gap[index] ?? ""}
+                        onChange={(e) => handledefaultValuesChange(e, index)}
+                      />
+                    </label>
+                    <label>
+                      <span>
+                        Span to meridional chord aspect ratio <small>(-)</small>
+                        <span className="accordion_input_mandatory"> *</span>
+                      </span>
+                      <input
+                        type="number"
+                        name="AR_chord"
+                        value={defaultValues.AR_chord[index] ?? ""}
+                        onChange={(e) => handledefaultValuesChange(e, index)}
+                      />
+                    </label>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 
