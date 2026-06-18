@@ -4,20 +4,88 @@ export default function MeanInputs({ setSelectedInputSection }) {
   //State to manage the inputs
 
   const [meanLineType, setMeanLineType] = useState("");
-  const [values, setValues] = useState({});
+  const [turbineCascadeValues, setTurbineCascadeValues] = useState({
+    span: ["", ""],
+    Alpha: ["", ""],
+    Ma2: "",
+    Yh: "",
+    htr: "",
+    RR: "",
+    Beta: "",
+  });
+
+  const [axialTurbineValues, setAxialTurbineValues] = useState({
+    mdot: "",
+    rrms: "",
+    psi: "",
+    phi2: "",
+    Ma2: "",
+    facMa3_rel: "",
+    zeta: ["", ""],
+    Ys: ["", ""],
+  });
 
   const handleChangeMeanLineType = (e) => {
     setMeanLineType(e.target.value);
   };
 
-  const handleChange = (e) => {
-    setValues((prevValue) => ({
-      ...prevValue,
+  const handleTurbineChange = (e) => {
+    setTurbineCascadeValues((prevTurbineCascadeValue) => ({
+      ...prevTurbineCascadeValue,
       [e.target.name]: e.target.value,
     }));
   };
 
+  const handleTurbineArrayChange = (fieldName, index, e) => {
+    setTurbineCascadeValues((prevTurbineCascadeValue) => {
+      const updatedArray = [...prevTurbineCascadeValue[fieldName]];
+      updatedArray[index] = e.target.value;
+      return {
+        ...prevTurbineCascadeValue,
+        [fieldName]: updatedArray,
+      };
+    });
+  };
+
+  const handleAxialChange = (e) => {
+    setAxialTurbineValues((prevAxialTurbineValue) => ({
+      ...prevAxialTurbineValue,
+      [e.target.name]: e.target.value,
+    }));
+  };
+
+  const handleAxialArrayChange = (fieldName, index, e) => {
+    setAxialTurbineValues((prevAxialTurbineValue) => {
+      const updatedArray = [...prevAxialTurbineValue[fieldName]];
+      updatedArray[index] = e.target.value;
+      return {
+        ...prevAxialTurbineValue,
+        [fieldName]: updatedArray,
+      };
+    });
+  };
+
   const notSelectMeanLineType = meanLineType === "";
+
+  const isTurbineValuesEmpty =
+    turbineCascadeValues.span.every((value) => value === "") ||
+    turbineCascadeValues.Alpha.every((value) => value === "") ||
+    turbineCascadeValues.Ma2 === "" ||
+    turbineCascadeValues.Yh === "" ||
+    turbineCascadeValues.htr === "" ||
+    turbineCascadeValues.RR === "" ||
+    turbineCascadeValues.Beta === "";
+
+  const isAxialValuesEmpty =
+    axialTurbineValues.mdot === "" ||
+    axialTurbineValues.rrms === "" ||
+    axialTurbineValues.psi === "" ||
+    axialTurbineValues.phi2 === "" ||
+    axialTurbineValues.Ma2 === "" ||
+    axialTurbineValues.facMa3_rel === "" ||
+    axialTurbineValues.zeta.every((value) => value === "") ||
+    axialTurbineValues.Ys.every((value) => value === "");
+
   return (
     <div className="accordion_content">
       <div className="accordion_select_wrapper">
@@ -48,8 +116,8 @@ export default function MeanInputs({ setSelectedInputSection }) {
             <input
               type="number"
               name="inletSpan"
-              value={values.span || ""}
-              onChange={handleChange}
+              value={turbineCascadeValues.span[0]}
+              onChange={(e) => handleTurbineArrayChange("span", 0, e)}
             />
           </label>
           <label>
@@ -60,8 +128,8 @@ export default function MeanInputs({ setSelectedInputSection }) {
             <input
               type="number"
               name="outletSpan"
-              value={values.span || ""}
-              onChange={handleChange}
+              value={turbineCascadeValues.span[1]}
+              onChange={(e) => handleTurbineArrayChange("span", 1, e)}
             />
           </label>
 
@@ -73,8 +141,8 @@ export default function MeanInputs({ setSelectedInputSection }) {
             <input
               type="number"
               name="inletAlpha"
-              value={values.Alpha || ""}
-              onChange={handleChange}
+              value={turbineCascadeValues.Alpha[0]}
+              onChange={(e) => handleTurbineArrayChange("Alpha", 0, e)}
             />
           </label>
           <label>
@@ -85,8 +153,8 @@ export default function MeanInputs({ setSelectedInputSection }) {
             <input
               type="number"
               name="outletAlpha"
-              value={values.Alpha || ""}
-              onChange={handleChange}
+              value={turbineCascadeValues.Alpha[1]}
+              onChange={(e) => handleTurbineArrayChange("Alpha", 1, e)}
             />
           </label>
 
@@ -98,8 +166,8 @@ export default function MeanInputs({ setSelectedInputSection }) {
             <input
               type="number"
               name="Ma2"
-              value={values.Ma2 || ""}
-              onChange={handleChange}
+              value={turbineCascadeValues.Ma2}
+              onChange={handleTurbineChange}
             />
           </label>
 
@@ -111,8 +179,8 @@ export default function MeanInputs({ setSelectedInputSection }) {
             <input
               type="number"
               name="Yh"
-              value={values.Yh || ""}
-              onChange={handleChange}
+              value={turbineCascadeValues.Yh}
+              onChange={handleTurbineChange}
             />
           </label>
 
@@ -124,8 +192,8 @@ export default function MeanInputs({ setSelectedInputSection }) {
             <input
               type="number"
               name="htr"
-              value={values.htr || ""}
-              onChange={handleChange}
+              value={turbineCascadeValues.htr}
+              onChange={handleTurbineChange}
             />
           </label>
 
@@ -137,8 +205,8 @@ export default function MeanInputs({ setSelectedInputSection }) {
             <input
               type="number"
               name="RR"
-              value={values.RR || ""}
-              onChange={handleChange}
+              value={turbineCascadeValues.RR}
+              onChange={handleTurbineChange}
             />
           </label>
 
@@ -150,8 +218,140 @@ export default function MeanInputs({ setSelectedInputSection }) {
             <input
               type="number"
               name="Beta"
-              value={values.Beta || ""}
-              onChange={handleChange}
+              value={turbineCascadeValues.Beta}
+              onChange={handleTurbineChange}
+            />
+          </label>
+        </div>
+      )}
+
+      {meanLineType === "axial_turbine" && (
+        <div className="accordion_inputs">
+          <label>
+            <span>
+              Mass Flow Rate <small>(kg/s)</small>
+              <span className="accordion_input_mandatory"> *</span>
+            </span>
+            <input
+              type="number"
+              name="mdot"
+              value={axialTurbineValues.mdot}
+              onChange={handleAxialChange}
+            />
+          </label>
+
+          <label>
+            <span>
+              Root Mean Square Radius <small>(m)</small>
+              <span className="accordion_input_mandatory"> *</span>
+            </span>
+            <input
+              type="number"
+              name="rrms"
+              value={axialTurbineValues.rrms}
+              onChange={handleAxialChange}
+            />
+          </label>
+
+          <label>
+            <span>
+              Stage Loading Coefficient <small>(-)</small>
+              <span className="accordion_input_mandatory"> *</span>
+            </span>
+            <input
+              type="number"
+              name="psi"
+              value={axialTurbineValues.psi}
+              onChange={handleAxialChange}
+            />
+          </label>
+
+          <label>
+            <span>
+              Rotor Inlet Flow Coefficient <small>(-)</small>
+              <span className="accordion_input_mandatory"> *</span>
+            </span>
+            <input
+              type="number"
+              name="phi2"
+              value={axialTurbineValues.phi2}
+              onChange={handleAxialChange}
+            />
+          </label>
+
+          <label>
+            <span>
+              Vane Exit Mach Number <small>(-)</small>
+              <span className="accordion_input_mandatory"> *</span>
+            </span>
+            <input
+              type="number"
+              name="Ma2"
+              value={axialTurbineValues.Ma2}
+              onChange={handleAxialChange}
+            />
+          </label>
+
+          <label>
+            <span>
+              Rotor Relative Mach Number Factor <small>(-)</small>
+              <span className="accordion_input_mandatory"> *</span>
+            </span>
+            <input
+              type="number"
+              name="facMa3_rel"
+              value={axialTurbineValues.facMa3_rel}
+              onChange={handleAxialChange}
+            />
+          </label>
+
+          <label>
+            <span>
+              Axial velocity ratios <small>(-)</small>
+              <span className="accordion_input_mandatory"> *</span>
+            </span>
+            <input
+              type="number"
+              name="zeta"
+              value={axialTurbineValues.zeta[0]}
+              onChange={(e) => handleAxialArrayChange("zeta", 0, e)}
+            />
+          </label>
+          <label>
+            <span>
+              Axial velocity ratios <small>(-)</small>
+              <span className="accordion_input_mandatory"> *</span>
+            </span>
+            <input
+              type="number"
+              name="zeta"
+              value={axialTurbineValues.zeta[1]}
+              onChange={(e) => handleAxialArrayChange("zeta", 1, e)}
+            />
+          </label>
+
+          <label>
+            <span>
+              Entropy loss coefficient <small>(-)</small>
+              <span className="accordion_input_mandatory"> *</span>
+            </span>
+            <input
+              type="number"
+              name="Ys"
+              value={axialTurbineValues.Ys[0]}
+              onChange={(e) => handleAxialArrayChange("Ys", 0, e)}
+            />
+          </label>
+          <label>
+            <span>
+              Entropy loss coefficient <small>(-)</small>
+              <span className="accordion_input_mandatory"> *</span>
+            </span>
+            <input
+              type="number"
+              name="Ys"
+              value={axialTurbineValues.Ys[1]}
+              onChange={(e) => handleAxialArrayChange("Ys", 1, e)}
             />
           </label>
         </div>
@@ -165,7 +365,11 @@ export default function MeanInputs({ setSelectedInputSection }) {
         </button>
         <button
           type="button"
-          disabled={notSelectMeanLineType}
+          disabled={
+            notSelectMeanLineType ||
+            (meanLineType === "turbine_cascade" && isTurbineValuesEmpty) ||
+            (meanLineType === "axial_turbine" && isAxialValuesEmpty)
+          }
           onClick={() => setSelectedInputSection("ANNULUS")}
         >
           Next
