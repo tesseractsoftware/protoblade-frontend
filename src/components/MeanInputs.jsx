@@ -3,11 +3,11 @@ import { useState } from "react";
 export default function MeanInputs({ setSelectedInputSection }) {
   //State to manage the inputs
 
-  const [selectValue, setSelectValue] = useState({ meanLineType: "" });
+  const [meanLineType, setMeanLineType] = useState("");
   const [values, setValues] = useState({});
 
-  const handleChangeSelect = (e) => {
-    setSelectValue({ [e.target.name]: e.target.value });
+  const handleChangeMeanLineType = (e) => {
+    setMeanLineType(e.target.value);
   };
 
   const handleChange = (e) => {
@@ -17,30 +17,28 @@ export default function MeanInputs({ setSelectedInputSection }) {
     }));
   };
 
-  const hasEmptyInput = Object.values(selectValue).some(
-    (select) => select === "",
-  );
+  const notSelectMeanLineType = meanLineType === "";
   return (
     <div className="accordion_content">
       <div className="accordion_select_wrapper">
         <label>
           <span>
-            Mean Line Type Select
+            Select Mean Line Type
             <span className="accordion_input_mandatory"> *</span>
           </span>
           <select
             name="meanLineType"
-            value={selectValue.meanLineType}
-            onChange={handleChangeSelect}
+            value={meanLineType.meanLineType}
+            onChange={handleChangeMeanLineType}
           >
-            <option value="">Select mean line type</option>
+            <option value="">Select Mean Line Type</option>
             <option value="turbine_cascade">Turbine Cascade</option>
             <option value="axial_turbine">Axial Turbine</option>
           </select>
         </label>
       </div>
 
-      {selectValue.meanLineType === "turbine_cascade" && (
+      {meanLineType === "turbine_cascade" && (
         <div className="accordion_inputs">
           <label>
             <span>
@@ -94,7 +92,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
 
           <label>
             <span>
-              Exit Mach number{" "}
+              Exit Mach number <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
             </span>
             <input
@@ -107,7 +105,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
 
           <label>
             <span>
-              Energy loss coeffienct{" "}
+              Energy loss coeffient <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
             </span>
             <input
@@ -120,7 +118,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
 
           <label>
             <span>
-              Inlet hub to tip ratio{" "}
+              Inlet hub to tip ratio <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
             </span>
             <input
@@ -133,7 +131,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
 
           <label>
             <span>
-              Outlet ot inlet radius ration{" "}
+              Outlet ot inlet radius ratio <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
             </span>
             <input
@@ -146,7 +144,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
 
           <label>
             <span>
-              Inlet and outlet pitch angles{" "}
+              Inlet and outlet pitch angles <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
             </span>
             <input
@@ -167,7 +165,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
         </button>
         <button
           type="button"
-          disabled={hasEmptyInput}
+          disabled={notSelectMeanLineType}
           onClick={() => setSelectedInputSection("ANNULUS")}
         >
           Next

@@ -19,7 +19,7 @@ export default function SurfaceReynoldsNumberInputs({
       <div className="accordion_inputs">
         <label>
           <span>
-            Surface Reynolds Number
+            Surface Reynolds Numbersm <small>(-)</small>
             <span className="accordion_input_mandatory"> *</span>
           </span>
           <input
