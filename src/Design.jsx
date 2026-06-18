@@ -39,7 +39,11 @@ export default function Design() {
             <div className={`accordion_item`}>
               <div
                 className="accordion_header"
-                onClick={() => setSelectedInputSection("INLET")}
+                onClick={() =>
+                  setSelectedInputSection((prevSelectedInput) =>
+                    prevSelectedInput === "INLET" ? "" : "INLET",
+                  )
+                }
               >
                 <p>Inlet</p>
                 {selectedInputSection === "INLET" ? (
@@ -62,7 +66,13 @@ export default function Design() {
             <div className={`accordion_item`}>
               <div
                 className="accordion_header"
-                onClick={() => setSelectedInputSection("REYNOLDS_NUMBER")}
+                onClick={() =>
+                  setSelectedInputSection((prevSelectedInput) =>
+                    prevSelectedInput === "REYNOLDS_NUMBER"
+                      ? ""
+                      : "REYNOLDS_NUMBER",
+                  )
+                }
               >
                 <p>Surface Reynolds Number</p>
                 {selectedInputSection === "REYNOLDS_NUMBER" ? (
@@ -85,7 +95,11 @@ export default function Design() {
             <div className={`accordion_item`}>
               <div
                 className="accordion_header"
-                onClick={() => setSelectedInputSection("MEAN")}
+                onClick={() =>
+                  setSelectedInputSection((prevSelectedInput) =>
+                    prevSelectedInput === "MEAN" ? "" : "MEAN",
+                  )
+                }
               >
                 <p>Mean</p>
                 {selectedInputSection === "MEAN" ? (
@@ -109,7 +123,11 @@ export default function Design() {
             <div className={`accordion_item`}>
               <div
                 className="accordion_header"
-                onClick={() => setSelectedInputSection("ANNULUS")}
+                onClick={() =>
+                  setSelectedInputSection((prevSelectedInput) =>
+                    prevSelectedInput === "ANNULUS" ? "" : "ANNULUS",
+                  )
+                }
               >
                 <p>Annulus</p>
                 {selectedInputSection === "ANNULUS" ? (
@@ -134,7 +152,11 @@ export default function Design() {
             <div className={`accordion_item`}>
               <div
                 className="accordion_header"
-                onClick={() => setSelectedInputSection("BLADES")}
+                onClick={() =>
+                  setSelectedInputSection((prevSelectedInput) =>
+                    prevSelectedInput === "BLADES" ? "" : "BLADES",
+                  )
+                }
               >
                 <p>Blades</p>
                 {selectedInputSection === "BLADES" ? (
@@ -155,7 +177,11 @@ export default function Design() {
             <div className={`accordion_item`}>
               <div
                 className="accordion_header"
-                onClick={() => setSelectedInputSection("NBLADE")}
+                onClick={() =>
+                  setSelectedInputSection((prevSelectedInput) =>
+                    prevSelectedInput === "NBLADE" ? "" : "NBLADE",
+                  )
+                }
               >
                 <p>N Blades</p>
                 {selectedInputSection === "NBLADE" ? (
