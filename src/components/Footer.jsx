@@ -18,7 +18,7 @@ export default function Footer() {
           <NavLink to="/" className="footer_logo_link">
             <img
               className="footer_logo_img"
-              src="/logo.png"
+              src="/logo_50x50.png"
               alt="Tesseract Software"
             />
             <span className="footer_logo_text">
@@ -66,7 +66,7 @@ export default function Footer() {
             >
               <FaLinkedin />
             </a>
-            <a href="">
+            <a href="mailto:support@tesseractsoftware.co.uk">
               <MdMail />
             </a>
             <a href="https://github.com/tesseractsoftware" target="_blank">
