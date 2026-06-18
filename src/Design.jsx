@@ -6,6 +6,7 @@ import { FiMinusCircle, FiPlusCircle } from "react-icons/fi";
 import InletInputs from "./components/InletInputs";
 import SurfaceReynoldsNumberInputs from "./components/SurfaceReynoldsNumberInputs";
 import MeanInputs from "./components/MeanInputs";
+import AnnulusInputs from "./components/AnnulusInputs";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -105,11 +106,11 @@ export default function Design() {
                 )}
               </div>
             </div>
-            <div
-              className={`accordion_item ${selectedInputSection === "ANNULUS" ? "selected-input-section" : ""}`}
-              onClick={() => setSelectedInputSection("ANNULUS")}
-            >
-              <div className="accordion_header">
+            <div className={`accordion_item`}>
+              <div
+                className="accordion_header"
+                onClick={() => setSelectedInputSection("ANNULUS")}
+              >
                 <p>Annulus</p>
                 {selectedInputSection === "ANNULUS" ? (
                   <div className="accordion_header_icon">
@@ -122,7 +123,53 @@ export default function Design() {
                 )}
               </div>
               <div className="accordion_content">
-                {selectedInputSection === "ANNULUS" && <p>Content</p>}
+                {selectedInputSection === "ANNULUS" && (
+                  <AnnulusInputs
+                    setSelectedInputSection={setSelectedInputSection}
+                  />
+                )}
+              </div>
+            </div>
+
+            <div className={`accordion_item`}>
+              <div
+                className="accordion_header"
+                onClick={() => setSelectedInputSection("BLADES")}
+              >
+                <p>Blades</p>
+                {selectedInputSection === "BLADES" ? (
+                  <div className="accordion_header_icon">
+                    <FiMinusCircle />
+                  </div>
+                ) : (
+                  <div className="accordion_header_icon">
+                    <FiPlusCircle />
+                  </div>
+                )}
+              </div>
+              <div className="accordion_content">
+                {selectedInputSection === "BLADES" && <p>Content</p>}
+              </div>
+            </div>
+
+            <div className={`accordion_item`}>
+              <div
+                className="accordion_header"
+                onClick={() => setSelectedInputSection("NBLADE")}
+              >
+                <p>N Blades</p>
+                {selectedInputSection === "NBLADE" ? (
+                  <div className="accordion_header_icon">
+                    <FiMinusCircle />
+                  </div>
+                ) : (
+                  <div className="accordion_header_icon">
+                    <FiPlusCircle />
+                  </div>
+                )}
+              </div>
+              <div className="accordion_content">
+                {selectedInputSection === "NBLADE" && <p>Content</p>}
               </div>
             </div>
           </section>
