@@ -84,10 +84,47 @@
     justify-content: space-between;
     font-size: 1.5rem;
     font-weight: 500;
+    cursor: pointer;
 }
 
 .accordion_header_icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     color: var(--colour-primary);
+    border: 3px solid var(--colour-primary);
+    border-radius: var(--radius-pill);
+    transition: transform 0.5s ease;
+}
+
+.accordion_header_icon.open {
+    transform: rotate(360deg);
+}
+
+.accordion_header_icon_other {
+  color: var(--colour-primary);
+  transition: transform 0.3s ease;
+}
+
+.accordion_header_icon_other.open {
+  transform: rotate(-45deg);
+}
+
+
+.accordion_content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+
+.accordion_content.open {
+  grid-template-rows: 1fr;
+}
+
+.accordion_content_inner {
+  overflow: hidden;
 }
 
 .accordion_inputs {

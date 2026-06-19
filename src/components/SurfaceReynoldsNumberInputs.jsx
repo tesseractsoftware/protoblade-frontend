@@ -15,7 +15,7 @@ export default function SurfaceReynoldsNumberInputs({
 
   const hasEmptyInput = Object.values(values).some((value) => value === "");
   return (
-    <div className="accordion_content">
+    <div>
       <div className="accordion_inputs">
         <label>
           <span>

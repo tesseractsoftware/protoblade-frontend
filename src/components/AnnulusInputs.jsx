@@ -63,7 +63,7 @@ export default function AnnulusInputs({ setSelectedInputSection }) {
   ).some((value) => value === "");
 
   return (
-    <div className="accordion_content">
+    <div>
       <div className="accordion_select_wrapper">
         <label>
           <span>

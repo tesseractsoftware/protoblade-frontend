@@ -87,7 +87,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
     axialTurbineValues.Ys.every((value) => value === "");
 
   return (
-    <div className="accordion_content">
+    <div>
       <div className="accordion_select_wrapper">
         <label>
           <span>

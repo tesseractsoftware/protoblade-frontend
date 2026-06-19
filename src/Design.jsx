@@ -47,21 +47,22 @@ export default function Design() {
                 }
               >
                 <p>Inlet</p>
-                {selectedInputSection === "INLET" ? (
-                  <div className="accordion_header_icon">
-                    <FiMinusCircle />
-                  </div>
-                ) : (
-                  <div className="accordion_header_icon">
-                    <FiPlusCircle />
-                  </div>
-                )}
+                <div
+                  className={`accordion_header_icon ${selectedInputSection === "INLET" ? "open" : ""}`}
+                >
+                  {selectedInputSection === "INLET" ? "-" : "+"}
+                </div>
               </div>
-              {selectedInputSection === "INLET" && (
-                <InletInputs
-                  setSelectedInputSection={setSelectedInputSection}
-                />
-              )}
+
+              <div
+                className={`accordion_content ${selectedInputSection === "INLET" ? "open" : ""}`}
+              >
+                <div className="accordion_content_inner">
+                  <InletInputs
+                    setSelectedInputSection={setSelectedInputSection}
+                  />
+                </div>
+              </div>
             </div>
 
             <div className={`accordion_item`}>
@@ -76,21 +77,21 @@ export default function Design() {
                 }
               >
                 <p>Surface Reynolds Number</p>
-                {selectedInputSection === "REYNOLDS_NUMBER" ? (
-                  <div className="accordion_header_icon">
-                    <FiMinusCircle />
-                  </div>
-                ) : (
-                  <div className="accordion_header_icon">
-                    <FiPlusCircle />
-                  </div>
-                )}
+                <div
+                  className={`accordion_header_icon ${selectedInputSection === "REYNOLDS_NUMBER" ? "open" : ""}`}
+                >
+                  {selectedInputSection === "REYNOLDS_NUMBER" ? "-" : "+"}
+                </div>
               </div>
-              {selectedInputSection === "REYNOLDS_NUMBER" && (
-                <SurfaceReynoldsNumberInputs
-                  setSelectedInputSection={setSelectedInputSection}
-                />
-              )}
+              <div
+                className={`accordion_content ${selectedInputSection === "REYNOLDS_NUMBER" ? "open" : ""}`}
+              >
+                <div className="accordion_content_inner">
+                  <SurfaceReynoldsNumberInputs
+                    setSelectedInputSection={setSelectedInputSection}
+                  />
+                </div>
+              </div>
             </div>
 
             <div className={`accordion_item`}>
@@ -103,22 +104,20 @@ export default function Design() {
                 }
               >
                 <p>Mean</p>
-                {selectedInputSection === "MEAN" ? (
-                  <div className="accordion_header_icon">
-                    <FiMinusCircle />
-                  </div>
-                ) : (
-                  <div className="accordion_header_icon">
-                    <FiPlusCircle />
-                  </div>
-                )}
+                <div
+                  className={`accordion_header_icon_other ${selectedInputSection === "MEAN" ? "open" : ""}`}
+                >
+                  <FiPlusCircle />
+                </div>
               </div>
-              <div className="accordion_content">
-                {selectedInputSection === "MEAN" && (
+              <div
+                className={`accordion_content ${selectedInputSection === "MEAN" ? "open" : ""}`}
+              >
+                <div className="accordion_content_inner">
                   <MeanInputs
                     setSelectedInputSection={setSelectedInputSection}
                   />
-                )}
+                </div>
               </div>
             </div>
             <div className={`accordion_item`}>
@@ -131,22 +130,20 @@ export default function Design() {
                 }
               >
                 <p>Annulus</p>
-                {selectedInputSection === "ANNULUS" ? (
-                  <div className="accordion_header_icon">
-                    <FiMinusCircle />
-                  </div>
-                ) : (
-                  <div className="accordion_header_icon">
-                    <FiPlusCircle />
-                  </div>
-                )}
+                <div
+                  className={`accordion_header_icon ${selectedInputSection === "ANNULUS" ? "open" : ""}`}
+                >
+                  {selectedInputSection === "ANNULUS" ? "-" : "+"}
+                </div>
               </div>
-              <div className="accordion_content">
-                {selectedInputSection === "ANNULUS" && (
+              <div
+                className={`accordion_content ${selectedInputSection === "ANNULUS" ? "open" : ""}`}
+              >
+                <div className="accordion_content_inner">
                   <AnnulusInputs
                     setSelectedInputSection={setSelectedInputSection}
                   />
-                )}
+                </div>
               </div>
             </div>
 
@@ -160,18 +157,18 @@ export default function Design() {
                 }
               >
                 <p>Blades</p>
-                {selectedInputSection === "BLADES" ? (
-                  <div className="accordion_header_icon">
-                    <FiMinusCircle />
-                  </div>
-                ) : (
-                  <div className="accordion_header_icon">
-                    <FiPlusCircle />
-                  </div>
-                )}
+                <div
+                  className={`accordion_header_icon ${selectedInputSection === "BLADES" ? "open" : ""}`}
+                >
+                  {selectedInputSection === "BLADES" ? "-" : "+"}
+                </div>
               </div>
-              <div className="accordion_content">
-                {selectedInputSection === "BLADES" && <p>Content</p>}
+              <div
+                className={`accordion_content ${selectedInputSection === "BLADES" ? "open" : ""}`}
+              >
+                <div className="accordion_content_inner">
+                  <p>Content</p>
+                </div>
               </div>
             </div>
 
@@ -185,22 +182,20 @@ export default function Design() {
                 }
               >
                 <p>N Blades</p>
-                {selectedInputSection === "NBLADE" ? (
-                  <div className="accordion_header_icon">
-                    <FiMinusCircle />
-                  </div>
-                ) : (
-                  <div className="accordion_header_icon">
-                    <FiPlusCircle />
-                  </div>
-                )}
+                <div
+                  className={`accordion_header_icon ${selectedInputSection === "NBLADE" ? "open" : ""}`}
+                >
+                  {selectedInputSection === "NBLADE" ? "-" : "+"}
+                </div>
               </div>
-              <div className="accordion_content">
-                {selectedInputSection === "NBLADE" && (
+              <div
+                className={`accordion_content ${selectedInputSection === "NBLADE" ? "open" : ""}`}
+              >
+                <div className="accordion_content_inner">
                   <NBladeInputs
                     setSelectedInputSection={selectedInputSection}
                   />
-                )}
+                </div>
               </div>
             </div>
           </section>
