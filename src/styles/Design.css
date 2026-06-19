@@ -53,9 +53,8 @@
 }
 
 .design_content_buttons button:hover {
-    background-color: var(--colour-bg-soft-blue);
+    background-color: var(--colour-bg-blue);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-soft);
 }
 
 .design_content_buttons button:active {
@@ -293,7 +292,8 @@
 
 
 .accordion_controls button:disabled {
-  background-color: #e5e7eb;
+  /* background-color: #e5e7eb; */
+  background-color: #e7f1ff;
   color: #9ca3af;
   cursor: not-allowed;
   opacity: 1;

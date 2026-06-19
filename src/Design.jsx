@@ -13,7 +13,7 @@ import { FaMinus, FaMinusCircle, FaPlusCircle } from "react-icons/fa";
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
 export default function Design() {
-  const [selectedMode, setSelectedMode] = useState(null);
+  const [selectedMode, setSelectedMode] = useState("STANDARD");
   const [selectedInputSection, setSelectedInputSection] = useState("INLET");
 
   return (
@@ -25,16 +25,16 @@ export default function Design() {
           <p>Choose how you want to create your blade design</p>
           <div className="design_content_buttons">
             <button
-              onClick={() => setSelectedMode(Mode.WIZARD)}
-              className={selectedMode === Mode.WIZARD ? "selected" : ""}
-            >
-              Wizard Mode
-            </button>
-            <button
               onClick={() => setSelectedMode(Mode.STANDARD)}
               className={selectedMode === Mode.STANDARD ? "selected" : ""}
             >
               Standard Mode
+            </button>
+            <button
+              onClick={() => setSelectedMode(Mode.WIZARD)}
+              className={selectedMode === Mode.WIZARD ? "selected" : ""}
+            >
+              Wizard Mode
             </button>
           </div>
           <section className="design-accordion">
