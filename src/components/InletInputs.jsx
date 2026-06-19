@@ -49,7 +49,7 @@ export default function InletInputs({ setSelectedInputSection }) {
       <div className="accordion_inputs">
         <label>
           <span>
-            Total pressure <small>(Pa)</small>
+            Total Pressure <small>(Pa)</small>
             <span className="accordion_input_mandatory"> *</span>
           </span>
           <input
@@ -61,7 +61,7 @@ export default function InletInputs({ setSelectedInputSection }) {
         </label>
         <label>
           <span>
-            Total temperature <small>(K)</small>
+            Total Temperature <small>(K)</small>
             <span className="accordion_input_mandatory"> *</span>
           </span>
           <input
@@ -73,7 +73,7 @@ export default function InletInputs({ setSelectedInputSection }) {
         </label>
         <label>
           <span>
-            Specific heat constant{" "}
+            Specific Heat Constant{" "}
             <small>
               (Jkg<sup>-1</sup>K<sup>-1</sup>)
             </small>
@@ -88,7 +88,7 @@ export default function InletInputs({ setSelectedInputSection }) {
         </label>
         <label>
           <span>
-            Ratio of specific heats <small>(-)</small>
+            Ratio of Specific Heats <small>(-)</small>
             <span className="accordion_input_mandatory"> *</span>
           </span>
           <input

@@ -138,7 +138,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
           <div className="accordion_inputs_pair">
             <label>
               <span>
-                Inlet yaw angle<small> (deg)</small>
+                Inlet Yaw Angle<small> (deg)</small>
                 <span className="accordion_input_mandatory"> *</span>
               </span>
               <input
@@ -150,7 +150,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
             </label>
             <label>
               <span>
-                Outlet yaw angle<small> (deg)</small>
+                Outlet Yaw Angle<small> (deg)</small>
                 <span className="accordion_input_mandatory"> *</span>
               </span>
               <input
@@ -164,7 +164,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
 
           <label>
             <span>
-              Exit Mach number <small>(-)</small>
+              Exit Mach Number <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
             </span>
             <input
@@ -177,7 +177,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
 
           <label>
             <span>
-              Energy loss coeffient <small>(-)</small>
+              Energy Loss Coeffient <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
             </span>
             <input
@@ -190,7 +190,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
 
           <label>
             <span>
-              Inlet hub to tip ratio <small>(-)</small>
+              Inlet Hub to Tip Ratio <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
             </span>
             <input
@@ -203,7 +203,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
 
           <label>
             <span>
-              Outlet ot inlet radius ratio <small>(-)</small>
+              Outlet to Inlet Radius Ratio <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
             </span>
             <input
@@ -216,7 +216,7 @@ export default function MeanInputs({ setSelectedInputSection }) {
 
           <label>
             <span>
-              Inlet and outlet pitch angles <small>(-)</small>
+              Inlet and Outlet Pitch Angles <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
             </span>
             <input
@@ -309,55 +309,59 @@ export default function MeanInputs({ setSelectedInputSection }) {
             />
           </label>
 
-          <label>
-            <span>
-              Axial velocity ratios <small>(-)</small>
-              <span className="accordion_input_mandatory"> *</span>
-            </span>
-            <input
-              type="number"
-              name="zeta"
-              value={axialTurbineValues.zeta[0]}
-              onChange={(e) => handleAxialArrayChange("zeta", 0, e)}
-            />
-          </label>
-          <label>
-            <span>
-              Axial velocity ratios <small>(-)</small>
-              <span className="accordion_input_mandatory"> *</span>
-            </span>
-            <input
-              type="number"
-              name="zeta"
-              value={axialTurbineValues.zeta[1]}
-              onChange={(e) => handleAxialArrayChange("zeta", 1, e)}
-            />
-          </label>
+          <div className="accordion_inputs_pair">
+            <label>
+              <span>
+                Axial Velocity Ratios <small>(-)</small>
+                <span className="accordion_input_mandatory"> *</span>
+              </span>
+              <input
+                type="number"
+                name="zeta"
+                value={axialTurbineValues.zeta[0]}
+                onChange={(e) => handleAxialArrayChange("zeta", 0, e)}
+              />
+            </label>
+            <label>
+              <span>
+                Axial Velocity Ratios <small>(-)</small>
+                <span className="accordion_input_mandatory"> *</span>
+              </span>
+              <input
+                type="number"
+                name="zeta"
+                value={axialTurbineValues.zeta[1]}
+                onChange={(e) => handleAxialArrayChange("zeta", 1, e)}
+              />
+            </label>
+          </div>
 
-          <label>
-            <span>
-              Entropy loss coefficient <small>(-)</small>
-              <span className="accordion_input_mandatory"> *</span>
-            </span>
-            <input
-              type="number"
-              name="Ys"
-              value={axialTurbineValues.Ys[0]}
-              onChange={(e) => handleAxialArrayChange("Ys", 0, e)}
-            />
-          </label>
-          <label>
-            <span>
-              Entropy loss coefficient <small>(-)</small>
-              <span className="accordion_input_mandatory"> *</span>
-            </span>
-            <input
-              type="number"
-              name="Ys"
-              value={axialTurbineValues.Ys[1]}
-              onChange={(e) => handleAxialArrayChange("Ys", 1, e)}
-            />
-          </label>
+          <div className="accordion_inputs_pair">
+            <label>
+              <span>
+                Entropy Loss Coefficient <small>(-)</small>
+                <span className="accordion_input_mandatory"> *</span>
+              </span>
+              <input
+                type="number"
+                name="Ys"
+                value={axialTurbineValues.Ys[0]}
+                onChange={(e) => handleAxialArrayChange("Ys", 0, e)}
+              />
+            </label>
+            <label>
+              <span>
+                Entropy Loss Coefficient <small>(-)</small>
+                <span className="accordion_input_mandatory"> *</span>
+              </span>
+              <input
+                type="number"
+                name="Ys"
+                value={axialTurbineValues.Ys[1]}
+                onChange={(e) => handleAxialArrayChange("Ys", 1, e)}
+              />
+            </label>
+          </div>
         </div>
       )}
       <div className="accordion_controls">
