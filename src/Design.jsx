@@ -8,6 +8,7 @@ import SurfaceReynoldsNumberInputs from "./components/SurfaceReynoldsNumberInput
 import MeanInputs from "./components/MeanInputs";
 import AnnulusInputs from "./components/AnnulusInputs";
 import NBladeInputs from "./components/NBladeInputs";
+import { FaMinus, FaMinusCircle, FaPlusCircle } from "react-icons/fa";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -50,7 +51,11 @@ export default function Design() {
                 <div
                   className={`accordion_header_icon ${selectedInputSection === "INLET" ? "open" : ""}`}
                 >
-                  {selectedInputSection === "INLET" ? "-" : "+"}
+                  {selectedInputSection === "INLET" ? (
+                    <FiMinusCircle />
+                  ) : (
+                    <FiPlusCircle />
+                  )}
                 </div>
               </div>
 
@@ -80,7 +85,11 @@ export default function Design() {
                 <div
                   className={`accordion_header_icon ${selectedInputSection === "REYNOLDS_NUMBER" ? "open" : ""}`}
                 >
-                  {selectedInputSection === "REYNOLDS_NUMBER" ? "-" : "+"}
+                  {selectedInputSection === "REYNOLDS_NUMBER" ? (
+                    <FiMinusCircle />
+                  ) : (
+                    <FiPlusCircle />
+                  )}
                 </div>
               </div>
               <div
@@ -133,7 +142,11 @@ export default function Design() {
                 <div
                   className={`accordion_header_icon ${selectedInputSection === "ANNULUS" ? "open" : ""}`}
                 >
-                  {selectedInputSection === "ANNULUS" ? "-" : "+"}
+                  {selectedInputSection === "ANNULUS" ? (
+                    <FiMinusCircle />
+                  ) : (
+                    <FiPlusCircle />
+                  )}
                 </div>
               </div>
               <div
@@ -160,7 +173,11 @@ export default function Design() {
                 <div
                   className={`accordion_header_icon ${selectedInputSection === "BLADES" ? "open" : ""}`}
                 >
-                  {selectedInputSection === "BLADES" ? "-" : "+"}
+                  {selectedInputSection === "BLADES" ? (
+                    <FiMinusCircle />
+                  ) : (
+                    <FiPlusCircle />
+                  )}
                 </div>
               </div>
               <div
@@ -185,7 +202,11 @@ export default function Design() {
                 <div
                   className={`accordion_header_icon ${selectedInputSection === "NBLADE" ? "open" : ""}`}
                 >
-                  {selectedInputSection === "NBLADE" ? "-" : "+"}
+                  {selectedInputSection === "NBLADE" ? (
+                    <FiMinusCircle />
+                  ) : (
+                    <FiPlusCircle />
+                  )}
                 </div>
               </div>
               <div
