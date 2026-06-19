@@ -7,6 +7,7 @@ import InletInputs from "./components/InletInputs";
 import SurfaceReynoldsNumberInputs from "./components/SurfaceReynoldsNumberInputs";
 import MeanInputs from "./components/MeanInputs";
 import AnnulusInputs from "./components/AnnulusInputs";
+import NBladeInputs from "./components/NBladeInputs";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -195,7 +196,11 @@ export default function Design() {
                 )}
               </div>
               <div className="accordion_content">
-                {selectedInputSection === "NBLADE" && <p>Content</p>}
+                {selectedInputSection === "NBLADE" && (
+                  <NBladeInputs
+                    setSelectedInputSection={selectedInputSection}
+                  />
+                )}
               </div>
             </div>
           </section>
