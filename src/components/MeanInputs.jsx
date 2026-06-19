@@ -108,55 +108,59 @@ export default function MeanInputs({ setSelectedInputSection }) {
 
       {meanLineType === "turbine_cascade" && (
         <div className="accordion_inputs">
-          <label>
-            <span>
-              Inlet Span<small> m</small>
-              <span className="accordion_input_mandatory"> *</span>
-            </span>
-            <input
-              type="number"
-              name="inletSpan"
-              value={turbineCascadeValues.span[0]}
-              onChange={(e) => handleTurbineArrayChange("span", 0, e)}
-            />
-          </label>
-          <label>
-            <span>
-              Outlet Span<small> m</small>
-              <span className="accordion_input_mandatory"> *</span>
-            </span>
-            <input
-              type="number"
-              name="outletSpan"
-              value={turbineCascadeValues.span[1]}
-              onChange={(e) => handleTurbineArrayChange("span", 1, e)}
-            />
-          </label>
+          <div className="accordion_inputs_pair">
+            <label>
+              <span>
+                Inlet Span<small> (m)</small>
+                <span className="accordion_input_mandatory"> *</span>
+              </span>
+              <input
+                type="number"
+                name="inletSpan"
+                value={turbineCascadeValues.span[0]}
+                onChange={(e) => handleTurbineArrayChange("span", 0, e)}
+              />
+            </label>
+            <label>
+              <span>
+                Outlet Span<small> (m)</small>
+                <span className="accordion_input_mandatory"> *</span>
+              </span>
+              <input
+                type="number"
+                name="outletSpan"
+                value={turbineCascadeValues.span[1]}
+                onChange={(e) => handleTurbineArrayChange("span", 1, e)}
+              />
+            </label>
+          </div>
 
-          <label>
-            <span>
-              Inlet yaw angle <small>deg</small>
-              <span className="accordion_input_mandatory"> *</span>
-            </span>
-            <input
-              type="number"
-              name="inletAlpha"
-              value={turbineCascadeValues.Alpha[0]}
-              onChange={(e) => handleTurbineArrayChange("Alpha", 0, e)}
-            />
-          </label>
-          <label>
-            <span>
-              Outlet yaw angle <small>deg</small>
-              <span className="accordion_input_mandatory"> *</span>
-            </span>
-            <input
-              type="number"
-              name="outletAlpha"
-              value={turbineCascadeValues.Alpha[1]}
-              onChange={(e) => handleTurbineArrayChange("Alpha", 1, e)}
-            />
-          </label>
+          <div className="accordion_inputs_pair">
+            <label>
+              <span>
+                Inlet yaw angle<small> (deg)</small>
+                <span className="accordion_input_mandatory"> *</span>
+              </span>
+              <input
+                type="number"
+                name="inletAlpha"
+                value={turbineCascadeValues.Alpha[0]}
+                onChange={(e) => handleTurbineArrayChange("Alpha", 0, e)}
+              />
+            </label>
+            <label>
+              <span>
+                Outlet yaw angle<small> (deg)</small>
+                <span className="accordion_input_mandatory"> *</span>
+              </span>
+              <input
+                type="number"
+                name="outletAlpha"
+                value={turbineCascadeValues.Alpha[1]}
+                onChange={(e) => handleTurbineArrayChange("Alpha", 1, e)}
+              />
+            </label>
+          </div>
 
           <label>
             <span>

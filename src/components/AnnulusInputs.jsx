@@ -81,90 +81,92 @@ export default function AnnulusInputs({ setSelectedInputSection }) {
           </select>
         </label>
       </div>
-      {annulusType === "default" ||
-        (annulusType === "fixed_axial_chord" && (
-          <div className="annulus_default">
-            <div className="annulus_single_input">
-              <label>
-                <span>
-                  Enter number of rows
-                  <span className="accordion_input_mandatory"> *</span>
-                </span>
-                <input
-                  type="number"
-                  name="numberOfRowsInput"
-                  onChange={handleNumberOfRowsChange}
-                />
-              </label>
-            </div>
+      {(annulusType === "default" || annulusType === "fixed_axial_chord") && (
+        <div className="annulus_single_input">
+          <label>
+            <span>
+              Enter number of rows
+              <span className="accordion_input_mandatory"> *</span>
+            </span>
+            <input
+              type="number"
+              name="numberOfRowsInput"
+              onChange={handleNumberOfRowsChange}
+            />
+          </label>
+        </div>
+      )}
 
-            {numberOfRows > 0 && annulusType === "default" && (
+      {numberOfRows > 0 && annulusType === "default" && (
+        <div>
+          {Array.from({ length: numberOfRows }).map((_, index) => {
+            return (
               <div>
-                {Array.from({ length: numberOfRows }).map((_, index) => {
-                  return (
-                    <div className="accordion_inputs" key={index}>
-                      <label>
-                        <span>
-                          Meridional chord aspect ratio <small>(-)</small>
-                          <span className="accordion_input_mandatory"> *</span>
-                        </span>
-                        <input
-                          type="number"
-                          name="AR_gap"
-                          value={defaultValues.AR_gap[index] ?? ""}
-                          onChange={(e) => handledefaultValuesChange(e, index)}
-                        />
-                      </label>
-                      <label>
-                        <span>
-                          Span to meridional chord aspect ratio{" "}
-                          <small>(-)</small>
-                          <span className="accordion_input_mandatory"> *</span>
-                        </span>
-                        <input
-                          type="number"
-                          name="AR_chord"
-                          value={defaultValues.AR_chord[index] ?? ""}
-                          onChange={(e) => handledefaultValuesChange(e, index)}
-                        />
-                      </label>
-                    </div>
-                  );
-                })}
+                <p className="annulus_row_label">Blade Row {index + 1}</p>
+                <div className="accordion_inputs" key={index}>
+                  <label>
+                    <span>
+                      Meridional chord aspect ratio <small>(-)</small>
+                      <span className="accordion_input_mandatory"> *</span>
+                    </span>
+                    <input
+                      type="number"
+                      name="AR_gap"
+                      value={defaultValues.AR_gap[index] ?? ""}
+                      onChange={(e) => handledefaultValuesChange(e, index)}
+                    />
+                  </label>
+                  <label>
+                    <span>
+                      Span to meridional chord aspect ratio <small>(-)</small>
+                      <span className="accordion_input_mandatory"> *</span>
+                    </span>
+                    <input
+                      type="number"
+                      name="AR_chord"
+                      value={defaultValues.AR_chord[index] ?? ""}
+                      onChange={(e) => handledefaultValuesChange(e, index)}
+                    />
+                  </label>
+                </div>
               </div>
-            )}
-          </div>
-        ))}
+            );
+          })}
+        </div>
+      )}
 
       {numberOfRows > 0 && annulusType === "fixed_axial_chord" && (
         <div>
           {Array.from({ length: numberOfRows }).map((_, index) => {
             return (
-              <div className="accordion_inputs" key={index}>
-                <label>
-                  <span>
-                    Axial Gap <small>(m)</small>
-                    <span className="accordion_input_mandatory"> *</span>
-                  </span>
-                  <input
-                    type="number"
-                    name="cx_gap"
-                    value={fixedAxialChordValues.cx_gap[index] ?? ""}
-                    onChange={(e) => handleAxialChordValuesChange(e, index)}
-                  />
-                </label>
-                <label>
-                  <span>
-                    Axial chord <small>(m)</small>
-                    <span className="accordion_input_mandatory"> *</span>
-                  </span>
-                  <input
-                    type="number"
-                    name="cx_row"
-                    value={fixedAxialChordValues.cx_row[index] ?? ""}
-                    onChange={(e) => handleAxialChordValuesChange(e, index)}
-                  />
-                </label>
+              <div>
+                <p className="annulus_row_label">Blade Row {index + 1}</p>
+                <div className="accordion_inputs" key={index}>
+                  <label>
+                    <span>
+                      Axial Gap <small>(m)</small>
+                      <span className="accordion_input_mandatory"> *</span>
+                    </span>
+                    <input
+                      type="number"
+                      name="cx_gap"
+                      value={fixedAxialChordValues.cx_gap[index] ?? ""}
+                      onChange={(e) => handleAxialChordValuesChange(e, index)}
+                    />
+                  </label>
+                  <label>
+                    <span>
+                      Axial chord <small>(m)</small>
+                      <span className="accordion_input_mandatory"> *</span>
+                    </span>
+                    <input
+                      type="number"
+                      name="cx_row"
+                      value={fixedAxialChordValues.cx_row[index] ?? ""}
+                      onChange={(e) => handleAxialChordValuesChange(e, index)}
+                    />
+                  </label>
+                </div>
               </div>
             );
           })}

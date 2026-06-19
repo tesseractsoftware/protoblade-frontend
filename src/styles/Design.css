@@ -129,6 +129,13 @@
   box-shadow: 0 0 0 3px var(--colour-bg-blue);
 }
 
+.accordion_inputs_pair {
+  grid-column: span 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+}
+
 .accordion_select_wrapper {
   margin-top: 1.5rem;
 }
@@ -161,11 +168,8 @@
     color: red;
 }
 
-.annulus_default {
-  margin-top: 1.5rem;
-}
-
 .annulus_single_input label{
+  margin-top: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -195,6 +199,19 @@
   border-color: var(--colour-primary);
   background-color: var(--colour-bg-surface);
   box-shadow: 0 0 0 3px var(--colour-bg-blue);
+}
+
+.annulus_row_label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--colour-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 1.5rem;
+  display: flex;
+  text-align: left;
+  margin-bottom: -0.7rem;
+
 }
 
 .accordion_controls {
