@@ -26,6 +26,8 @@
 
   --radius-pill: 999px;
   --radius-card: 2rem;
+  --radius-lg: 1.5rem;
+  --radius-md: 1rem;
 
   color: var(--colour-text-primary);
 

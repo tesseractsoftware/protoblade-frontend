@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MdOutlineErrorOutline } from "react-icons/md";
 
 export default function SurfaceReynoldsNumberInputs({
   setSelectedInputSection,
@@ -54,7 +55,10 @@ export default function SurfaceReynoldsNumberInputs({
       </div>
       {Object.keys(errors).length > 0 && (
         <div className="accordion_error_box">
-          <p>Please fix the following errors:</p>
+          <div className="accordion_error_box_title">
+            <MdOutlineErrorOutline />
+            <span>Please fix the following errors:</span>
+          </div>
 
           <ul>
             {Object.values(errors).map((error, index) => (
