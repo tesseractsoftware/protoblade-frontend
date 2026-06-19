@@ -2,7 +2,7 @@ import "./styles/Design.css";
 
 import NavigationBar from "./components/NavigationBar";
 import { useState } from "react";
-import { FiMinusCircle, FiPlusCircle } from "react-icons/fi";
+import { FiInfo, FiMinusCircle, FiPlusCircle } from "react-icons/fi";
 import InletInputs from "./components/InletInputs";
 import SurfaceReynoldsNumberInputs from "./components/SurfaceReynoldsNumberInputs";
 import MeanInputs from "./components/MeanInputs";
@@ -16,13 +16,15 @@ export default function Design() {
   const [selectedMode, setSelectedMode] = useState("STANDARD");
   const [selectedInputSection, setSelectedInputSection] = useState("INLET");
 
+  const [info, setInfo] = useState();
+
   return (
     <main>
       <NavigationBar />
       <div className="design">
         <div className="design_content">
           <h1>Design</h1>
-          <p>Choose how you want to create your blade design</p>
+          <p className="design_content_explanation">Choose how you want to create your blade design</p>
           <div className="design_content_buttons">
             <button
               onClick={() => setSelectedMode(Mode.STANDARD)}
@@ -47,7 +49,20 @@ export default function Design() {
                   )
                 }
               >
-                <p>Inlet</p>
+                <p>
+                  Inlet
+                  <span
+                    className="accordion_header_info_icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setInfo((prevInfo) =>
+                        prevInfo === "INLET" ? "" : "INLET",
+                      );
+                    }}
+                  >
+                    <FiInfo />
+                  </span>
+                </p>
                 <div
                   className={`accordion_header_icon ${selectedInputSection === "INLET" ? "open" : ""}`}
                 >
@@ -58,7 +73,19 @@ export default function Design() {
                   )}
                 </div>
               </div>
-
+              {info === "INLET" && (
+                <div className="accordion_header_info">
+                  <div className="accordion_header_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    The Inlet section describes the gas conditions before it
+                    enters the blade design. These values define the starting
+                    thermodynamic state of the flow.
+                  </p>
+                </div>
+              )}
               <div
                 className={`accordion_content ${selectedInputSection === "INLET" ? "open" : ""}`}
               >
@@ -81,7 +108,20 @@ export default function Design() {
                   )
                 }
               >
-                <p>Surface Reynolds Number</p>
+                <p>
+                  Surface Reynolds Number
+                  <span
+                    className="accordion_header_info_icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setInfo((prevInfo) =>
+                        prevInfo === "REYNOLDS_NUMBER" ? "" : "REYNOLDS_NUMBER",
+                      );
+                    }}
+                  >
+                    <FiInfo />
+                  </span>
+                </p>
                 <div
                   className={`accordion_header_icon ${selectedInputSection === "REYNOLDS_NUMBER" ? "open" : ""}`}
                 >
@@ -92,6 +132,20 @@ export default function Design() {
                   )}
                 </div>
               </div>
+              {info === "REYNOLDS_NUMBER" && (
+                <div className="accordion_header_info">
+                  <div className="accordion_header_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    The Surface Reynolds Number controls the Reynolds number
+                    based on the suction surface length. In simple terms, it
+                    helps describe whether the flow behaves more like low-speed
+                    viscous flow or high-speed turbulent flow.
+                  </p>
+                </div>
+              )}
               <div
                 className={`accordion_content ${selectedInputSection === "REYNOLDS_NUMBER" ? "open" : ""}`}
               >
@@ -112,13 +166,41 @@ export default function Design() {
                   )
                 }
               >
-                <p>Mean</p>
+                <p>
+                  Mean
+                  <span
+                    className="accordion_header_info_icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setInfo((prevInfo) =>
+                        prevInfo === "MEAN" ? "" : "MEAN",
+                      );
+                    }}
+                  >
+                    <FiInfo />
+                  </span>
+                </p>
                 <div
                   className={`accordion_header_icon_other ${selectedInputSection === "MEAN" ? "open" : ""}`}
                 >
                   <FiPlusCircle />
                 </div>
               </div>
+              {info === "MEAN" && (
+                <div className="accordion_header_info">
+                  <div className="accordion_header_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    The Mean Line section is one of the most important parts. It
+                    defines the main aerodynamic design. Instead of designing
+                    every 3D detail straight away, the solver first uses a
+                    simplified line through the machine to estimate flow angles,
+                    velocities, areas, and radii.
+                  </p>
+                </div>
+              )}
               <div
                 className={`accordion_content ${selectedInputSection === "MEAN" ? "open" : ""}`}
               >
@@ -138,7 +220,20 @@ export default function Design() {
                   )
                 }
               >
-                <p>Annulus</p>
+                <p>
+                  Annulus
+                  <span
+                    className="accordion_header_info_icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setInfo((prevInfo) =>
+                        prevInfo === "ANNULUS" ? "" : "ANNULUS",
+                      );
+                    }}
+                  >
+                    <FiInfo />
+                  </span>
+                </p>
                 <div
                   className={`accordion_header_icon ${selectedInputSection === "ANNULUS" ? "open" : ""}`}
                 >
@@ -149,6 +244,20 @@ export default function Design() {
                   )}
                 </div>
               </div>
+              {info === "ANNULUS" && (
+                <div className="accordion_header_info">
+                  <div className="accordion_header_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    The Annulus section defines the physical flow passage around
+                    the machine: the space between hub and casing where the
+                    air/gas flows. It controls chord lengths, gaps, and the
+                    overall layout of the blade rows.
+                  </p>
+                </div>
+              )}
               <div
                 className={`accordion_content ${selectedInputSection === "ANNULUS" ? "open" : ""}`}
               >
@@ -169,7 +278,20 @@ export default function Design() {
                   )
                 }
               >
-                <p>Blades</p>
+                <p>
+                  Blades
+                  <span
+                    className="accordion_header_info_icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setInfo((prevInfo) =>
+                        prevInfo === "BLADES" ? "" : "BLADES",
+                      );
+                    }}
+                  >
+                    <FiInfo />
+                  </span>
+                </p>
                 <div
                   className={`accordion_header_icon ${selectedInputSection === "BLADES" ? "open" : ""}`}
                 >
@@ -180,6 +302,20 @@ export default function Design() {
                   )}
                 </div>
               </div>
+              {info === "BLADES" && (
+                <div className="accordion_header_info">
+                  <div className="accordion_header_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    The Blades section controls the shape of the blade section.
+                    This is where the user adjusts thickness and camber. These
+                    values affect the blade geometry, so this section would
+                    benefit from a visual preview.
+                  </p>
+                </div>
+              )}
               <div
                 className={`accordion_content ${selectedInputSection === "BLADES" ? "open" : ""}`}
               >
@@ -198,7 +334,20 @@ export default function Design() {
                   )
                 }
               >
-                <p>N Blades</p>
+                <p>
+                  N Blades
+                  <span
+                    className="accordion_header_info_icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setInfo((prevInfo) =>
+                        prevInfo === "NBLADE" ? "" : "NBLADE",
+                      );
+                    }}
+                  >
+                    <FiInfo />
+                  </span>
+                </p>
                 <div
                   className={`accordion_header_icon ${selectedInputSection === "NBLADE" ? "open" : ""}`}
                 >
@@ -209,6 +358,20 @@ export default function Design() {
                   )}
                 </div>
               </div>
+              {info === "NBLADE" && (
+                <div className="accordion_header_info">
+                  <div className="accordion_header_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    The N Blade section controls blade count/load through the
+                    circulation coefficient. In simple terms, this helps the
+                    solver decide how many blades are needed for the desired
+                    loading.
+                  </p>
+                </div>
+              )}
               <div
                 className={`accordion_content ${selectedInputSection === "NBLADE" ? "open" : ""}`}
               >
