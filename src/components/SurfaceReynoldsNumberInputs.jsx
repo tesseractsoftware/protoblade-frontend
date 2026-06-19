@@ -5,8 +5,10 @@ export default function SurfaceReynoldsNumberInputs({
 }) {
   //State to manage the inputs
   const [values, setValues] = useState({ re_surf: "" });
+  const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {
+    setErrors({});
     setValues((prevValue) => ({
       ...prevValue,
       [e.target.name]: e.target.value,
@@ -14,6 +16,26 @@ export default function SurfaceReynoldsNumberInputs({
   };
 
   const hasEmptyInput = Object.values(values).some((value) => value === "");
+  const hasErrors = Object.keys(errors).length > 0;
+
+  function validateInputs() {
+    let validationErrors = {};
+    if (values.re_surf < 0) {
+      validationErrors.re_surf =
+        "Surface Reynolds Number cannot be less than 0";
+    }
+
+    return validationErrors;
+  }
+
+  function onClickNext() {
+    const validationErrors = validateInputs();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setSelectedInputSection("MEAN");
+  }
   return (
     <div>
       <div className="accordion_inputs">
@@ -30,6 +52,17 @@ export default function SurfaceReynoldsNumberInputs({
           />
         </label>
       </div>
+      {Object.keys(errors).length > 0 && (
+        <div className="accordion_error_box">
+          <p>Please fix the following errors:</p>
+
+          <ul>
+            {Object.values(errors).map((error, index) => (
+              <li key={index}>{error}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="accordion_controls">
         <button type="button" onClick={() => setSelectedInputSection("INLET")}>
           Back
@@ -37,7 +70,7 @@ export default function SurfaceReynoldsNumberInputs({
         <button
           type="button"
           disabled={hasEmptyInput}
-          onClick={() => setSelectedInputSection("MEAN")}
+          onClick={() => onClickNext()}
         >
           Next
         </button>
