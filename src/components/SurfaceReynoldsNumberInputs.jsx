@@ -73,7 +73,7 @@ export default function SurfaceReynoldsNumberInputs({
         </button>
         <button
           type="button"
-          disabled={hasEmptyInput}
+          disabled={hasEmptyInput || hasErrors}
           onClick={() => onClickNext()}
         >
           Next
