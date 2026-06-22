@@ -8,7 +8,7 @@ import SurfaceReynoldsNumberInputs from "./components/SurfaceReynoldsNumberInput
 import MeanInputs from "./components/MeanInputs";
 import AnnulusInputs from "./components/AnnulusInputs";
 import NBladeInputs from "./components/NBladeInputs";
-import { FaMinus, FaMinusCircle, FaPlusCircle } from "react-icons/fa";
+import SummaryInputs from "./components/SummaryInputs";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -16,7 +16,55 @@ export default function Design() {
   const [selectedMode, setSelectedMode] = useState("STANDARD");
   const [selectedInputSection, setSelectedInputSection] = useState("INLET");
 
-  const [info, setInfo] = useState();
+  const [info, setInfo] = useState("");
+
+  //Inlet Values
+  const [inletValues, setInletValues] = useState({
+    Po: "",
+    To: "",
+    cp: "",
+    gamma: "",
+  });
+  //Surface Reynolds value
+  const [surfaceReynoldsValues, setSurfaceReynoldsValues] = useState({
+    re_surf: "",
+  });
+  //Mean Inputs
+  const [meanLineType, setMeanLineType] = useState("");
+  const [turbineCascadeValues, setTurbineCascadeValues] = useState({
+    span: ["", ""],
+    Alpha: ["", ""],
+    Ma2: "",
+    Yh: "",
+    htr: "",
+    RR: "",
+    Beta: "",
+  });
+
+  const [axialTurbineValues, setAxialTurbineValues] = useState({
+    mdot: "",
+    rrms: "",
+    psi: "",
+    phi2: "",
+    Ma2: "",
+    facMa3_rel: "",
+    zeta: ["", ""],
+    Ys: ["", ""],
+  });
+  //Annulus Inputs
+  const [annulusType, setAnnulusType] = useState("");
+  const [numberOfRows, setNumberOfRows] = useState(0);
+  const [defaultValues, setDefaultValues] = useState({
+    AR_gap: [],
+    AR_chord: [],
+  });
+
+  const [fixedAxialChordValues, setFixedAxialChordValues] = useState({
+    cx_gap: [],
+    cx_row: [],
+  });
+  // N Blade Inputs
+  const [nBladeValues, setNBladeValues] = useState({ Co: "" });
 
   return (
     <main>
@@ -24,7 +72,9 @@ export default function Design() {
       <div className="design">
         <div className="design_content">
           <h1>Design</h1>
-          <p className="design_content_explanation">Choose how you want to create your blade design</p>
+          <p className="design_content_explanation">
+            Choose how you want to create your blade design
+          </p>
           <div className="design_content_buttons">
             <button
               onClick={() => setSelectedMode(Mode.STANDARD)}
@@ -92,6 +142,8 @@ export default function Design() {
                 <div className="accordion_content_inner">
                   <InletInputs
                     setSelectedInputSection={setSelectedInputSection}
+                    inletValues={inletValues}
+                    setInletValues={setInletValues}
                   />
                 </div>
               </div>
@@ -152,6 +204,8 @@ export default function Design() {
                 <div className="accordion_content_inner">
                   <SurfaceReynoldsNumberInputs
                     setSelectedInputSection={setSelectedInputSection}
+                    surfaceReynoldsValues={surfaceReynoldsValues}
+                    setSurfaceReynoldsValues={setSurfaceReynoldsValues}
                   />
                 </div>
               </div>
@@ -181,9 +235,13 @@ export default function Design() {
                   </span>
                 </p>
                 <div
-                  className={`accordion_header_icon_other ${selectedInputSection === "MEAN" ? "open" : ""}`}
+                  className={`accordion_header_icon ${selectedInputSection === "MEAN" ? "open" : ""}`}
                 >
-                  <FiPlusCircle />
+                  {selectedInputSection === "MEAN" ? (
+                    <FiMinusCircle />
+                  ) : (
+                    <FiPlusCircle />
+                  )}
                 </div>
               </div>
               {info === "MEAN" && (
@@ -207,6 +265,12 @@ export default function Design() {
                 <div className="accordion_content_inner">
                   <MeanInputs
                     setSelectedInputSection={setSelectedInputSection}
+                    meanLineType={meanLineType}
+                    setMeanLineType={setMeanLineType}
+                    turbineCascadeValues={turbineCascadeValues}
+                    setTurbineCascadeValues={setTurbineCascadeValues}
+                    axialTurbineValues={axialTurbineValues}
+                    setAxialTurbineValues={setAxialTurbineValues}
                   />
                 </div>
               </div>
@@ -264,6 +328,14 @@ export default function Design() {
                 <div className="accordion_content_inner">
                   <AnnulusInputs
                     setSelectedInputSection={setSelectedInputSection}
+                    annulusType={annulusType}
+                    setAnnulusType={setAnnulusType}
+                    numberOfRows={numberOfRows}
+                    setNumberOfRows={setNumberOfRows}
+                    defaultValues={defaultValues}
+                    setDefaultValues={setDefaultValues}
+                    fixedAxialChordValues={fixedAxialChordValues}
+                    setFixedAxialChordValues={setFixedAxialChordValues}
                   />
                 </div>
               </div>
@@ -377,7 +449,74 @@ export default function Design() {
               >
                 <div className="accordion_content_inner">
                   <NBladeInputs
-                    setSelectedInputSection={selectedInputSection}
+                    setSelectedInputSection={setSelectedInputSection}
+                    nBladeValues={nBladeValues}
+                    setNBladeValues={setNBladeValues}
+                  />
+                </div>
+              </div>
+            </div>
+            <div className={`accordion_item`}>
+              <div
+                className="accordion_header"
+                onClick={() =>
+                  setSelectedInputSection((prevSelectedInput) =>
+                    prevSelectedInput === "SUMMARY" ? "" : "SUMMARY",
+                  )
+                }
+              >
+                <p>
+                  Summary
+                  <span
+                    className="accordion_header_info_icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setInfo((prevInfo) =>
+                        prevInfo === "SUMMARY" ? "" : "SUMMARY",
+                      );
+                    }}
+                  >
+                    <FiInfo />
+                  </span>
+                </p>
+                <div
+                  className={`accordion_header_icon ${selectedInputSection === "SUMMARY" ? "open" : ""}`}
+                >
+                  {selectedInputSection === "SUMMARY" ? (
+                    <FiMinusCircle />
+                  ) : (
+                    <FiPlusCircle />
+                  )}
+                </div>
+              </div>
+              {info === "SUMMARY" && (
+                <div className="accordion_header_info">
+                  <div className="accordion_header_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    The summary section shows all of your selected design inputs
+                    before sumbitting to the solver.
+                  </p>
+                </div>
+              )}
+              <div
+                className={`accordion_content ${selectedInputSection === "SUMMARY" ? "open" : ""}`}
+              >
+                <div className="accordion_content_inner">
+                  <SummaryInputs
+                    setSelectedInputSection={setSelectedInputSection}
+                    inletValues={inletValues}
+                    surfaceReynoldsValues={surfaceReynoldsValues}
+                    meanLineType={meanLineType}
+                    turbineCascadeValues={turbineCascadeValues}
+                    axialTurbineValues={axialTurbineValues}
+                    annulusType={annulusType}
+                    numberOfRows={numberOfRows}
+                    defaultValues={defaultValues}
+                    fixedAxialChordValues={fixedAxialChordValues}
+                    nBladeValues={nBladeValues}
                   />
                 </div>
               </div>

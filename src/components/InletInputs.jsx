@@ -1,34 +1,40 @@
 import { useState } from "react";
 import { MdOutlineErrorOutline } from "react-icons/md";
 
-export default function InletInputs({ setSelectedInputSection }) {
+export default function InletInputs({
+  setSelectedInputSection,
+  inletValues,
+  setInletValues,
+}) {
   //State to manage the inputs
-  const [values, setValues] = useState({ Po: "", To: "", cp: "", gamma: "" });
+
   const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {
     setErrors({});
-    setValues((prevValue) => ({
-      ...prevValue,
+    setInletValues((prevInletValue) => ({
+      ...prevInletValue,
       [e.target.name]: e.target.value,
     }));
   };
 
-  const hasEmptyInput = Object.values(values).some((value) => value === "");
+  const hasEmptyInput = Object.values(inletValues).some(
+    (value) => value === "",
+  );
   const hasErrors = Object.keys(errors).length > 0;
 
   function validateInputs() {
     let validationErrors = {};
-    if (values.Po < 0) {
+    if (inletValues.Po < 0) {
       validationErrors.Po = "Total pressure cannot be less than 0";
     }
-    if (values.To < 0) {
+    if (inletValues.To < 0) {
       validationErrors.To = "Total temperature cannot be less than 0";
     }
-    if (values.cp < 0) {
+    if (inletValues.cp < 0) {
       validationErrors.cp = "Specific heat constant cannot be less than 0";
     }
-    if (values.gamma < 0) {
+    if (inletValues.gamma < 0) {
       validationErrors.gamma = "Ratio of specific heats cannot be less than 0";
     }
 
@@ -55,7 +61,7 @@ export default function InletInputs({ setSelectedInputSection }) {
           <input
             type="number"
             name="Po"
-            value={values.Po}
+            value={inletValues.Po}
             onChange={handleChange}
           />
         </label>
@@ -67,7 +73,7 @@ export default function InletInputs({ setSelectedInputSection }) {
           <input
             type="number"
             name="To"
-            value={values.To}
+            value={inletValues.To}
             onChange={handleChange}
           />
         </label>
@@ -82,7 +88,7 @@ export default function InletInputs({ setSelectedInputSection }) {
           <input
             type="number"
             name="cp"
-            value={values.cp}
+            value={inletValues.cp}
             onChange={handleChange}
           />
         </label>
@@ -94,7 +100,7 @@ export default function InletInputs({ setSelectedInputSection }) {
           <input
             type="number"
             name="gamma"
-            value={values.gamma}
+            value={inletValues.gamma}
             onChange={handleChange}
           />
         </label>

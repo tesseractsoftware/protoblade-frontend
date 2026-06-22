@@ -3,25 +3,28 @@ import { MdOutlineErrorOutline } from "react-icons/md";
 
 export default function SurfaceReynoldsNumberInputs({
   setSelectedInputSection,
+  surfaceReynoldsValues,
+  setSurfaceReynoldsValues,
 }) {
   //State to manage the inputs
-  const [values, setValues] = useState({ re_surf: "" });
   const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {
     setErrors({});
-    setValues((prevValue) => ({
-      ...prevValue,
+    setSurfaceReynoldsValues((prevSurfaceReynoldsValue) => ({
+      ...prevSurfaceReynoldsValue,
       [e.target.name]: e.target.value,
     }));
   };
 
-  const hasEmptyInput = Object.values(values).some((value) => value === "");
+  const hasEmptyInput = Object.values(surfaceReynoldsValues).some(
+    (value) => value === "",
+  );
   const hasErrors = Object.keys(errors).length > 0;
 
   function validateInputs() {
     let validationErrors = {};
-    if (values.re_surf < 0) {
+    if (surfaceReynoldsValues.re_surf < 0) {
       validationErrors.re_surf =
         "Surface Reynolds Number cannot be less than 0";
     }
@@ -48,7 +51,7 @@ export default function SurfaceReynoldsNumberInputs({
           <input
             type="number"
             name="re_surf"
-            value={values.re_surf}
+            value={surfaceReynoldsValues.re_surf}
             onChange={handleChange}
           />
         </label>

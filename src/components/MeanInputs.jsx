@@ -1,29 +1,15 @@
 import { useState } from "react";
 
-export default function MeanInputs({ setSelectedInputSection }) {
+export default function MeanInputs({
+  setSelectedInputSection,
+  meanLineType,
+  setMeanLineType,
+  turbineCascadeValues,
+  setTurbineCascadeValues,
+  axialTurbineValues,
+  setAxialTurbineValues,
+}) {
   //State to manage the inputs
-
-  const [meanLineType, setMeanLineType] = useState("");
-  const [turbineCascadeValues, setTurbineCascadeValues] = useState({
-    span: ["", ""],
-    Alpha: ["", ""],
-    Ma2: "",
-    Yh: "",
-    htr: "",
-    RR: "",
-    Beta: "",
-  });
-
-  const [axialTurbineValues, setAxialTurbineValues] = useState({
-    mdot: "",
-    rrms: "",
-    psi: "",
-    phi2: "",
-    Ma2: "",
-    facMa3_rel: "",
-    zeta: ["", ""],
-    Ys: ["", ""],
-  });
 
   const handleChangeMeanLineType = (e) => {
     setMeanLineType(e.target.value);

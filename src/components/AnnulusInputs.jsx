@@ -1,24 +1,21 @@
 import { useState } from "react";
 
-export default function AnnulusInputs({ setSelectedInputSection }) {
-  const [annulusType, setAnnulusType] = useState("");
-
-  const [numberOfRows, setNumberOfRows] = useState(0);
-
+export default function AnnulusInputs({
+  setSelectedInputSection,
+  annulusType,
+  setAnnulusType,
+  numberOfRows,
+  setNumberOfRows,
+  defaultValues,
+  setDefaultValues,
+  fixedAxialChordValues,
+  setFixedAxialChordValue,
+}) {
   const handleNumberOfRowsChange = (e) => {
     setNumberOfRows(e.target.value);
   };
 
   //State to manage the inputs
-  const [defaultValues, setDefaultValues] = useState({
-    AR_gap: [],
-    AR_chord: [],
-  });
-
-  const [fixedAxialChordValues, setFixedAxialChordValues] = useState({
-    cx_gap: [],
-    cx_row: [],
-  });
 
   const onChangeAnnulusType = (e) => {
     setAnnulusType(e.target.value);

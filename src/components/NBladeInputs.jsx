@@ -1,17 +1,30 @@
 import { useState } from "react";
 
-export default function NBladeInputs({ setSelectedInputSection }) {
-  //State to manage the inputs
-  const [values, setValues] = useState({ Co: "" });
-
+export default function NBladeInputs({
+  setSelectedInputSection,
+  nBladeValues,
+  setNBladeValues,
+}) {
   const handleChange = (e) => {
-    setValues((prevValue) => ({
-      ...prevValue,
+    setNBladeValues((prevNBladeValue) => ({
+      ...prevNBladeValue,
       [e.target.name]: e.target.value,
     }));
   };
 
-  const hasEmptyInput = Object.values(values).some((value) => value === "");
+  const hasEmptyInput = Object.values(nBladeValues).some(
+    (value) => value === "",
+  );
+
+  function onClickNext() {
+    const validationErrors = validateInputs();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setSelectedInputSection("SUMMARY");
+  }
+
   return (
     <div>
       <div className="accordion_inputs">
@@ -23,7 +36,7 @@ export default function NBladeInputs({ setSelectedInputSection }) {
           <input
             type="number"
             name="co"
-            value={values.co}
+            value={nBladeValues.co}
             onChange={handleChange}
           />
         </label>
@@ -35,7 +48,11 @@ export default function NBladeInputs({ setSelectedInputSection }) {
         >
           Back
         </button>
-        <button type="button" disabled={hasEmptyInput}>
+        <button
+          type="button"
+          disabled={hasEmptyInput}
+          onClick={() => onClickNext()}
+        >
           Review
         </button>
       </div>

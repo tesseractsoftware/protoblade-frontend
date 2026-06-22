@@ -350,3 +350,50 @@
   opacity: 1;
 }
 
+.summary {
+}
+
+.summary h2 {
+  margin-top: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.summary_intro {
+  margin-top: 0.3rem;
+  color: var(--colour-text-secondary);
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+.summary_section {
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1rem 1rem 1rem;
+}
+
+.summary_section_title {
+  margin-bottom: 0.6rem;
+}
+
+.summary_row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--colour-border);
+  font-size: 0.9rem;
+}
+
+.summary_row:last-child {
+  border: none;
+}
+
+.summary_label {
+  font-weight: 500;
+}
+
+.summary_value {
+  color: var(--colour-text-secondary);
+  text-align: right;
+}
