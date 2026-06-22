@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 export default function AnnulusInputs({
   setSelectedInputSection,
   annulusType,
@@ -9,13 +7,11 @@ export default function AnnulusInputs({
   defaultValues,
   setDefaultValues,
   fixedAxialChordValues,
-  setFixedAxialChordValue,
+  setFixedAxialChordValues,
 }) {
   const handleNumberOfRowsChange = (e) => {
     setNumberOfRows(e.target.value);
   };
-
-  //State to manage the inputs
 
   const onChangeAnnulusType = (e) => {
     setAnnulusType(e.target.value);

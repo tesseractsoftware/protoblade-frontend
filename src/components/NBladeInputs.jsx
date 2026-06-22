@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 export default function NBladeInputs({
   setSelectedInputSection,
   nBladeValues,
@@ -17,11 +15,6 @@ export default function NBladeInputs({
   );
 
   function onClickNext() {
-    const validationErrors = validateInputs();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
     setSelectedInputSection("SUMMARY");
   }
 
