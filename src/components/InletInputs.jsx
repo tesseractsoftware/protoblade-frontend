@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FiInfo } from "react-icons/fi";
 import { MdOutlineErrorOutline } from "react-icons/md";
 
 export default function InletInputs({
@@ -6,7 +7,7 @@ export default function InletInputs({
   inletValues,
   setInletValues,
 }) {
-  //State to manage the inputs
+  const [info, setInfo] = useState("");
 
   const [errors, setErrors] = useState({});
 
@@ -57,7 +58,28 @@ export default function InletInputs({
           <span>
             Total Pressure <small>(Pa)</small>
             <span className="accordion_input_mandatory"> *</span>
+            <span
+              className="accordion_inputs_info_icon"
+              onClick={(e) => {
+                e.stopPropagation();
+                setInfo((prevInfo) => (prevInfo === "Po" ? "" : "Po"));
+              }}
+            >
+              <FiInfo />
+            </span>
           </span>
+          {info === "Po" && (
+            <div className="accordion_inputs_info">
+              <div className="accordion_inputs_info_title">
+                <FiInfo />
+                <span>Info</span>
+              </div>
+              <p>
+                Total pressure at the inlet. This is the pressure the flow would
+                have if slowed down without losses. Must be above 0.
+              </p>
+            </div>
+          )}
           <input
             type="number"
             name="Po"
@@ -69,7 +91,28 @@ export default function InletInputs({
           <span>
             Total Temperature <small>(K)</small>
             <span className="accordion_input_mandatory"> *</span>
+            <span
+              className="accordion_inputs_info_icon"
+              onClick={(e) => {
+                e.stopPropagation();
+                setInfo((prevInfo) => (prevInfo === "To" ? "" : "To"));
+              }}
+            >
+              <FiInfo />
+            </span>
           </span>
+          {info === "To" && (
+            <div className="accordion_inputs_info">
+              <div className="accordion_inputs_info_title">
+                <FiInfo />
+                <span>Info</span>
+              </div>
+              <p>
+                Total temperature at the inlet. This is the temperature of the
+                flow including its kinetic energy effect. Must be above 0
+              </p>
+            </div>
+          )}
           <input
             type="number"
             name="To"
@@ -84,7 +127,29 @@ export default function InletInputs({
               (Jkg<sup>-1</sup>K<sup>-1</sup>)
             </small>
             <span className="accordion_input_mandatory"> *</span>
+            <span
+              className="accordion_inputs_info_icon"
+              onClick={(e) => {
+                e.stopPropagation();
+                setInfo((prevInfo) => (prevInfo === "cp" ? "" : "cp"));
+              }}
+            >
+              <FiInfo />
+            </span>
           </span>
+          {info === "cp" && (
+            <div className="accordion_inputs_info">
+              <div className="accordion_inputs_info_title">
+                <FiInfo />
+                <span>Info</span>
+              </div>
+              <p>
+                Specific heat capacity at constant pressure. It tells the solver
+                how much energy is needed to raise the gas temperature. Must be
+                above 0.
+              </p>
+            </div>
+          )}
           <input
             type="number"
             name="cp"
@@ -96,7 +161,29 @@ export default function InletInputs({
           <span>
             Ratio of Specific Heats <small>(-)</small>
             <span className="accordion_input_mandatory"> *</span>
+            <span
+              className="accordion_inputs_info_icon"
+              onClick={(e) => {
+                e.stopPropagation();
+                setInfo((prevInfo) => (prevInfo === "gamma" ? "" : "gamma"));
+              }}
+            >
+              <FiInfo />
+            </span>
           </span>
+          {info === "gamma" && (
+            <div className="accordion_inputs_info">
+              <div className="accordion_inputs_info_title">
+                <FiInfo />
+                <span>Info</span>
+              </div>
+              <p>
+                Ratio of specific heats. This affects compressible-flow
+                calculations such as Mach number and pressure/temperature
+                relations.
+              </p>
+            </div>
+          )}
           <input
             type="number"
             name="gamma"

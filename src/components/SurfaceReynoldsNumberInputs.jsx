@@ -6,7 +6,6 @@ export default function SurfaceReynoldsNumberInputs({
   surfaceReynoldsValues,
   setSurfaceReynoldsValues,
 }) {
-  //State to manage the inputs
   const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {

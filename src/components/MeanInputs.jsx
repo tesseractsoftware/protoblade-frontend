@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FiInfo } from "react-icons/fi";
 
 export default function MeanInputs({
   setSelectedInputSection,
@@ -9,7 +10,7 @@ export default function MeanInputs({
   axialTurbineValues,
   setAxialTurbineValues,
 }) {
-  //State to manage the inputs
+  const [info, setInfo] = useState("");
 
   const handleChangeMeanLineType = (e) => {
     setMeanLineType(e.target.value);
@@ -79,7 +80,34 @@ export default function MeanInputs({
           <span>
             Select Mean Line Type
             <span className="accordion_input_mandatory"> *</span>
+            <span
+              className="accordion_inputs_info_icon"
+              onClick={(e) => {
+                e.stopPropagation();
+                setInfo((prevInfo) =>
+                  prevInfo === "meanLineType" ? "" : "meanLineType",
+                );
+              }}
+            >
+              <FiInfo />
+            </span>
           </span>
+          {info === "meanLineType" && (
+            <div className="accordion_inputs_info">
+              <div className="accordion_inputs_info_title">
+                <FiInfo />
+                <span>Info</span>
+              </div>
+              <p>
+                A turbine cascade is a single stationary blade row. It is useful
+                when designing or testing one blade row rather than a full
+                turbine stage. An axial turbine represents a turbine stage where
+                flow mainly moves along the axial direction. This mode is for a
+                fuller turbine setup, usually with two blade rows: stator/vane
+                and rotor.
+              </p>
+            </div>
+          )}
           <select
             name="meanLineType"
             value={meanLineType.meanLineType}
@@ -99,7 +127,30 @@ export default function MeanInputs({
               <span>
                 Inlet Span<small> (m)</small>
                 <span className="accordion_input_mandatory"> *</span>
+                <span
+                  className="accordion_inputs_info_icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setInfo((prevInfo) =>
+                      prevInfo === "span1" ? "" : "span1",
+                    );
+                  }}
+                >
+                  <FiInfo />
+                </span>
               </span>
+              {info === "span1" && (
+                <div className="accordion_inputs_info">
+                  <div className="accordion_inputs_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    Two values: inlet span and outlet span. Span is the blade
+                    height between hub and tip.
+                  </p>
+                </div>
+              )}
               <input
                 type="number"
                 name="inletSpan"
@@ -126,7 +177,34 @@ export default function MeanInputs({
               <span>
                 Inlet Yaw Angle<small> (deg)</small>
                 <span className="accordion_input_mandatory"> *</span>
+                <span
+                  className="accordion_inputs_info_icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setInfo((prevInfo) =>
+                      prevInfo === "meanLineType" ? "" : "meanLineType",
+                    );
+                  }}
+                >
+                  <FiInfo />
+                </span>
               </span>
+              {info === "meanLineType" && (
+                <div className="accordion_inputs_info">
+                  <div className="accordion_inputs_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    A turbine cascade is a single stationary blade row. It is
+                    useful when designing or testing one blade row rather than a
+                    full turbine stage. An axial turbine represents a turbine
+                    stage where flow mainly moves along the axial direction.
+                    This mode is for a fuller turbine setup, usually with two
+                    blade rows: stator/vane and rotor.
+                  </p>
+                </div>
+              )}
               <input
                 type="number"
                 name="inletAlpha"
@@ -138,7 +216,34 @@ export default function MeanInputs({
               <span>
                 Outlet Yaw Angle<small> (deg)</small>
                 <span className="accordion_input_mandatory"> *</span>
+                <span
+                  className="accordion_inputs_info_icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setInfo((prevInfo) =>
+                      prevInfo === "meanLineType" ? "" : "meanLineType",
+                    );
+                  }}
+                >
+                  <FiInfo />
+                </span>
               </span>
+              {info === "meanLineType" && (
+                <div className="accordion_inputs_info">
+                  <div className="accordion_inputs_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    A turbine cascade is a single stationary blade row. It is
+                    useful when designing or testing one blade row rather than a
+                    full turbine stage. An axial turbine represents a turbine
+                    stage where flow mainly moves along the axial direction.
+                    This mode is for a fuller turbine setup, usually with two
+                    blade rows: stator/vane and rotor.
+                  </p>
+                </div>
+              )}
               <input
                 type="number"
                 name="outletAlpha"
@@ -152,7 +257,34 @@ export default function MeanInputs({
             <span>
               Exit Mach Number <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
+              <span
+                className="accordion_inputs_info_icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInfo((prevInfo) =>
+                    prevInfo === "meanLineType" ? "" : "meanLineType",
+                  );
+                }}
+              >
+                <FiInfo />
+              </span>
             </span>
+            {info === "meanLineType" && (
+              <div className="accordion_inputs_info">
+                <div className="accordion_inputs_info_title">
+                  <FiInfo />
+                  <span>Info</span>
+                </div>
+                <p>
+                  A turbine cascade is a single stationary blade row. It is
+                  useful when designing or testing one blade row rather than a
+                  full turbine stage. An axial turbine represents a turbine
+                  stage where flow mainly moves along the axial direction. This
+                  mode is for a fuller turbine setup, usually with two blade
+                  rows: stator/vane and rotor.
+                </p>
+              </div>
+            )}
             <input
               type="number"
               name="Ma2"
@@ -165,7 +297,34 @@ export default function MeanInputs({
             <span>
               Energy Loss Coeffient <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
+              <span
+                className="accordion_inputs_info_icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInfo((prevInfo) =>
+                    prevInfo === "meanLineType" ? "" : "meanLineType",
+                  );
+                }}
+              >
+                <FiInfo />
+              </span>
             </span>
+            {info === "meanLineType" && (
+              <div className="accordion_inputs_info">
+                <div className="accordion_inputs_info_title">
+                  <FiInfo />
+                  <span>Info</span>
+                </div>
+                <p>
+                  A turbine cascade is a single stationary blade row. It is
+                  useful when designing or testing one blade row rather than a
+                  full turbine stage. An axial turbine represents a turbine
+                  stage where flow mainly moves along the axial direction. This
+                  mode is for a fuller turbine setup, usually with two blade
+                  rows: stator/vane and rotor.
+                </p>
+              </div>
+            )}
             <input
               type="number"
               name="Yh"
@@ -178,7 +337,34 @@ export default function MeanInputs({
             <span>
               Inlet Hub to Tip Ratio <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
+              <span
+                className="accordion_inputs_info_icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInfo((prevInfo) =>
+                    prevInfo === "meanLineType" ? "" : "meanLineType",
+                  );
+                }}
+              >
+                <FiInfo />
+              </span>
             </span>
+            {info === "meanLineType" && (
+              <div className="accordion_inputs_info">
+                <div className="accordion_inputs_info_title">
+                  <FiInfo />
+                  <span>Info</span>
+                </div>
+                <p>
+                  A turbine cascade is a single stationary blade row. It is
+                  useful when designing or testing one blade row rather than a
+                  full turbine stage. An axial turbine represents a turbine
+                  stage where flow mainly moves along the axial direction. This
+                  mode is for a fuller turbine setup, usually with two blade
+                  rows: stator/vane and rotor.
+                </p>
+              </div>
+            )}
             <input
               type="number"
               name="htr"
@@ -191,7 +377,34 @@ export default function MeanInputs({
             <span>
               Outlet to Inlet Radius Ratio <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
+              <span
+                className="accordion_inputs_info_icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInfo((prevInfo) =>
+                    prevInfo === "meanLineType" ? "" : "meanLineType",
+                  );
+                }}
+              >
+                <FiInfo />
+              </span>
             </span>
+            {info === "meanLineType" && (
+              <div className="accordion_inputs_info">
+                <div className="accordion_inputs_info_title">
+                  <FiInfo />
+                  <span>Info</span>
+                </div>
+                <p>
+                  A turbine cascade is a single stationary blade row. It is
+                  useful when designing or testing one blade row rather than a
+                  full turbine stage. An axial turbine represents a turbine
+                  stage where flow mainly moves along the axial direction. This
+                  mode is for a fuller turbine setup, usually with two blade
+                  rows: stator/vane and rotor.
+                </p>
+              </div>
+            )}
             <input
               type="number"
               name="RR"
@@ -204,7 +417,34 @@ export default function MeanInputs({
             <span>
               Inlet and Outlet Pitch Angles <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
+              <span
+                className="accordion_inputs_info_icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInfo((prevInfo) =>
+                    prevInfo === "meanLineType" ? "" : "meanLineType",
+                  );
+                }}
+              >
+                <FiInfo />
+              </span>
             </span>
+            {info === "meanLineType" && (
+              <div className="accordion_inputs_info">
+                <div className="accordion_inputs_info_title">
+                  <FiInfo />
+                  <span>Info</span>
+                </div>
+                <p>
+                  A turbine cascade is a single stationary blade row. It is
+                  useful when designing or testing one blade row rather than a
+                  full turbine stage. An axial turbine represents a turbine
+                  stage where flow mainly moves along the axial direction. This
+                  mode is for a fuller turbine setup, usually with two blade
+                  rows: stator/vane and rotor.
+                </p>
+              </div>
+            )}
             <input
               type="number"
               name="Beta"
@@ -221,7 +461,34 @@ export default function MeanInputs({
             <span>
               Mass Flow Rate <small>(kg/s)</small>
               <span className="accordion_input_mandatory"> *</span>
+              <span
+                className="accordion_inputs_info_icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInfo((prevInfo) =>
+                    prevInfo === "meanLineType" ? "" : "meanLineType",
+                  );
+                }}
+              >
+                <FiInfo />
+              </span>
             </span>
+            {info === "meanLineType" && (
+              <div className="accordion_inputs_info">
+                <div className="accordion_inputs_info_title">
+                  <FiInfo />
+                  <span>Info</span>
+                </div>
+                <p>
+                  A turbine cascade is a single stationary blade row. It is
+                  useful when designing or testing one blade row rather than a
+                  full turbine stage. An axial turbine represents a turbine
+                  stage where flow mainly moves along the axial direction. This
+                  mode is for a fuller turbine setup, usually with two blade
+                  rows: stator/vane and rotor.
+                </p>
+              </div>
+            )}
             <input
               type="number"
               name="mdot"
@@ -234,7 +501,34 @@ export default function MeanInputs({
             <span>
               Root Mean Square Radius <small>(m)</small>
               <span className="accordion_input_mandatory"> *</span>
+              <span
+                className="accordion_inputs_info_icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInfo((prevInfo) =>
+                    prevInfo === "meanLineType" ? "" : "meanLineType",
+                  );
+                }}
+              >
+                <FiInfo />
+              </span>
             </span>
+            {info === "meanLineType" && (
+              <div className="accordion_inputs_info">
+                <div className="accordion_inputs_info_title">
+                  <FiInfo />
+                  <span>Info</span>
+                </div>
+                <p>
+                  A turbine cascade is a single stationary blade row. It is
+                  useful when designing or testing one blade row rather than a
+                  full turbine stage. An axial turbine represents a turbine
+                  stage where flow mainly moves along the axial direction. This
+                  mode is for a fuller turbine setup, usually with two blade
+                  rows: stator/vane and rotor.
+                </p>
+              </div>
+            )}
             <input
               type="number"
               name="rrms"
@@ -247,7 +541,34 @@ export default function MeanInputs({
             <span>
               Stage Loading Coefficient <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
+              <span
+                className="accordion_inputs_info_icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInfo((prevInfo) =>
+                    prevInfo === "meanLineType" ? "" : "meanLineType",
+                  );
+                }}
+              >
+                <FiInfo />
+              </span>
             </span>
+            {info === "meanLineType" && (
+              <div className="accordion_inputs_info">
+                <div className="accordion_inputs_info_title">
+                  <FiInfo />
+                  <span>Info</span>
+                </div>
+                <p>
+                  A turbine cascade is a single stationary blade row. It is
+                  useful when designing or testing one blade row rather than a
+                  full turbine stage. An axial turbine represents a turbine
+                  stage where flow mainly moves along the axial direction. This
+                  mode is for a fuller turbine setup, usually with two blade
+                  rows: stator/vane and rotor.
+                </p>
+              </div>
+            )}
             <input
               type="number"
               name="psi"
@@ -260,7 +581,34 @@ export default function MeanInputs({
             <span>
               Rotor Inlet Flow Coefficient <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
+              <span
+                className="accordion_inputs_info_icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInfo((prevInfo) =>
+                    prevInfo === "meanLineType" ? "" : "meanLineType",
+                  );
+                }}
+              >
+                <FiInfo />
+              </span>
             </span>
+            {info === "meanLineType" && (
+              <div className="accordion_inputs_info">
+                <div className="accordion_inputs_info_title">
+                  <FiInfo />
+                  <span>Info</span>
+                </div>
+                <p>
+                  A turbine cascade is a single stationary blade row. It is
+                  useful when designing or testing one blade row rather than a
+                  full turbine stage. An axial turbine represents a turbine
+                  stage where flow mainly moves along the axial direction. This
+                  mode is for a fuller turbine setup, usually with two blade
+                  rows: stator/vane and rotor.
+                </p>
+              </div>
+            )}
             <input
               type="number"
               name="phi2"
@@ -273,7 +621,34 @@ export default function MeanInputs({
             <span>
               Vane Exit Mach Number <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
+              <span
+                className="accordion_inputs_info_icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInfo((prevInfo) =>
+                    prevInfo === "meanLineType" ? "" : "meanLineType",
+                  );
+                }}
+              >
+                <FiInfo />
+              </span>
             </span>
+            {info === "meanLineType" && (
+              <div className="accordion_inputs_info">
+                <div className="accordion_inputs_info_title">
+                  <FiInfo />
+                  <span>Info</span>
+                </div>
+                <p>
+                  A turbine cascade is a single stationary blade row. It is
+                  useful when designing or testing one blade row rather than a
+                  full turbine stage. An axial turbine represents a turbine
+                  stage where flow mainly moves along the axial direction. This
+                  mode is for a fuller turbine setup, usually with two blade
+                  rows: stator/vane and rotor.
+                </p>
+              </div>
+            )}
             <input
               type="number"
               name="Ma2"
@@ -286,7 +661,34 @@ export default function MeanInputs({
             <span>
               Rotor Relative Mach Number Factor <small>(-)</small>
               <span className="accordion_input_mandatory"> *</span>
+              <span
+                className="accordion_inputs_info_icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInfo((prevInfo) =>
+                    prevInfo === "meanLineType" ? "" : "meanLineType",
+                  );
+                }}
+              >
+                <FiInfo />
+              </span>
             </span>
+            {info === "meanLineType" && (
+              <div className="accordion_inputs_info">
+                <div className="accordion_inputs_info_title">
+                  <FiInfo />
+                  <span>Info</span>
+                </div>
+                <p>
+                  A turbine cascade is a single stationary blade row. It is
+                  useful when designing or testing one blade row rather than a
+                  full turbine stage. An axial turbine represents a turbine
+                  stage where flow mainly moves along the axial direction. This
+                  mode is for a fuller turbine setup, usually with two blade
+                  rows: stator/vane and rotor.
+                </p>
+              </div>
+            )}
             <input
               type="number"
               name="facMa3_rel"
@@ -300,7 +702,34 @@ export default function MeanInputs({
               <span>
                 Axial Velocity Ratios <small>(-)</small>
                 <span className="accordion_input_mandatory"> *</span>
+                <span
+                  className="accordion_inputs_info_icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setInfo((prevInfo) =>
+                      prevInfo === "meanLineType" ? "" : "meanLineType",
+                    );
+                  }}
+                >
+                  <FiInfo />
+                </span>
               </span>
+              {info === "meanLineType" && (
+                <div className="accordion_inputs_info">
+                  <div className="accordion_inputs_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    A turbine cascade is a single stationary blade row. It is
+                    useful when designing or testing one blade row rather than a
+                    full turbine stage. An axial turbine represents a turbine
+                    stage where flow mainly moves along the axial direction.
+                    This mode is for a fuller turbine setup, usually with two
+                    blade rows: stator/vane and rotor.
+                  </p>
+                </div>
+              )}
               <input
                 type="number"
                 name="zeta"
@@ -312,7 +741,34 @@ export default function MeanInputs({
               <span>
                 Axial Velocity Ratios <small>(-)</small>
                 <span className="accordion_input_mandatory"> *</span>
+                <span
+                  className="accordion_inputs_info_icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setInfo((prevInfo) =>
+                      prevInfo === "meanLineType" ? "" : "meanLineType",
+                    );
+                  }}
+                >
+                  <FiInfo />
+                </span>
               </span>
+              {info === "meanLineType" && (
+                <div className="accordion_inputs_info">
+                  <div className="accordion_inputs_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    A turbine cascade is a single stationary blade row. It is
+                    useful when designing or testing one blade row rather than a
+                    full turbine stage. An axial turbine represents a turbine
+                    stage where flow mainly moves along the axial direction.
+                    This mode is for a fuller turbine setup, usually with two
+                    blade rows: stator/vane and rotor.
+                  </p>
+                </div>
+              )}
               <input
                 type="number"
                 name="zeta"
@@ -327,7 +783,34 @@ export default function MeanInputs({
               <span>
                 Entropy Loss Coefficient <small>(-)</small>
                 <span className="accordion_input_mandatory"> *</span>
+                <span
+                  className="accordion_inputs_info_icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setInfo((prevInfo) =>
+                      prevInfo === "meanLineType" ? "" : "meanLineType",
+                    );
+                  }}
+                >
+                  <FiInfo />
+                </span>
               </span>
+              {info === "meanLineType" && (
+                <div className="accordion_inputs_info">
+                  <div className="accordion_inputs_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    A turbine cascade is a single stationary blade row. It is
+                    useful when designing or testing one blade row rather than a
+                    full turbine stage. An axial turbine represents a turbine
+                    stage where flow mainly moves along the axial direction.
+                    This mode is for a fuller turbine setup, usually with two
+                    blade rows: stator/vane and rotor.
+                  </p>
+                </div>
+              )}
               <input
                 type="number"
                 name="Ys"
@@ -339,7 +822,34 @@ export default function MeanInputs({
               <span>
                 Entropy Loss Coefficient <small>(-)</small>
                 <span className="accordion_input_mandatory"> *</span>
+                <span
+                  className="accordion_inputs_info_icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setInfo((prevInfo) =>
+                      prevInfo === "meanLineType" ? "" : "meanLineType",
+                    );
+                  }}
+                >
+                  <FiInfo />
+                </span>
               </span>
+              {info === "meanLineType" && (
+                <div className="accordion_inputs_info">
+                  <div className="accordion_inputs_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>
+                    A turbine cascade is a single stationary blade row. It is
+                    useful when designing or testing one blade row rather than a
+                    full turbine stage. An axial turbine represents a turbine
+                    stage where flow mainly moves along the axial direction.
+                    This mode is for a fuller turbine setup, usually with two
+                    blade rows: stator/vane and rotor.
+                  </p>
+                </div>
+              )}
               <input
                 type="number"
                 name="Ys"
