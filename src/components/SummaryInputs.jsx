@@ -12,15 +12,29 @@ export default function SummaryInputs({
   nBladeValues,
 }) {
   const displayValue = (value) => {
-    if (value === "" || value === null || value === undefined) {
+    if (
+      value === "" ||
+      value === null ||
+      value === undefined ||
+      (Array.isArray(value) && value.length === 0)
+    ) {
       return "Not set";
+    }
+
+    if (Array.isArray(value)) {
+      return value.join(", ");
+    }
+
+    if (value === "turbine_cascade") {
+      value = "Turbine Cascade";
+    } else if (value === "axial_turbine") {
+      value = "Axial Turbine";
     }
 
     return value;
   };
 
-  console.log("Turbine Cascade:" + meanLineType);
-  console.log(turbineCascadeValues);
+  console.log(fixedAxialChordValues);
 
   return (
     <div className="summary">
@@ -65,18 +79,54 @@ export default function SummaryInputs({
         <h3 className="summary_section_title">Mean</h3>
         <div className="summary_row">
           <span className="summary_label">Mean Line Type</span>
-          <span className="summary_value">
-            {displayValue(meanLineType.meanLineType)}
-          </span>
+          <span className="summary_value">{displayValue(meanLineType)}</span>
         </div>
-        {meanLineType.meanLineType === "turbine_cascade"
+        {meanLineType === "turbine_cascade"
           ? Object.entries(turbineCascadeValues).map(([key, value]) => (
               <div className="summary_row" key={key}>
                 <span className="summary_label">{key}</span>
                 <span className="summary_value">{displayValue(value)}</span>
               </div>
             ))
-          : ""}
+          : Object.entries(axialTurbineValues).map(([key, value]) => (
+              <div className="summary_row" key={key}>
+                <span className="summary_label">{key}</span>
+                <span className="summary_value">{displayValue(value)}</span>
+              </div>
+            ))}
+      </div>
+
+      <div className="summary_section">
+        <h3 className="summary_section_title">Annulus</h3>
+        <div className="summary_row">
+          <span className="summary_label">Annulus Type</span>
+          <span className="summary_value"> {displayValue(annulusType)} </span>
+        </div>
+        {annulusType === "default"
+          ? Object.entries(defaultValues).map(([key, value]) => (
+              <div className="summary_row" key={key}>
+                <span className="summary_label">{key}</span>
+                <span className="summary_value">{displayValue(value)}</span>
+              </div>
+            ))
+          : Object.entries(fixedAxialChordValues).map(([key, value]) => (
+              <div className="summary_row" key={key}>
+                <span className="summary_label">{key}</span>
+                <span className="summary_value">{displayValue(value)}</span>
+              </div>
+            ))}
+      </div>
+
+      <div className="summary_section">
+        <h3 className="summary_section_title">Blades</h3>
+      </div>
+
+      <div className="summary_section">
+        <h3 className="summary_section_title">N Blades</h3>
+        <div className="summary_row">
+          <span className="summary_label">Circulation coefficient</span>
+          <span className="summary_value">{displayValue(nBladeValues.Co)}</span>
+        </div>
       </div>
     </div>
   );
