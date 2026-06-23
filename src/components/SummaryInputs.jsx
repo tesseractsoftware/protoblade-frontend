@@ -12,45 +12,45 @@ export default function SummaryInputs({
   nBladeValues,
 }) {
   const displayValue = (value) => {
-    if (
-      value === "" ||
-      value === null ||
-      value === undefined ||
-      (Array.isArray(value) && value.length === 0)
-    ) {
+    if (value === "" || value === null || value === undefined) {
       return "Not set";
     }
 
     if (Array.isArray(value)) {
-      return value.join(", ");
+      const filledArray = value.filter((item) => item !== "");
+
+      if (filledArray.length === 0) {
+        return "Not set";
+      }
+      return filledArray.join(", ");
     }
 
     return value;
   };
 
   const meanLabels = {
-    span: "Span",
+    span: "Inlet and Outlet Spans",
     Alpha: "Inlet and Outlet Yaw angles",
     ma2: "Exit Mach Number",
     Yh: "Energy Loss Coefficient",
     htr: "Inlet Hub To Tip Ratio",
     RR: "Outlet to Inlet Radius Ratio",
     Beta: "Inlet and Outlet Pitch Angles",
-    mdot: "Mass flow rate",
-    rrms: "Root mean square radius",
-    psi: "Stage loading coefficient",
-    phi2: "Rotor inlet flow coefficient",
-    Ma2: "Vane exit Mach number",
-    facMa3_rel: "Rotor relative Mach number factor",
-    zeta: "Axial velocity ratios",
-    Ys: "Entropy loss coefficient",
+    mdot: "Mass Flow Rate",
+    rrms: "Root Mean Square Radius",
+    psi: "Stage Loading Coefficient",
+    phi2: "Rotor Inlet Flow Coefficient",
+    Ma2: "Vane Exit Mach Number",
+    facMa3_rel: "Rotor Relative Mach Number Factor",
+    zeta: "Axial Velocity Ratios",
+    Ys: "Entropy Loss Coefficient",
   };
 
   const annulusLabels = {
-    AR_gap: "Meridional chord aspect ratio",
-    AR_chord: "Span to meridional chord aspect ratio",
-    cx_gap: "Axial gap",
-    cx_row: "Axial chord",
+    AR_gap: "Meridional Chord Aspect Ratio",
+    AR_chord: "Span to Meridional Chord Aspect Ratio",
+    cx_gap: "Axial Gap",
+    cx_row: "Axial Chord",
   };
 
   const typeLabels = {
@@ -154,7 +154,7 @@ export default function SummaryInputs({
       <div className="summary_section">
         <h3 className="summary_section_title">N Blades</h3>
         <div className="summary_row">
-          <span className="summary_label">Circulation coefficient</span>
+          <span className="summary_label">Circulation Coefficient</span>
           <span className="summary_value">{displayValue(nBladeValues.Co)}</span>
         </div>
       </div>
