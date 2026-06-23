@@ -28,8 +28,8 @@ export default function NBladeInputs({
           </span>
           <input
             type="number"
-            name="co"
-            value={nBladeValues.co}
+            name="Co"
+            value={nBladeValues.Co}
             onChange={handleChange}
           />
         </label>

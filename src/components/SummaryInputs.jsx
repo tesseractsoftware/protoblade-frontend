@@ -73,11 +73,11 @@ export default function SummaryInputs({
         <h3 className="summary_section_title">Inlet</h3>
         <div className="summary_row">
           <span className="summary_label">Total Pressure</span>
-          <span className="summary_value">{displayValue(inletValues.po)}</span>
+          <span className="summary_value">{displayValue(inletValues.Po)}</span>
         </div>
         <div className="summary_row">
           <span className="summary_label">Total Temperature</span>
-          <span className="summary_value">{displayValue(inletValues.to)}</span>
+          <span className="summary_value">{displayValue(inletValues.To)}</span>
         </div>
         <div className="summary_row">
           <span className="summary_label">Specific heat constant</span>
