@@ -89,6 +89,7 @@ export default function Design() {
               Wizard Mode
             </button>
           </div>
+
           <section className="design-accordion">
             <div className={`accordion_item`}>
               <div

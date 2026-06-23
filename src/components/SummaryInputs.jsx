@@ -138,7 +138,7 @@ export default function SummaryInputs({
               annulusType === "default" ? defaultValues : fixedAxialChordValues,
             ).map(([key, values]) => (
               <tr key={key}>
-                <th>{key}</th>
+                <th>{annulusLabels[key]}</th>
 
                 {values.map((item, index) => (
                   <td key={index}>{item}</td>

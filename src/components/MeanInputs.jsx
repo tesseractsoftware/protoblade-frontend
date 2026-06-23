@@ -110,7 +110,7 @@ export default function MeanInputs({
           )}
           <select
             name="meanLineType"
-            value={meanLineType.meanLineType}
+            value={meanLineType}
             onChange={handleChangeMeanLineType}
           >
             <option value="">Select Mean Line Type</option>
