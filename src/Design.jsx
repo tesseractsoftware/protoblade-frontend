@@ -9,6 +9,7 @@ import MeanInputs from "./components/MeanInputs";
 import AnnulusInputs from "./components/AnnulusInputs";
 import NBladeInputs from "./components/NBladeInputs";
 import SummaryInputs from "./components/SummaryInputs";
+import { LuSparkles } from "react-icons/lu";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -88,6 +89,24 @@ export default function Design() {
             >
               Wizard Mode
             </button>
+          </div>
+
+          <div className="template">
+            <h3>Templates</h3>
+            <div className="template_boxes">
+              <div className="template_box">
+                <span className="template_box_icon">
+                  <LuSparkles />
+                </span>
+                <p>Predefined Values</p>
+              </div>
+              <div className="template_box">
+                <span className="template_box_icon">
+                  <LuSparkles />
+                </span>
+                <p>Popular Values</p>
+              </div>
+            </div>
           </div>
 
           <section className="design-accordion">
