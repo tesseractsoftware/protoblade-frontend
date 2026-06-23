@@ -129,22 +129,24 @@ export default function SummaryInputs({
         <div className="summary_row">
           <span className="summary_label">Annulus Type</span>
           <span className="summary_value">
-            {typeLabels[meanLineType] || displayValue(annulusType)}
+            {typeLabels[annulusType] || displayValue(annulusType)}
           </span>
         </div>
-        {annulusType === "default"
-          ? Object.entries(defaultValues).map(([key, value]) => (
-              <div className="summary_row" key={key}>
-                <span className="summary_label">{annulusLabels[key]}</span>
-                <span className="summary_value">{displayValue(value)}</span>
-              </div>
-            ))
-          : Object.entries(fixedAxialChordValues).map(([key, value]) => (
-              <div className="summary_row" key={key}>
-                <span className="summary_label">{annulusLabels[key]}</span>
-                <span className="summary_value">{displayValue(value)}</span>
-              </div>
+        <table className="summary_table">
+          <tbody>
+            {Object.entries(
+              annulusType === "default" ? defaultValues : fixedAxialChordValues,
+            ).map(([key, values]) => (
+              <tr key={key}>
+                <th>{key}</th>
+
+                {values.map((item, index) => (
+                  <td key={index}>{item}</td>
+                ))}
+              </tr>
             ))}
+          </tbody>
+        </table>
       </div>
 
       <div className="summary_section">

@@ -387,6 +387,24 @@
   font-size: 0.9rem;
 }
 
+.summary_table {
+  width: 100%;
+}
+
+.summary_table th {
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 400;
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.summary_table td {
+  text-align: right;
+  padding: 0.4rem 0rem 0.4rem 0rem;
+  color: var(--colour-text-secondary);
+  border-bottom: 1px solid var(--colour-border);
+}
+
 .summary_row:last-child {
   border: none;
 }
