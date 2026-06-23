@@ -99,12 +99,9 @@ export default function MeanInputs({
                 <span>Info</span>
               </div>
               <p>
-                A turbine cascade is a single stationary blade row. It is useful
-                when designing or testing one blade row rather than a full
-                turbine stage. An axial turbine represents a turbine stage where
-                flow mainly moves along the axial direction. This mode is for a
-                fuller turbine setup, usually with two blade rows: stator/vane
-                and rotor.
+                A turbine cascade is a single stationary blade row. An axial
+                turbine represents a turbine stage where flow mainly moves along
+                the axial direction.
               </p>
             </div>
           )}

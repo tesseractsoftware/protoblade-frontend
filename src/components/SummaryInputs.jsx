@@ -140,9 +140,13 @@ export default function SummaryInputs({
               <tr key={key}>
                 <th>{annulusLabels[key]}</th>
 
-                {values.map((item, index) => (
-                  <td key={index}>{item}</td>
-                ))}
+                {values.length === 0 ? (
+                  <td className="summary_value">Not set</td>
+                ) : (
+                  values.map((item, index) => (
+                    <td key={index}>{displayValue(item)}</td>
+                  ))
+                )}
               </tr>
             ))}
           </tbody>

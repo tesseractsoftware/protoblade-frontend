@@ -123,7 +123,7 @@ export default function AnnulusInputs({
         <div>
           {Array.from({ length: numberOfRows }).map((_, index) => {
             return (
-              <div>
+              <div key={index}>
                 <p className="annulus_row_label">Blade Row {index + 1}</p>
                 <div className="accordion_inputs" key={index}>
                   <label>

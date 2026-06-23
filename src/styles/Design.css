@@ -220,6 +220,7 @@
 }
 
 .accordion_select_wrapper label {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -406,6 +407,7 @@
   padding: 0.4rem 0rem 0.4rem 0rem;
   color: var(--colour-text-secondary);
   border-bottom: 1px solid var(--colour-border);
+  font-size: 0.9rem;
 }
 
 .summary_table tr:last-child td {
