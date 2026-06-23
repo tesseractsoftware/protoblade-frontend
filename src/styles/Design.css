@@ -450,11 +450,23 @@
   background-color: var(--colour-bg-soft-blue);
 }
 
+.accordion_inputs label {
+  position: relative;
+}
+
 .accordion_inputs_info {
+  position: absolute;
+  top: 1.8rem;
+  left: 0;
+  z-index: 20;
+
+  width: 300px;
   background-color: #fffbeb;
   border: 1px solid #f59e0b;
   border-radius: var(--radius-md);
-  padding: 0.5rem;
+  padding: 0.75rem;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 .accordion_inputs_info_title {

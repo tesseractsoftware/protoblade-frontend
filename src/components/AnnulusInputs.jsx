@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { FiInfo } from "react-icons/fi";
+
 export default function AnnulusInputs({
   setSelectedInputSection,
   annulusType,
@@ -9,6 +12,8 @@ export default function AnnulusInputs({
   fixedAxialChordValues,
   setFixedAxialChordValues,
 }) {
+  const [info, setInfo] = useState("");
+
   const handleNumberOfRowsChange = (e) => {
     setNumberOfRows(e.target.value);
   };
@@ -62,7 +67,31 @@ export default function AnnulusInputs({
           <span>
             Select Annulus Type
             <span className="accordion_input_mandatory"> *</span>
+            <span
+              className="accordion_inputs_info_icon"
+              onClick={(e) => {
+                e.stopPropagation();
+                setInfo((prevInfo) =>
+                  prevInfo === "annulusType" ? "" : "annulusType",
+                );
+              }}
+            >
+              <FiInfo />
+            </span>
           </span>
+          {info === "annulusType" && (
+            <div className="accordion_inputs_info">
+              <div className="accordion_inputs_info_title">
+                <FiInfo />
+                <span>Info</span>
+              </div>
+              <p>
+                The default annulus uses aspect ratios instead of direct chord
+                lengths. The fixed axial chord annulus lets you directly set
+                physical axial gaps and axial chord lengths.
+              </p>
+            </div>
+          )}
           <select
             name="annulusType"
             onChange={onChangeAnnulusType}
@@ -101,7 +130,31 @@ export default function AnnulusInputs({
                     <span>
                       Meridional chord aspect ratio <small>(-)</small>
                       <span className="accordion_input_mandatory"> *</span>
+                      <span
+                        className="accordion_inputs_info_icon"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setInfo((prevInfo) =>
+                            prevInfo === `meridionalChordAspectRatio-${index}`
+                              ? ""
+                              : `meridionalChordAspectRatio-${index}`,
+                          );
+                        }}
+                      >
+                        <FiInfo />
+                      </span>
                     </span>
+                    {info === `meridionalChordAspectRatio-${index}` && (
+                      <div className="accordion_inputs_info">
+                        <div className="accordion_inputs_info_title">
+                          <FiInfo />
+                          <span>Info</span>
+                        </div>
+                        <p>
+                          Meridional chord aspect ratio for the gap spacing.
+                        </p>
+                      </div>
+                    )}
                     <input
                       type="number"
                       name="AR_gap"
@@ -113,7 +166,30 @@ export default function AnnulusInputs({
                     <span>
                       Span to meridional chord aspect ratio <small>(-)</small>
                       <span className="accordion_input_mandatory"> *</span>
+                      <span
+                        className="accordion_inputs_info_icon"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setInfo((prevInfo) =>
+                            prevInfo ===
+                            `spanMeridionalChordAspectRatio-${index}`
+                              ? ""
+                              : `spanMeridionalChordAspectRatio-${index}`,
+                          );
+                        }}
+                      >
+                        <FiInfo />
+                      </span>
                     </span>
+                    {info === `spanMeridionalChordAspectRatio-${index}` && (
+                      <div className="accordion_inputs_info">
+                        <div className="accordion_inputs_info_title">
+                          <FiInfo />
+                          <span>Info</span>
+                        </div>
+                        <p>It controls chord size relative to span.</p>
+                      </div>
+                    )}
                     <input
                       type="number"
                       name="AR_chord"
@@ -139,7 +215,29 @@ export default function AnnulusInputs({
                     <span>
                       Axial Gap <small>(m)</small>
                       <span className="accordion_input_mandatory"> *</span>
+                      <span
+                        className="accordion_inputs_info_icon"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setInfo((prevInfo) =>
+                            prevInfo === `axialGap-${index}`
+                              ? ""
+                              : `axialGap-${index}`,
+                          );
+                        }}
+                      >
+                        <FiInfo />
+                      </span>
                     </span>
+                    {info === `axialGap-${index}` && (
+                      <div className="accordion_inputs_info">
+                        <div className="accordion_inputs_info_title">
+                          <FiInfo />
+                          <span>Info</span>
+                        </div>
+                        <p>Axial gaps between inlet, rows, and exit.</p>
+                      </div>
+                    )}
                     <input
                       type="number"
                       name="cx_gap"
@@ -151,7 +249,29 @@ export default function AnnulusInputs({
                     <span>
                       Axial chord <small>(m)</small>
                       <span className="accordion_input_mandatory"> *</span>
+                      <span
+                        className="accordion_inputs_info_icon"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setInfo((prevInfo) =>
+                            prevInfo === `axialChord-${index}`
+                              ? ""
+                              : `axialChord-${index}`,
+                          );
+                        }}
+                      >
+                        <FiInfo />
+                      </span>
                     </span>
+                    {info === `axialChord-${index}` && (
+                      <div className="accordion_inputs_info">
+                        <div className="accordion_inputs_info_title">
+                          <FiInfo />
+                          <span>Info</span>
+                        </div>
+                        <p>Axial chord length of each blade row.</p>
+                      </div>
+                    )}
                     <input
                       type="number"
                       name="cx_row"
