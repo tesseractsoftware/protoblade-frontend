@@ -68,6 +68,97 @@ export default function Design() {
   // N Blade Inputs
   const [nBladeValues, setNBladeValues] = useState({ Co: "" });
 
+  //Templates
+  const templates = {
+    axialTurbine: {
+      inletValues: {
+        Po: 16.0e5,
+        To: 1600,
+        cp: 1100,
+        gamma: 1.33,
+      },
+      surfaceReynoldsValues: {
+        re_surf: 5e5,
+      },
+      meanLineType: "axial_turbine",
+      axialTurbineValues: {
+        mdot: 500,
+        rrms: 1.0,
+        psi: 1.6,
+        phi2: 0.6,
+        Ma2: 0.7,
+        facMa3_rel: 1.0,
+        zeta: [1.0, 1.0],
+        Ys: [0.02, 0.05],
+      },
+      annulusType: "fixed_axial_chord",
+      numberOfRows: 2,
+      fixedAxialChordValues: {
+        cx_gap: [0.1, 0.06, 0.1],
+        cx_row: [0.1, 0.1],
+      },
+      nBladeValues: {
+        Co: 0.6,
+      },
+    },
+
+    turbineCascade: {
+      inletValues: {
+        Po: 1e5,
+        To: 300,
+        cp: 1005,
+        gamma: 1.4,
+      },
+      surfaceReynoldsValues: { re_surf: 4e5 },
+      meanLineType: "turbine_cascade",
+      turbineCascadeValues: {
+        span: [0.01, 0.011],
+        Alpha: [40, -65.0],
+        Ma2: 0.6,
+        Yh: 0.029,
+        htr: 0.99,
+        RR: 5,
+        Beta: 2,
+      },
+      annulusType: "default",
+      numberOfRows: 2,
+      defaultValues: {
+        AR_gap: [1.0, 1.0],
+        AR_chord: [2.0],
+      },
+      nBladeValues: {
+        Co: 0.7,
+      },
+    },
+  };
+
+  const applyTemplate = (template) => {
+    setInletValues(template.inletValues);
+    setSurfaceReynoldsValues(template.surfaceReynoldsValues);
+
+    setMeanLineType(template.meanLineType);
+
+    if (template.meanLineType === "turbine_cascade") {
+      setTurbineCascadeValues(template.turbineCascadeValues);
+    }
+    if (template.meanLineType === "axial_turbine") {
+      setAxialTurbineValues(template.axialTurbineValues);
+    }
+
+    setAnnulusType(template.annulusType);
+    setNumberOfRows(template.numberOfRows);
+
+    if (template.annulusType === "default") {
+      setDefaultValues(template.defaultValues);
+    }
+
+    if (template.annulusType === "fixed_axial_chord") {
+      setFixedAxialChordValues(template.fixedAxialChordValues);
+    }
+
+    setNBladeValues(template.nBladeValues);
+  };
+
   return (
     <main>
       <NavigationBar />
@@ -107,13 +198,21 @@ export default function Design() {
             <div className="template">
               <h3>Templates</h3>
               <div className="template_boxes">
-                <button type="button" className="template_box">
+                <button
+                  type="button"
+                  className="template_box"
+                  onClick={() => applyTemplate(templates.axialTurbine)}
+                >
                   <span className="template_box_icon">
                     <LuSparkles />
                   </span>
-                  <p>Single State Axial Turbine</p>
+                  <p>Single Stage Axial Turbine</p>
                 </button>
-                <button type="button" className="template_box">
+                <button
+                  type="button"
+                  className="template_box"
+                  onClick={() => applyTemplate(templates.turbineCascade)}
+                >
                   <span className="template_box_icon">
                     <LuSparkles />
                   </span>

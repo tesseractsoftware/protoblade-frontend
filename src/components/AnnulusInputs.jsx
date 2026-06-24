@@ -112,7 +112,8 @@ export default function AnnulusInputs({
             </span>
             <input
               type="number"
-              name="numberOfRowsInput"
+              name="numberOfRows"
+              value={numberOfRows}
               onChange={handleNumberOfRowsChange}
             />
           </label>
