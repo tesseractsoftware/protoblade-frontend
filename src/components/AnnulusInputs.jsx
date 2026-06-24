@@ -14,10 +14,6 @@ export default function AnnulusInputs({
 }) {
   const [info, setInfo] = useState("");
 
-  const handleNumberOfRowsChange = (e) => {
-    setNumberOfRows(e.target.value);
-  };
-
   const onChangeAnnulusType = (e) => {
     setAnnulusType(e.target.value);
   };
@@ -59,6 +55,8 @@ export default function AnnulusInputs({
   const hasEmptyFixedAxialChordInput = Object.values(
     fixedAxialChordValues,
   ).some((value) => value === "");
+
+  const finalGapIndex = Number(numberOfRows);
 
   return (
     <div>
@@ -103,22 +101,6 @@ export default function AnnulusInputs({
           </select>
         </label>
       </div>
-      {(annulusType === "default" || annulusType === "fixed_axial_chord") && (
-        <div className="annulus_single_input">
-          <label>
-            <span>
-              Enter number of rows
-              <span className="accordion_input_mandatory"> *</span>
-            </span>
-            <input
-              type="number"
-              name="numberOfRows"
-              value={numberOfRows}
-              onChange={handleNumberOfRowsChange}
-            />
-          </label>
-        </div>
-      )}
 
       {numberOfRows > 0 && annulusType === "default" && (
         <div>
@@ -246,6 +228,7 @@ export default function AnnulusInputs({
                       onChange={(e) => handleAxialChordValuesChange(e, index)}
                     />
                   </label>
+
                   <label>
                     <span>
                       Axial chord <small>(m)</small>
@@ -284,6 +267,44 @@ export default function AnnulusInputs({
               </div>
             );
           })}
+          <p className="annulus_row_label">Exit Gap</p>
+
+          <div className="accordion_inputs">
+            <label>
+              <span>
+                Axial Gap <small>(m)</small>
+                <span className="accordion_input_mandatory"> *</span>
+                <span
+                  className="accordion_inputs_info_icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setInfo((prevInfo) =>
+                      prevInfo === `axialGap-${finalGapIndex}`
+                        ? ""
+                        : `axialGap-${finalGapIndex}`,
+                    );
+                  }}
+                >
+                  <FiInfo />
+                </span>
+              </span>
+              {info === `axialGap-${finalGapIndex}` && (
+                <div className="accordion_inputs_info">
+                  <div className="accordion_inputs_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>Axial gaps between inlet, rows, and exit.</p>
+                </div>
+              )}
+              <input
+                type="number"
+                name="cx_gap"
+                value={fixedAxialChordValues.cx_gap[finalGapIndex] ?? ""}
+                onChange={(e) => handleAxialChordValuesChange(e, finalGapIndex)}
+              />
+            </label>
+          </div>
         </div>
       )}
       <div className="accordion_controls">

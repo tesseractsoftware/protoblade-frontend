@@ -59,9 +59,7 @@ export default function MeanInputs({
     turbineCascadeValues.Alpha.every((value) => value === "") ||
     turbineCascadeValues.Ma2 === "" ||
     turbineCascadeValues.Yh === "" ||
-    turbineCascadeValues.htr === "" ||
-    turbineCascadeValues.RR === "" ||
-    turbineCascadeValues.Beta === "";
+    turbineCascadeValues.htr === "";
 
   const isAxialValuesEmpty =
     axialTurbineValues.mdot === "" ||
@@ -69,7 +67,7 @@ export default function MeanInputs({
     axialTurbineValues.psi === "" ||
     axialTurbineValues.phi2 === "" ||
     axialTurbineValues.Ma2 === "" ||
-    axialTurbineValues.facMa3_rel === "" ||
+    axialTurbineValues.fac_Ma3_rel === "" ||
     axialTurbineValues.zeta.every((value) => value === "") ||
     axialTurbineValues.Ys.every((value) => value === "");
 
@@ -364,76 +362,6 @@ export default function MeanInputs({
               onChange={handleTurbineChange}
             />
           </label>
-
-          <label>
-            <span>
-              Outlet to Inlet Radius Ratio <small>(-)</small>
-              <span className="accordion_input_mandatory"> *</span>
-              <span
-                className="accordion_inputs_info_icon"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setInfo((prevInfo) =>
-                    prevInfo === "outlettoInletRadiusRatio"
-                      ? ""
-                      : "outlettoInletRadiusRatio",
-                  );
-                }}
-              >
-                <FiInfo />
-              </span>
-            </span>
-            {info === "outlettoInletRadiusRatio" && (
-              <div className="accordion_inputs_info">
-                <div className="accordion_inputs_info_title">
-                  <FiInfo />
-                  <span>Info</span>
-                </div>
-                <p>It controls how the radius changes from inlet to outlet.</p>
-              </div>
-            )}
-            <input
-              type="number"
-              name="RR"
-              value={turbineCascadeValues.RR}
-              onChange={handleTurbineChange}
-            />
-          </label>
-
-          <label>
-            <span>
-              Inlet and Outlet Pitch Angles <small>(-)</small>
-              <span className="accordion_input_mandatory"> *</span>
-              <span
-                className="accordion_inputs_info_icon"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setInfo((prevInfo) =>
-                    prevInfo === "inletandOutletPitchAngles"
-                      ? ""
-                      : "inletandOutletPitchAngles",
-                  );
-                }}
-              >
-                <FiInfo />
-              </span>
-            </span>
-            {info === "inletandOutletPitchAngles" && (
-              <div className="accordion_inputs_info">
-                <div className="accordion_inputs_info_title">
-                  <FiInfo />
-                  <span>Info</span>
-                </div>
-                <p>Pitch angle describes radial/axial inclination.</p>
-              </div>
-            )}
-            <input
-              type="number"
-              name="Beta"
-              value={turbineCascadeValues.Beta}
-              onChange={handleTurbineChange}
-            />
-          </label>
         </div>
       )}
 
@@ -650,8 +578,8 @@ export default function MeanInputs({
             )}
             <input
               type="number"
-              name="facMa3_rel"
-              value={axialTurbineValues.facMa3_rel}
+              name="fac_Ma3_rel"
+              value={axialTurbineValues.fac_Ma3_rel}
               onChange={handleAxialChange}
             />
           </label>

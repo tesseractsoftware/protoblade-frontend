@@ -10,6 +10,7 @@ import AnnulusInputs from "./components/AnnulusInputs";
 import NBladeInputs from "./components/NBladeInputs";
 import SummaryInputs from "./components/SummaryInputs";
 import { LuSparkles } from "react-icons/lu";
+import NumberOfRowsInputs from "./components/NumberOfRowsInputs";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -39,8 +40,6 @@ export default function Design() {
     Ma2: "",
     Yh: "",
     htr: "",
-    RR: "",
-    Beta: "",
   });
 
   const [axialTurbineValues, setAxialTurbineValues] = useState({
@@ -49,13 +48,13 @@ export default function Design() {
     psi: "",
     phi2: "",
     Ma2: "",
-    facMa3_rel: "",
+    fac_Ma3_rel: "",
     zeta: ["", ""],
     Ys: ["", ""],
   });
   //Annulus Inputs
   const [annulusType, setAnnulusType] = useState("");
-  const [numberOfRows, setNumberOfRows] = useState(0);
+  const [numberOfRows, setNumberOfRows] = useState(4);
   const [defaultValues, setDefaultValues] = useState({
     AR_gap: [],
     AR_chord: [],
@@ -70,6 +69,7 @@ export default function Design() {
 
   //Templates
   const templates = {
+    numberOfRows: 2,
     axialTurbine: {
       inletValues: {
         Po: 16.0e5,
@@ -87,7 +87,7 @@ export default function Design() {
         psi: 1.6,
         phi2: 0.6,
         Ma2: 0.7,
-        facMa3_rel: 1.0,
+        fac_Ma3_rel: 1.0,
         zeta: [1.0, 1.0],
         Ys: [0.02, 0.05],
       },
@@ -103,6 +103,7 @@ export default function Design() {
     },
 
     turbineCascade: {
+      numberOfRows: 2,
       inletValues: {
         Po: 1e5,
         To: 300,
@@ -117,11 +118,8 @@ export default function Design() {
         Ma2: 0.6,
         Yh: 0.029,
         htr: 0.99,
-        RR: 5,
-        Beta: 2,
       },
       annulusType: "default",
-      numberOfRows: 2,
       defaultValues: {
         AR_gap: [1.0, 1.0],
         AR_chord: [2.0],
@@ -223,6 +221,61 @@ export default function Design() {
           )}
 
           <section className="design-accordion">
+            <div className={`accordion_item`}>
+              <div
+                className="accordion_header"
+                onClick={() =>
+                  setSelectedInputSection((prevSelectedInput) =>
+                    prevSelectedInput === "NUMBEROFROWS" ? "" : "NUMBEROFROWS",
+                  )
+                }
+              >
+                <p>
+                  Number of Rows
+                  <span
+                    className="accordion_header_info_icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setInfo((prevInfo) =>
+                        prevInfo === "NUMBEROFROWS" ? "" : "NUMBEROFROWS",
+                      );
+                    }}
+                  >
+                    <FiInfo />
+                  </span>
+                </p>
+                <div
+                  className={`accordion_header_icon ${selectedInputSection === "NUMBEROFROWS" ? "open" : ""}`}
+                >
+                  {selectedInputSection === "NUMBEROFROWS" ? (
+                    <FiMinusCircle />
+                  ) : (
+                    <FiPlusCircle />
+                  )}
+                </div>
+              </div>
+              {info === "NUMBEROFROWS" && (
+                <div className="accordion_header_info">
+                  <div className="accordion_header_info_title">
+                    <FiInfo />
+                    <span>Info</span>
+                  </div>
+                  <p>This is the number of rows that the turbine has.</p>
+                </div>
+              )}
+              <div
+                className={`accordion_content ${selectedInputSection === "NUMBEROFROWS" ? "open" : ""}`}
+              >
+                <div className="accordion_content_inner">
+                  <NumberOfRowsInputs
+                    setSelectedInputSection={setSelectedInputSection}
+                    numberOfRows={numberOfRows}
+                    setNumberOfRows={setNumberOfRows}
+                  />
+                </div>
+              </div>
+            </div>
+
             <div className={`accordion_item`}>
               <div
                 className="accordion_header"
@@ -464,7 +517,6 @@ export default function Design() {
                     annulusType={annulusType}
                     setAnnulusType={setAnnulusType}
                     numberOfRows={numberOfRows}
-                    setNumberOfRows={setNumberOfRows}
                     defaultValues={defaultValues}
                     setDefaultValues={setDefaultValues}
                     fixedAxialChordValues={fixedAxialChordValues}
@@ -585,6 +637,7 @@ export default function Design() {
                     setSelectedInputSection={setSelectedInputSection}
                     nBladeValues={nBladeValues}
                     setNBladeValues={setNBladeValues}
+                    numberOfRows={numberOfRows}
                   />
                 </div>
               </div>

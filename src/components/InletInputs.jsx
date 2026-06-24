@@ -207,7 +207,10 @@ export default function InletInputs({
         </div>
       )}
       <div className="accordion_controls">
-        <button type="button" disabled>
+        <button
+          type="button"
+          onClick={() => setSelectedInputSection("NUMBEROFROWS")}
+        >
           Back
         </button>
         <button
