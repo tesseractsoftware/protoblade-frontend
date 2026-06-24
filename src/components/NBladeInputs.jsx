@@ -22,24 +22,27 @@ export default function NBladeInputs({
 
   return (
     <div>
-      <div className="accordion_inputs">
-        {Array.from({ length: numberOfRows }).map((_, index) => {
-          return (
-            <label>
-              <span>
-                Circulation coefficient <small>(-)</small>
-                <span className="accordion_input_mandatory"> *</span>
-              </span>
-              <input
-                type="number"
-                name="Co"
-                value={nBladeValues.Co}
-                onChange={handleChange}
-              />
-            </label>
-          );
-        })}
-      </div>
+      {Array.from({ length: numberOfRows }).map((_, index) => {
+        return (
+          <div key={index}>
+            <p className="annulus_row_label">Blade Row {index + 1}</p>
+            <div className="accordion_inputs">
+              <label>
+                <span>
+                  Circulation coefficient <small>(-)</small>
+                  <span className="accordion_input_mandatory"> *</span>
+                </span>
+                <input
+                  type="number"
+                  name="Co"
+                  value={nBladeValues.Co}
+                  onChange={handleChange}
+                />
+              </label>
+            </div>
+          </div>
+        );
+      })}
       <div className="accordion_controls">
         <button
           type="button"

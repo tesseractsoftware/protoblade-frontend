@@ -11,6 +11,7 @@ import NBladeInputs from "./components/NBladeInputs";
 import SummaryInputs from "./components/SummaryInputs";
 import { LuSparkles } from "react-icons/lu";
 import NumberOfRowsInputs from "./components/NumberOfRowsInputs";
+import BladesInputs from "./components/BladesInputs";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -63,6 +64,12 @@ export default function Design() {
   const [fixedAxialChordValues, setFixedAxialChordValues] = useState({
     cx_gap: [],
     cx_row: [],
+  });
+  // Blades inputs
+  const [blades, setBlades] = useState({
+    spf: "",
+    thick: [],
+    camber: [],
   });
   // N Blade Inputs
   const [nBladeValues, setNBladeValues] = useState({ Co: "" });
@@ -577,7 +584,12 @@ export default function Design() {
                 className={`accordion_content ${selectedInputSection === "BLADES" ? "open" : ""}`}
               >
                 <div className="accordion_content_inner">
-                  <p>Content</p>
+                  <BladesInputs
+                    setSelectedInputSection={setSelectedInputSection}
+                    numberOfRows={numberOfRows}
+                    blades={blades}
+                    setBlades={setBlades}
+                  />
                 </div>
               </div>
             </div>
