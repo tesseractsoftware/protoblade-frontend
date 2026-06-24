@@ -16,6 +16,7 @@ const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 export default function Design() {
   const [selectedMode, setSelectedMode] = useState("STANDARD");
   const [selectedInputSection, setSelectedInputSection] = useState("INLET");
+  const [showTemplates, setShowTemplates] = useState(false);
 
   const [info, setInfo] = useState("");
 
@@ -91,23 +92,36 @@ export default function Design() {
             </button>
           </div>
 
-          <div className="template">
-            <h3>Templates</h3>
-            <div className="template_boxes">
-              <div className="template_box">
-                <span className="template_box_icon">
-                  <LuSparkles />
-                </span>
-                <p>Predefined Values</p>
-              </div>
-              <div className="template_box">
-                <span className="template_box_icon">
-                  <LuSparkles />
-                </span>
-                <p>Popular Values</p>
+          <div className="template_toggle">
+            <button
+              type="button"
+              onClick={() => setShowTemplates((prev) => !prev)}
+            >
+              {showTemplates ? "Hide templates" : "Use predefined templates"}
+            </button>
+
+            <p>Quickly fill the form using a ready-made blade design setup.</p>
+          </div>
+
+          {showTemplates && (
+            <div className="template">
+              <h3>Templates</h3>
+              <div className="template_boxes">
+                <button type="button" className="template_box">
+                  <span className="template_box_icon">
+                    <LuSparkles />
+                  </span>
+                  <p>Single State Axial Turbine</p>
+                </button>
+                <button type="button" className="template_box">
+                  <span className="template_box_icon">
+                    <LuSparkles />
+                  </span>
+                  <p>Turbine Cascade</p>
+                </button>
               </div>
             </div>
-          </div>
+          )}
 
           <section className="design-accordion">
             <div className={`accordion_item`}>
