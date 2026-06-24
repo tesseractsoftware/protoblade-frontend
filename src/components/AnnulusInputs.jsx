@@ -6,7 +6,6 @@ export default function AnnulusInputs({
   annulusType,
   setAnnulusType,
   numberOfRows,
-  setNumberOfRows,
   defaultValues,
   setDefaultValues,
   fixedAxialChordValues,
