@@ -17,7 +17,8 @@ const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
 export default function Design() {
   const [selectedMode, setSelectedMode] = useState("STANDARD");
-  const [selectedInputSection, setSelectedInputSection] = useState("INLET");
+  const [selectedInputSection, setSelectedInputSection] =
+    useState("NUMBEROFROWS");
   const [showTemplates, setShowTemplates] = useState(false);
 
   const [info, setInfo] = useState("");
@@ -55,7 +56,7 @@ export default function Design() {
   });
   //Annulus Inputs
   const [annulusType, setAnnulusType] = useState("");
-  const [numberOfRows, setNumberOfRows] = useState(4);
+  const [numberOfRows, setNumberOfRows] = useState("");
   const [defaultValues, setDefaultValues] = useState({
     AR_gap: [],
     AR_chord: [],

@@ -509,6 +509,7 @@
   color: var(--colour-text-secondary);
   border-bottom: 1px solid var(--colour-border);
   font-size: 0.9rem;
+  max-width: 6px;
 }
 
 .summary_table tr:last-child td {

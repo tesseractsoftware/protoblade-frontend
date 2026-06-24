@@ -41,7 +41,7 @@ export default function SummaryInputs({
     psi: "Stage Loading Coefficient",
     phi2: "Rotor Inlet Flow Coefficient",
     Ma2: "Vane Exit Mach Number",
-    facMa3_rel: "Rotor Relative Mach Number Factor",
+    fac_Ma3_rel: "Rotor Relative Mach Number Factor",
     zeta: "Axial Velocity Ratios",
     Ys: "Entropy Loss Coefficient",
   };
