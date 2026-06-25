@@ -69,6 +69,9 @@ export default function Design() {
   // Blades inputs
   const [bladesValues, setBladesValues] = useState([]);
 
+  // N Blade Inputs
+  const [nBladeValues, setNBladeValues] = useState([]);
+
   useEffect(() => {
     const n = Number(numberOfRows);
     if (!n || n < 1) {
@@ -86,9 +89,6 @@ export default function Design() {
       Array.from({ length: n }, (_, i) => prevNBladeValues[i] ?? { Co: "" }),
     );
   }, [numberOfRows]);
-
-  // N Blade Inputs
-  const [nBladeValues, setNBladeValues] = useState([]);
 
   //Templates
   const templates = {
