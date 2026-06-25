@@ -4,20 +4,20 @@ import { MdOutlineErrorOutline } from "react-icons/md";
 export default function BladesInputs({
   setSelectedInputSection,
   numberOfRows,
-  blades,
-  setBlades,
+  bladesValues,
+  setBladesValues,
 }) {
   const [errors, setErrors] = useState({});
 
   const handleChange = (e, rowIndex) => {
     setErrors({});
     const { name, value } = e.target;
-    setBlades((prev) =>
+    setBladesValues((prev) =>
       prev.map((row, i) => (i === rowIndex ? { ...row, [name]: value } : row)),
     );
   };
 
-  const hasEmptyInput = blades.some((blade) =>
+  const hasEmptyInput = bladesValues.some((blade) =>
     Object.values(blade).some((value) => value === ""),
   );
 
@@ -26,7 +26,7 @@ export default function BladesInputs({
   function validateInputs() {
     let validationErrors = {};
 
-    const thickValues = blades.map((blade) => blade.thick);
+    const thickValues = bladesValues.map((blade) => blade.thick);
 
     const isThickValidInput = thickValues.every((value) => {
       const validNumberListRegex = /^\s*\d*\.?\d+\s*(,\s*\d*\.?\d+\s*)*$/;
@@ -39,7 +39,7 @@ export default function BladesInputs({
         "Thickness values must only contain numbers separated by commas.";
     }
 
-    const camberValues = blades.map((blade) => blade.camber);
+    const camberValues = bladesValues.map((blade) => blade.camber);
 
     const isCamberValidInput = camberValues.every((value) => {
       const validNumberListRegex = /^\s*\d*\.?\d+\s*(,\s*\d*\.?\d+\s*)*$/;
@@ -64,11 +64,11 @@ export default function BladesInputs({
     setSelectedInputSection("NBLADE");
   }
 
-  console.log(blades);
+  console.log(bladesValues);
 
   return (
     <div>
-      {blades.map((blade, index) => (
+      {bladesValues.map((blade, index) => (
         <div key={index}>
           <p className="annulus_row_label">Blade Row {index + 1}</p>
           <div className="accordion_inputs">
@@ -80,7 +80,7 @@ export default function BladesInputs({
               <input
                 type="number"
                 name="spf"
-                value={blades.spf}
+                value={blade.spf}
                 onChange={(e) => handleChange(e, index)}
               />
             </label>
@@ -97,7 +97,7 @@ export default function BladesInputs({
               <input
                 type="text"
                 name="thick"
-                value={blades.thick}
+                value={blade.thick}
                 onChange={(e) => handleChange(e, index)}
               />
             </label>
@@ -112,7 +112,7 @@ export default function BladesInputs({
               <input
                 type="text"
                 name="camber"
-                value={blades.camber}
+                value={blade.camber}
                 onChange={(e) => handleChange(e, index)}
               />
             </label>

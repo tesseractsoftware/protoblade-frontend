@@ -67,7 +67,7 @@ export default function Design() {
     cx_row: [],
   });
   // Blades inputs
-  const [blades, setBlades] = useState([]);
+  const [bladesValues, setBladesValues] = useState([]);
 
   useEffect(() => {
     const n = Number(numberOfRows);
@@ -75,10 +75,10 @@ export default function Design() {
       return;
     }
 
-    setBlades((prevBlades) =>
+    setBladesValues((prevBladesValues) =>
       Array.from(
         { length: n },
-        (_, i) => prevBlades[i] ?? { spf: "", thick: "", camber: "" },
+        (_, i) => prevBladesValues[i] ?? { spf: "", thick: "", camber: "" },
       ),
     );
   }, [numberOfRows]);
@@ -88,8 +88,8 @@ export default function Design() {
 
   //Templates
   const templates = {
-    numberOfRows: 2,
     axialTurbine: {
+      numberOfRows: 2,
       inletValues: {
         Po: 16.0e5,
         To: 1600,
@@ -111,11 +111,22 @@ export default function Design() {
         Ys: [0.02, 0.05],
       },
       annulusType: "fixed_axial_chord",
-      numberOfRows: 2,
       fixedAxialChordValues: {
         cx_gap: [0.1, 0.06, 0.1],
         cx_row: [0.1, 0.1],
       },
+      bladeValues: [
+        {
+          spf: 0.5,
+          thick: "0.04, 0.12, 0.35, 0.2, 0.0, 0.15",
+          camber: "0, 0, 0.0",
+        },
+        {
+          spf: 0.5,
+          thick: "0.04, 0.12, 0.35, 0.2, 0.0, 0.15",
+          camber: "0, 0, 0.0",
+        },
+      ],
       nBladeValues: {
         Co: 0.6,
       },
@@ -143,6 +154,13 @@ export default function Design() {
         AR_gap: [1.0, 1.0],
         AR_chord: [2.0],
       },
+      bladeValues: [
+        {
+          spf: 0.5,
+          thick: "0.05, 0.12, 0.3, 0, 0.03, 0.18",
+          camber: "10, -2, 0.0",
+        },
+      ],
       nBladeValues: {
         Co: 0.7,
       },
@@ -172,6 +190,8 @@ export default function Design() {
     if (template.annulusType === "fixed_axial_chord") {
       setFixedAxialChordValues(template.fixedAxialChordValues);
     }
+
+    setBladesValues(template.bladeValues);
 
     setNBladeValues(template.nBladeValues);
   };
@@ -599,8 +619,8 @@ export default function Design() {
                   <BladesInputs
                     setSelectedInputSection={setSelectedInputSection}
                     numberOfRows={numberOfRows}
-                    blades={blades}
-                    setBlades={setBlades}
+                    bladesValues={bladesValues}
+                    setBladesValues={setBladesValues}
                   />
                 </div>
               </div>
