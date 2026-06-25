@@ -316,6 +316,13 @@
   gap: 0.3rem;
 }
 
+.accordion_input_commasPrompt {
+  font-size: 0.75rem;
+  color: var(--colour-text-muted);
+  margin-top: -0.4rem;
+  margin-bottom: 0.1rem;
+}
+
 .accordion_select_wrapper {
   margin-top: 1.5rem;
 }

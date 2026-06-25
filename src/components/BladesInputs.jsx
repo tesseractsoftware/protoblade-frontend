@@ -1,32 +1,74 @@
+import { useState } from "react";
+import { MdOutlineErrorOutline } from "react-icons/md";
+
 export default function BladesInputs({
   setSelectedInputSection,
   numberOfRows,
   blades,
   setBlades,
 }) {
-  const handleChange = (e, index) => {
-    const name = e.target.name;
-    const value = e.target.value;
+  const [errors, setErrors] = useState({});
 
-    if (name === "spf") {
-      setBlades((prevBlades) => ({
-        ...prevBlades,
-        [e.target.name]: e.target.value,
-      }));
-    } else {
-      setBlades((prevBlades) => {
-        const updatedArray = [...prevBlades[name]];
-        updatedArray[index] = value;
-        return {
-          ...prevBlades,
-          [name]: updatedArray,
-        };
-      });
-    }
+  const handleChange = (e, rowIndex) => {
+    setErrors({});
+    const { name, value } = e.target;
+    setBlades((prev) =>
+      prev.map((row, i) => (i === rowIndex ? { ...row, [name]: value } : row)),
+    );
   };
+
+  const hasEmptyInput = blades.some((blade) =>
+    Object.values(blade).some((value) => value === ""),
+  );
+
+  const hasErrors = Object.keys(errors).length > 0;
+
+  function validateInputs() {
+    let validationErrors = {};
+
+    const thickValues = blades.map((blade) => blade.thick);
+
+    const isThickValidInput = thickValues.every((value) => {
+      const validNumberListRegex = /^\s*\d*\.?\d+\s*(,\s*\d*\.?\d+\s*)*$/;
+
+      return validNumberListRegex.test(value);
+    });
+
+    if (!isThickValidInput) {
+      validationErrors.thick =
+        "Thickness values must only contain numbers separated by commas.";
+    }
+
+    const camberValues = blades.map((blade) => blade.camber);
+
+    const isCamberValidInput = camberValues.every((value) => {
+      const validNumberListRegex = /^\s*\d*\.?\d+\s*(,\s*\d*\.?\d+\s*)*$/;
+
+      return validNumberListRegex.test(value);
+    });
+
+    if (!isCamberValidInput) {
+      validationErrors.camber =
+        "Camber values must only contain numbers separated by commas.";
+    }
+
+    return validationErrors;
+  }
+
+  function onClickNext() {
+    const validationErrors = validateInputs();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setSelectedInputSection("NBLADE");
+  }
+
+  console.log(blades);
+
   return (
     <div>
-      {Array.from({ length: numberOfRows }).map((_, index) => (
+      {blades.map((blade, index) => (
         <div key={index}>
           <p className="annulus_row_label">Blade Row {index + 1}</p>
           <div className="accordion_inputs">
@@ -42,13 +84,18 @@ export default function BladesInputs({
                 onChange={(e) => handleChange(e, index)}
               />
             </label>
+          </div>
+          <div className="accordion_inputs">
             <label>
               <span>
                 Thickness values as a ratio of chord <small>(-)</small>
                 <span className="accordion_input_mandatory"> *</span>
               </span>
+              <p className="accordion_input_commasPrompt">
+                Multiple values should be seperated by an array
+              </p>
               <input
-                type="number"
+                type="text"
                 name="thick"
                 value={blades.thick}
                 onChange={(e) => handleChange(e, index)}
@@ -59,16 +106,33 @@ export default function BladesInputs({
                 Camber angle <small>(-)</small>
                 <span className="accordion_input_mandatory"> *</span>
               </span>
+              <p className="accordion_input_commasPrompt">
+                Multiple values should be seperated by an array
+              </p>
               <input
-                type="number"
+                type="text"
                 name="camber"
                 value={blades.camber}
-                onChange={handleChange}
+                onChange={(e) => handleChange(e, index)}
               />
             </label>
           </div>
         </div>
       ))}
+      {Object.keys(errors).length > 0 && (
+        <div className="accordion_error_box">
+          <div className="accordion_error_box_title">
+            <MdOutlineErrorOutline />
+            <span>Please fix the following errors:</span>
+          </div>
+
+          <ul>
+            {Object.values(errors).map((error, index) => (
+              <li key={index}>{error}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="accordion_controls">
         <button
           type="button"
@@ -78,10 +142,10 @@ export default function BladesInputs({
         </button>
         <button
           type="button"
-          //   disabled={hasEmptyInput}
-          //   onClick={() => onClickNext()}
+          disabled={hasEmptyInput || hasErrors}
+          onClick={() => onClickNext()}
         >
-          Review
+          Next
         </button>
       </div>
     </div>

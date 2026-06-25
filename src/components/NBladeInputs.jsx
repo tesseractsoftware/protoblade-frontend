@@ -18,7 +18,6 @@ export default function NBladeInputs({
   function onClickNext() {
     setSelectedInputSection("SUMMARY");
   }
-  console.log(numberOfRows);
 
   return (
     <div>

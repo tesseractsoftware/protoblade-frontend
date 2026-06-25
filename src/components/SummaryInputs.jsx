@@ -60,7 +60,6 @@ export default function SummaryInputs({
     fixed_axial_chord: "Fixed Axial Chord",
   };
 
-  console.log(fixedAxialChordValues);
 
   return (
     <div className="summary">
@@ -73,15 +72,26 @@ export default function SummaryInputs({
         <h3 className="summary_section_title">Inlet</h3>
         <div className="summary_row">
           <span className="summary_label">Total Pressure</span>
-          <span className="summary_value">{displayValue(inletValues.Po)}</span>
+          <span className="summary_value">
+            {displayValue(inletValues.Po)}
+            <small>Pa</small>
+          </span>
         </div>
         <div className="summary_row">
           <span className="summary_label">Total Temperature</span>
-          <span className="summary_value">{displayValue(inletValues.To)}</span>
+          <span className="summary_value">
+            {displayValue(inletValues.To)}
+            <small>K</small>
+          </span>
         </div>
         <div className="summary_row">
           <span className="summary_label">Specific heat constant</span>
-          <span className="summary_value">{displayValue(inletValues.cp)}</span>
+          <span className="summary_value">
+            {displayValue(inletValues.cp)}
+            <small>
+              Jkg<sup>-1</sup>K<sup>-1</sup>
+            </small>
+          </span>
         </div>
         <div className="summary_row">
           <span className="summary_label">Ratio of specific heats</span>

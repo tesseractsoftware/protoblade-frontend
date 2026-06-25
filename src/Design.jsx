@@ -1,7 +1,7 @@
 import "./styles/Design.css";
 
 import NavigationBar from "./components/NavigationBar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiInfo, FiMinusCircle, FiPlusCircle } from "react-icons/fi";
 import InletInputs from "./components/InletInputs";
 import SurfaceReynoldsNumberInputs from "./components/SurfaceReynoldsNumberInputs";
@@ -67,11 +67,22 @@ export default function Design() {
     cx_row: [],
   });
   // Blades inputs
-  const [blades, setBlades] = useState({
-    spf: "",
-    thick: [],
-    camber: [],
-  });
+  const [blades, setBlades] = useState([]);
+
+  useEffect(() => {
+    const n = Number(numberOfRows);
+    if (!n || n < 1) {
+      return;
+    }
+
+    setBlades((prevBlades) =>
+      Array.from(
+        { length: n },
+        (_, i) => prevBlades[i] ?? { spf: "", thick: "", camber: "" },
+      ),
+    );
+  }, [numberOfRows]);
+
   // N Blade Inputs
   const [nBladeValues, setNBladeValues] = useState({ Co: "" });
 
