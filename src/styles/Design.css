@@ -484,6 +484,17 @@
   font-weight: 400;
 }
 
+.summary_blade_row_title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--colour-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.8rem;
+  display: flex;
+  text-align: left;
+}
+
 .summary_row {
   display: flex;
   justify-content: space-between;
@@ -533,6 +544,16 @@
 
 .summary_value {
   color: var(--colour-text-secondary);
+  text-align: right;
+}
+
+.summary_blade_values {
+  display: flex;
+  gap: 0;
+}
+
+.summary_blade_values .summary_value {
+  min-width: 3.7rem;
   text-align: right;
 }
 

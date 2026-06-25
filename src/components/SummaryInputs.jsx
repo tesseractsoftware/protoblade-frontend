@@ -165,27 +165,40 @@ export default function SummaryInputs({
 
       <div className="summary_section">
         <h3 className="summary_section_title">Blades</h3>
-        <table className="summary_table">
-          <tbody>
-            {bladesValues.map((blade) =>
-              Object.entries(blade).map(([key, values]) => {
-                const valuesArray = Array.isArray(values) ? values : [values];
-                return (
-                  <tr key={key}>
-                    <th>{key}</th>
+
+        {bladesValues.map((blade, index) => (
+          <div key={index}>
+            <span className="summary_blade_row_title">
+              Blade Row {index + 1}
+            </span>
+            {Object.entries(blade).map(([key, values]) => {
+              let valuesArray;
+              if (key !== "spf") {
+                valuesArray = Array.isArray(values)
+                  ? values
+                  : values.split(",").map((value) => Number(value.trim()));
+              } else {
+                valuesArray = [values];
+              }
+              return (
+                <div className="summary_row" key={key}>
+                  <span className="summary_label">{key}</span>
+                  <div className="summary_blade_values">
                     {valuesArray.length === 0 ? (
-                      <td className="summary_value">Not set</td>
+                      <span className="summary_value">Not set</span>
                     ) : (
                       valuesArray.map((item, index) => (
-                        <td key={index}>{displayValue(item)}</td>
+                        <span className="summary_value" key={index}>
+                          {displayValue(item)}
+                        </span>
                       ))
                     )}
-                  </tr>
-                );
-              }),
-            )}
-          </tbody>
-        </table>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ))}
       </div>
 
       <div className="summary_section">
