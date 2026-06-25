@@ -142,25 +142,29 @@ export default function SummaryInputs({
             {typeLabels[annulusType] || displayValue(annulusType)}
           </span>
         </div>
-        <table className="summary_table">
-          <tbody>
-            {Object.entries(
-              annulusType === "default" ? defaultValues : fixedAxialChordValues,
-            ).map(([key, values]) => (
-              <tr key={key}>
-                <th>{annulusLabels[key]}</th>
+        {Object.entries(
+          annulusType === "default" ? defaultValues : fixedAxialChordValues,
+        ).map(([key, values]) => {
+          const valuesArray = Array.isArray(values) ? values : [values];
 
-                {values.length === 0 ? (
-                  <td className="summary_value">Not set</td>
+          return (
+            <div className="summary_row" key={key}>
+              <span className="summary_label">{annulusLabels[key]}</span>
+
+              <div className="summary_values_list">
+                {valuesArray.length === 0 ? (
+                  <span className="summary_value">Not set</span>
                 ) : (
-                  values.map((item, index) => (
-                    <td key={index}>{displayValue(item)}</td>
+                  valuesArray.map((item, index) => (
+                    <span className="summary_value" key={index}>
+                      {displayValue(item)}
+                    </span>
                   ))
                 )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       <div className="summary_section">
@@ -183,7 +187,7 @@ export default function SummaryInputs({
               return (
                 <div className="summary_row" key={key}>
                   <span className="summary_label">{key}</span>
-                  <div className="summary_blade_values">
+                  <div className="summary_values_list">
                     {valuesArray.length === 0 ? (
                       <span className="summary_value">Not set</span>
                     ) : (

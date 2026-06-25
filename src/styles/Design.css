@@ -547,15 +547,16 @@
   text-align: right;
 }
 
-.summary_blade_values {
+.summary_values_list {
   display: flex;
   gap: 0;
 }
 
-.summary_blade_values .summary_value {
-  min-width: 3.7rem;
+.summary_values_list .summary_value {
+  min-width: 3rem;
   text-align: right;
 }
+
 
 .accordion_inputs label > span {
   display: inline-flex;
