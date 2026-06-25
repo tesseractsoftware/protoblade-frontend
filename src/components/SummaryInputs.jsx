@@ -71,21 +71,21 @@ export default function SummaryInputs({
       <div className="summary_section">
         <h3 className="summary_section_title">Inlet</h3>
         <div className="summary_row">
-          <span className="summary_label">Total Pressure</span>
+          <span className="summary_label">Total Pressure </span>
           <span className="summary_value">
             {displayValue(inletValues.Po)}
             <small>Pa</small>
           </span>
         </div>
         <div className="summary_row">
-          <span className="summary_label">Total Temperature</span>
+          <span className="summary_label">Total Temperature </span>
           <span className="summary_value">
             {displayValue(inletValues.To)}
             <small>K</small>
           </span>
         </div>
         <div className="summary_row">
-          <span className="summary_label">Specific heat constant</span>
+          <span className="summary_label">Specific heat constant </span>
           <span className="summary_value">
             {displayValue(inletValues.cp)}
             <small>
@@ -123,7 +123,10 @@ export default function SummaryInputs({
           ? Object.entries(turbineCascadeValues).map(([key, value]) => (
               <div className="summary_row" key={key}>
                 <span className="summary_label">{meanLabels[key]}</span>
-                <span className="summary_value">{displayValue(value)}</span>
+                <span className="summary_value">
+                  {displayValue(value)}
+                  {key === "span" ? <small>m</small> : ""}
+                </span>
               </div>
             ))
           : Object.entries(axialTurbineValues).map(([key, value]) => (
