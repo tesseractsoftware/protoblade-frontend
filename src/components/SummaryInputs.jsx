@@ -203,10 +203,19 @@ export default function SummaryInputs({
 
       <div className="summary_section">
         <h3 className="summary_section_title">N Blades</h3>
-        <div className="summary_row">
-          <span className="summary_label">Circulation Coefficient</span>
-          <span className="summary_value">{displayValue(nBladeValues.Co)}</span>
-        </div>
+
+        {nBladeValues.map((row, index) => (
+          <div key={index}>
+            <span className="summary_blade_row_title">
+              Blade Row {index + 1}
+            </span>
+
+            <div className="summary_row">
+              <span className="summary_label">Circulation Coefficient</span>
+              <span className="summary_value">{displayValue(row.Co)}</span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

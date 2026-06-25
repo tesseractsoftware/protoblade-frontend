@@ -4,11 +4,14 @@ export default function NBladeInputs({
   setNBladeValues,
   numberOfRows,
 }) {
-  const handleChange = (e) => {
-    setNBladeValues((prevNBladeValue) => ({
-      ...prevNBladeValue,
-      [e.target.name]: e.target.value,
-    }));
+  const handleChange = (e, rowIndex) => {
+    const name = e.target.name;
+    const value = e.target.value;
+    setNBladeValues((prevNBladeValues) =>
+      prevNBladeValues.map((row, i) =>
+        i === rowIndex ? { ...row, [name]: value } : row,
+      ),
+    );
   };
 
   const hasEmptyInput = Object.values(nBladeValues).some(
@@ -21,7 +24,7 @@ export default function NBladeInputs({
 
   return (
     <div>
-      {Array.from({ length: numberOfRows }).map((_, index) => {
+      {nBladeValues.map((nBlade, index) => {
         return (
           <div key={index}>
             <p className="annulus_row_label">Blade Row {index + 1}</p>
@@ -34,8 +37,8 @@ export default function NBladeInputs({
                 <input
                   type="number"
                   name="Co"
-                  value={nBladeValues.Co}
-                  onChange={handleChange}
+                  value={nBlade.Co}
+                  onChange={(e) => handleChange(e, index)}
                 />
               </label>
             </div>

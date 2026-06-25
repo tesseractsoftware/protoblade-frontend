@@ -81,10 +81,14 @@ export default function Design() {
         (_, i) => prevBladesValues[i] ?? { spf: "", thick: "", camber: "" },
       ),
     );
+
+    setNBladeValues((prevNBladeValues) =>
+      Array.from({ length: n }, (_, i) => prevNBladeValues[i] ?? { Co: "" }),
+    );
   }, [numberOfRows]);
 
   // N Blade Inputs
-  const [nBladeValues, setNBladeValues] = useState({ Co: "" });
+  const [nBladeValues, setNBladeValues] = useState([]);
 
   //Templates
   const templates = {
@@ -127,9 +131,7 @@ export default function Design() {
           camber: "0, 0, 0.0",
         },
       ],
-      nBladeValues: {
-        Co: 0.6,
-      },
+      nBladeValues: [{ Co: 0.6 }, { Co: 0.6 }],
     },
 
     turbineCascade: {
@@ -161,9 +163,11 @@ export default function Design() {
           camber: "10, -2, 0.0",
         },
       ],
-      nBladeValues: {
-        Co: 0.7,
-      },
+      nBladeValues: [
+        {
+          Co: 0.7,
+        },
+      ],
     },
   };
 
