@@ -622,7 +622,6 @@ export default function Design() {
                 <div className="accordion_content_inner">
                   <BladesInputs
                     setSelectedInputSection={setSelectedInputSection}
-                    numberOfRows={numberOfRows}
                     bladesValues={bladesValues}
                     setBladesValues={setBladesValues}
                   />
@@ -685,7 +684,6 @@ export default function Design() {
                     setSelectedInputSection={setSelectedInputSection}
                     nBladeValues={nBladeValues}
                     setNBladeValues={setNBladeValues}
-                    numberOfRows={numberOfRows}
                   />
                 </div>
               </div>

@@ -2,7 +2,6 @@ export default function NBladeInputs({
   setSelectedInputSection,
   nBladeValues,
   setNBladeValues,
-  numberOfRows,
 }) {
   const handleChange = (e, rowIndex) => {
     const name = e.target.name;

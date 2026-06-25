@@ -3,7 +3,6 @@ import { MdOutlineErrorOutline } from "react-icons/md";
 
 export default function BladesInputs({
   setSelectedInputSection,
-  numberOfRows,
   bladesValues,
   setBladesValues,
 }) {
