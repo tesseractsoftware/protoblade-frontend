@@ -9,6 +9,7 @@ export default function SummaryInputs({
   // numberOfRows,
   defaultValues,
   fixedAxialChordValues,
+  bladesValues,
   nBladeValues,
 }) {
   const displayValue = (value) => {
@@ -59,7 +60,6 @@ export default function SummaryInputs({
     default: "Default",
     fixed_axial_chord: "Fixed Axial Chord",
   };
-
 
   return (
     <div className="summary">
@@ -165,6 +165,27 @@ export default function SummaryInputs({
 
       <div className="summary_section">
         <h3 className="summary_section_title">Blades</h3>
+        <table className="summary_table">
+          <tbody>
+            {bladesValues.map((blade) =>
+              Object.entries(blade).map(([key, values]) => {
+                const valuesArray = Array.isArray(values) ? values : [values];
+                return (
+                  <tr key={key}>
+                    <th>{key}</th>
+                    {valuesArray.length === 0 ? (
+                      <td className="summary_value">Not set</td>
+                    ) : (
+                      valuesArray.map((item, index) => (
+                        <td key={index}>{displayValue(item)}</td>
+                      ))
+                    )}
+                  </tr>
+                );
+              }),
+            )}
+          </tbody>
+        </table>
       </div>
 
       <div className="summary_section">

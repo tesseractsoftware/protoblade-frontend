@@ -746,6 +746,7 @@ export default function Design() {
                     numberOfRows={numberOfRows}
                     defaultValues={defaultValues}
                     fixedAxialChordValues={fixedAxialChordValues}
+                    bladesValues={bladesValues}
                     nBladeValues={nBladeValues}
                   />
                 </div>
