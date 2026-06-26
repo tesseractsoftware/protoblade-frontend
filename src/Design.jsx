@@ -212,7 +212,7 @@ export default function Design() {
                         type="button"
                         key={key}
                         className="saved_design_box"
-                        onClick={(e) => setSavedDesign(design)}
+                        onClick={() => setSavedDesign(design)}
                       >
                         <span className="saved_design_icon">
                           <HiOutlineTemplate />
