@@ -13,6 +13,8 @@ import { LuSparkles } from "react-icons/lu";
 import NumberOfRowsInputs from "./components/NumberOfRowsInputs";
 import BladesInputs from "./components/BladesInputs";
 import { templates } from "./data/designTemplates";
+import { HiOutlineTemplate } from "react-icons/hi";
+import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -124,12 +126,14 @@ export default function Design() {
 
   const SAVED_DESIGN_KEY = "protoblade-saved-designs";
 
-  const saveDesignDraft = () => {
-    const savedDesigns = JSON.parse(
-      localStorage.getItem(SAVED_DESIGN_KEY) || {},
-    );
+  const [savedDesigns, setSavedDesigns] = useState(() => {
+    return JSON.parse(localStorage.getItem(SAVED_DESIGN_KEY)) || {};
+  });
 
-    const designKey = designName.trim().replace(/\s+/g, "-");
+  const saveDesignDraft = () => {
+    
+
+    const designKey = designName.trim().toLowerCase().replace(/\s+/g, "-");
 
     const designDraft = {
       designName,
@@ -154,9 +158,70 @@ export default function Design() {
     localStorage.setItem(SAVED_DESIGN_KEY, JSON.stringify(savedDesigns));
   };
 
+  const [showSavedDesigns, setShowSavedDesigns] = useState(true);
+
+  const setSavedDesign = (design) => {
+    setDesignName(design.designName);
+    setNumberOfRows(design.numberOfRows);
+    setInletValues(design.inletValues);
+    setSurfaceReynoldsValues(design.surfaceReynoldsValues);
+    setMeanLineType(design.meanLineType);
+    setTurbineCascadeValues(design.turbineCascadeValues);
+    setAxialTurbineValues(design.axialTurbineValues);
+    setAnnulusType(design.annulusType);
+    setDefaultValues(design.defaultValues);
+    setFixedAxialChordValues(design.fixedAxialChordValues);
+    setBladesValues(design.bladesValues);
+    setNBladeValues(design.nBladeValues);
+  };
+
   return (
     <main>
       <NavigationBar />
+      {Object.keys(savedDesigns).length > 0 && (
+        <div className="saved_designs_section">
+          <div className="saved_designs_content">
+            <div className="saved_designs_title">
+              <h2>Saved Designs </h2>
+              <span
+                onClick={() =>
+                  setShowSavedDesigns(
+                    (prevShowSavedDesings) => !prevShowSavedDesings,
+                  )
+                }
+              >
+                {showSavedDesigns ? <IoIosArrowDown /> : <IoIosArrowUp />}
+              </span>
+            </div>
+            {showSavedDesigns && (
+              <div className="saved_designs">
+                {Object.entries(savedDesigns).map(([key, design]) => {
+                  return (
+                    <button
+                      type="button"
+                      key={key}
+                      className="saved_design_box"
+                      onClick={(e) => setSavedDesign(design)}
+                    >
+                      <span className="saved_design_icon">
+                        <HiOutlineTemplate />
+                      </span>
+                      <div className="saved_design_text">
+                        <p>{design.designName || key}</p>
+                        <small>
+                          {design.meanLineType === "axial_turbine"
+                            ? "Axial Turbine"
+                            : "Turbine Cascade"}
+                        </small>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
       <div className="design">
         <div className="design_content">
           <h1>Design</h1>
