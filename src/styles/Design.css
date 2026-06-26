@@ -59,7 +59,7 @@
   flex-direction: row;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-top: 0.4rem;
+  margin: 0.4rem 0rem 0.4rem 0rem;
 }
 
 .saved_design_box {
@@ -118,11 +118,31 @@
   text-overflow: ellipsis;
 }
 
+.clear_saved_designs_section {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1rem;
+
+  display: flex;
+  justify-content: end;
+}
+
+.clear_saved_designs_section button {
+  border: none;
+  background-color: var(--colour-bg-page);
+  color: var(--colour-text-secondary);
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
 .design {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 3.5rem 4rem 4rem 4rem;
+    margin: 3rem 4rem 4rem 4rem;
 }
 
 .design_content {

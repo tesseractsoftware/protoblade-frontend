@@ -173,6 +173,11 @@ export default function Design() {
     setNBladeValues(design.nBladeValues);
   };
 
+  const clearSavedDesigns = () => {
+    localStorage.removeItem(SAVED_DESIGN_KEY);
+    setSavedDesigns({});
+  };
+
   return (
     <main>
       <NavigationBar />
@@ -194,29 +199,38 @@ export default function Design() {
               </span>
             </div>
             {showSavedDesigns && (
-              <div className="saved_designs">
-                {Object.entries(savedDesigns).map(([key, design]) => {
-                  return (
-                    <button
-                      type="button"
-                      key={key}
-                      className="saved_design_box"
-                      onClick={(e) => setSavedDesign(design)}
-                    >
-                      <span className="saved_design_icon">
-                        <HiOutlineTemplate />
-                      </span>
-                      <div className="saved_design_text">
-                        <p>{design.designName || key}</p>
-                        <small>
-                          {design.meanLineType === "axial_turbine"
-                            ? "Axial Turbine"
-                            : "Turbine Cascade"}
-                        </small>
-                      </div>
-                    </button>
-                  );
-                })}
+              <div>
+                <div className="saved_designs">
+                  {Object.entries(savedDesigns).map(([key, design]) => {
+                    return (
+                      <button
+                        type="button"
+                        key={key}
+                        className="saved_design_box"
+                        onClick={(e) => setSavedDesign(design)}
+                      >
+                        <span className="saved_design_icon">
+                          <HiOutlineTemplate />
+                        </span>
+                        <div className="saved_design_text">
+                          <p>{design.designName || key}</p>
+                          <small>
+                            {design.meanLineType === "axial_turbine"
+                              ? "Axial Turbine"
+                              : design.meanLineType === "turbine_cascade"
+                                ? "Turbine Cascade"
+                                : null}
+                          </small>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="clear_saved_designs_section">
+                  <button type="button" onClick={() => clearSavedDesigns()}>
+                    clear
+                  </button>
+                </div>
               </div>
             )}
           </div>
