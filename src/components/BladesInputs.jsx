@@ -36,13 +36,13 @@ export default function BladesInputs({
 
     if (!isThickValidInput) {
       validationErrors.thick =
-        "Thickness values must only contain numbers separated by commas.";
+        "Thickness values must only contain numbers separated by commas. Number must be above 0.";
     }
 
     const camberValues = bladesValues.map((blade) => blade.camber);
 
     const isCamberValidInput = camberValues.every((value) => {
-      const validNumberListRegex = /^\s*\d*\.?\d+\s*(,\s*\d*\.?\d+\s*)*$/;
+      const validNumberListRegex = /^\s*-?\d*\.?\d+\s*(,\s*-?\d*\.?\d+\s*)*$/;
 
       return validNumberListRegex.test(value);
     });
