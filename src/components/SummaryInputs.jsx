@@ -35,8 +35,6 @@ export default function SummaryInputs({
     ma2: "Exit Mach Number",
     Yh: "Energy Loss Coefficient",
     htr: "Inlet Hub To Tip Ratio",
-    RR: "Outlet to Inlet Radius Ratio",
-    Beta: "Inlet and Outlet Pitch Angles",
     mdot: "Mass Flow Rate",
     rrms: "Root Mean Square Radius",
     psi: "Stage Loading Coefficient",
@@ -59,6 +57,24 @@ export default function SummaryInputs({
     axial_turbine: "Axial Turbine",
     default: "Default",
     fixed_axial_chord: "Fixed Axial Chord",
+  };
+
+  const units = {
+    span: "m ",
+    Alpha: "deg ",
+    mdot: "kg/s ",
+    rrms: "m ",
+    cx_gap: "m ",
+    cx_row: "m ",
+  };
+
+  const displayWithUnit = (value, unit) => {
+    if (Array.isArray(value)) {
+      return value
+        .map((item) => `${displayValue(item)}${unit ? `${unit}` : ""}`)
+        .join(", ");
+    }
+    return `${displayValue(value)}${unit ? `${unit}` : ""}`;
   };
 
   return (
@@ -124,15 +140,16 @@ export default function SummaryInputs({
               <div className="summary_row" key={key}>
                 <span className="summary_label">{meanLabels[key]}</span>
                 <span className="summary_value">
-                  {displayValue(value)}
-                  {key === "span" ? <small>m</small> : ""}
+                  {displayWithUnit(value, units[key])}
                 </span>
               </div>
             ))
           : Object.entries(axialTurbineValues).map(([key, value]) => (
               <div className="summary_row" key={key}>
                 <span className="summary_label">{meanLabels[key]}</span>
-                <span className="summary_value">{displayValue(value)}</span>
+                <span className="summary_value">
+                  {displayWithUnit(value, units[key])}
+                </span>
               </div>
             ))}
       </div>
@@ -160,7 +177,7 @@ export default function SummaryInputs({
                 ) : (
                   valuesArray.map((item, index) => (
                     <span className="summary_value" key={index}>
-                      {displayValue(item)}
+                      {displayWithUnit(value, units[key])}
                     </span>
                   ))
                 )}
