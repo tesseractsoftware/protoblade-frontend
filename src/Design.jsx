@@ -131,8 +131,6 @@ export default function Design() {
   });
 
   const saveDesignDraft = () => {
-    
-
     const designKey = designName.trim().toLowerCase().replace(/\s+/g, "-");
 
     const designDraft = {
@@ -180,7 +178,9 @@ export default function Design() {
       <NavigationBar />
       {Object.keys(savedDesigns).length > 0 && (
         <div className="saved_designs_section">
-          <div className="saved_designs_content">
+          <div
+            className={`saved_designs_content ${showSavedDesigns ? "open" : ""}`}
+          >
             <div className="saved_designs_title">
               <h2>Saved Designs </h2>
               <span
