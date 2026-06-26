@@ -63,8 +63,6 @@ export default function BladesInputs({
     setSelectedInputSection("NBLADE");
   }
 
-  console.log(bladesValues);
-
   return (
     <div>
       {bladesValues.map((blade, index) => (

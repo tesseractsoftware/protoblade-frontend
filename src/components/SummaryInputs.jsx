@@ -12,23 +12,6 @@ export default function SummaryInputs({
   bladesValues,
   nBladeValues,
 }) {
-  const displayValue = (value) => {
-    if (value === "" || value === null || value === undefined) {
-      return "Not set";
-    }
-
-    if (Array.isArray(value)) {
-      const filledArray = value.filter((item) => item !== "");
-
-      if (filledArray.length === 0) {
-        return "Not set";
-      }
-      return filledArray.join(", ");
-    }
-
-    return value;
-  };
-
   const meanLabels = {
     span: "Inlet and Outlet Spans",
     Alpha: "Inlet and Outlet Yaw angles",
@@ -60,21 +43,44 @@ export default function SummaryInputs({
   };
 
   const units = {
-    span: "m ",
-    Alpha: "deg ",
-    mdot: "kg/s ",
-    rrms: "m ",
-    cx_gap: "m ",
-    cx_row: "m ",
+    span: "m",
+    Alpha: "deg",
+    mdot: "kg/s",
+    rrms: "m",
+    cx_gap: "m",
+    cx_row: "m",
   };
 
-  const displayWithUnit = (value, unit) => {
+  const isEmptyValue = (value) => {
+    return value === "" || value === null || value === undefined;
+  };
+
+  const toArray = (value) => {
     if (Array.isArray(value)) {
-      return value
-        .map((item) => `${displayValue(item)}${unit ? `${unit}` : ""}`)
-        .join(", ");
+      return value;
     }
-    return `${displayValue(value)}${unit ? `${unit}` : ""}`;
+
+    return [value];
+  };
+
+  const formatSummaryValue = (value, unit = "") => {
+    const values = toArray(value).filter((item) => !isEmptyValue(item));
+
+    if (values.length === 0) {
+      return "Not set";
+    }
+
+    return values.map((item) => `${item}${unit ? ` ${unit}` : ""}`).join(", ");
+  };
+
+  const formatBladeValue = (key, value) => {
+    if (key === "spf" || Array.isArray(value)) {
+      return formatSummaryValue(value);
+    }
+
+    return formatSummaryValue(
+      value.split(",").map((item) => Number(item.trim())),
+    );
   };
 
   return (
@@ -89,30 +95,25 @@ export default function SummaryInputs({
         <div className="summary_row">
           <span className="summary_label">Total Pressure </span>
           <span className="summary_value">
-            {displayValue(inletValues.Po)}
-            <small>Pa</small>
+            {formatSummaryValue(inletValues.Po, "Pa")}
           </span>
         </div>
         <div className="summary_row">
           <span className="summary_label">Total Temperature </span>
           <span className="summary_value">
-            {displayValue(inletValues.To)}
-            <small>K</small>
+            {formatSummaryValue(inletValues.To, "K")}
           </span>
         </div>
         <div className="summary_row">
           <span className="summary_label">Specific heat constant </span>
           <span className="summary_value">
-            {displayValue(inletValues.cp)}
-            <small>
-              Jkg<sup>-1</sup>K<sup>-1</sup>
-            </small>
+            {formatSummaryValue(inletValues.cp)} Jkg<sup>-1</sup>K<sup>-1</sup>
           </span>
         </div>
         <div className="summary_row">
           <span className="summary_label">Ratio of specific heats</span>
           <span className="summary_value">
-            {displayValue(inletValues.gamma)}
+            {formatSummaryValue(inletValues.gamma)}
           </span>
         </div>
       </div>
@@ -122,7 +123,7 @@ export default function SummaryInputs({
         <div className="summary_row">
           <span className="summary_label">Surface Reynolds Number</span>
           <span className="summary_value">
-            {displayValue(surfaceReynoldsValues.re_surf)}
+            {formatSummaryValue(surfaceReynoldsValues.re_surf)}
           </span>
         </div>
       </div>
@@ -132,7 +133,7 @@ export default function SummaryInputs({
         <div className="summary_row">
           <span className="summary_label">Mean Line Type</span>
           <span className="summary_value">
-            {typeLabels[meanLineType] || displayValue(meanLineType)}
+            {typeLabels[meanLineType] || formatSummaryValue(meanLineType)}
           </span>
         </div>
         {meanLineType === "turbine_cascade"
@@ -140,7 +141,7 @@ export default function SummaryInputs({
               <div className="summary_row" key={key}>
                 <span className="summary_label">{meanLabels[key]}</span>
                 <span className="summary_value">
-                  {displayWithUnit(value, units[key])}
+                  {formatSummaryValue(value, units[key])}
                 </span>
               </div>
             ))
@@ -148,7 +149,7 @@ export default function SummaryInputs({
               <div className="summary_row" key={key}>
                 <span className="summary_label">{meanLabels[key]}</span>
                 <span className="summary_value">
-                  {displayWithUnit(value, units[key])}
+                  {formatSummaryValue(value, units[key])}
                 </span>
               </div>
             ))}
@@ -159,29 +160,18 @@ export default function SummaryInputs({
         <div className="summary_row">
           <span className="summary_label">Annulus Type</span>
           <span className="summary_value">
-            {typeLabels[annulusType] || displayValue(annulusType)}
+            {typeLabels[annulusType] || formatSummaryValue(annulusType)}
           </span>
         </div>
         {Object.entries(
           annulusType === "default" ? defaultValues : fixedAxialChordValues,
         ).map(([key, values]) => {
-          const valuesArray = Array.isArray(values) ? values : [values];
-
           return (
             <div className="summary_row" key={key}>
               <span className="summary_label">{annulusLabels[key]}</span>
-
-              <div className="summary_values_list">
-                {valuesArray.length === 0 ? (
-                  <span className="summary_value">Not set</span>
-                ) : (
-                  valuesArray.map((item, index) => (
-                    <span className="summary_value" key={index}>
-                      {displayWithUnit(value, units[key])}
-                    </span>
-                  ))
-                )}
-              </div>
+              <span className="summary_value">
+                {formatSummaryValue(values, units[key])}
+              </span>
             </div>
           );
         })}
@@ -196,28 +186,12 @@ export default function SummaryInputs({
               Blade Row {index + 1}
             </span>
             {Object.entries(blade).map(([key, values]) => {
-              let valuesArray;
-              if (key !== "spf") {
-                valuesArray = Array.isArray(values)
-                  ? values
-                  : values.split(",").map((value) => Number(value.trim()));
-              } else {
-                valuesArray = [values];
-              }
               return (
                 <div className="summary_row" key={key}>
                   <span className="summary_label">{key}</span>
-                  <div className="summary_values_list">
-                    {valuesArray.length === 0 ? (
-                      <span className="summary_value">Not set</span>
-                    ) : (
-                      valuesArray.map((item, index) => (
-                        <span className="summary_value" key={index}>
-                          {displayValue(item)}
-                        </span>
-                      ))
-                    )}
-                  </div>
+                  <span className="summary_value">
+                    {formatBladeValue(key, values)}
+                  </span>
                 </div>
               );
             })}
@@ -236,7 +210,9 @@ export default function SummaryInputs({
 
             <div className="summary_row">
               <span className="summary_label">Circulation Coefficient</span>
-              <span className="summary_value">{displayValue(row.Co)}</span>
+              <span className="summary_value">
+                {formatSummaryValue(row.Co)}
+              </span>
             </div>
           </div>
         ))}
