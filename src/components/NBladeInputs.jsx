@@ -19,6 +19,7 @@ export default function NBladeInputs({
   );
 
   function onClickNext() {
+    saveDesignDraft();
     setSelectedInputSection("SUMMARY");
   }
 

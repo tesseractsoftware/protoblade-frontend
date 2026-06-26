@@ -7,6 +7,7 @@ export default function NumberOfRowsInputs({
   setDesignName,
   numberOfRows,
   setNumberOfRows,
+  saveDesignDraft,
 }) {
   const [errors, setErrors] = useState({});
 
@@ -66,6 +67,7 @@ export default function NumberOfRowsInputs({
       setErrors(validationErrors);
       return;
     }
+    saveDesignDraft();
     setSelectedInputSection("INLET");
   }
   return (

@@ -38,6 +38,7 @@ export default function SurfaceReynoldsNumberInputs({
       setErrors(validationErrors);
       return;
     }
+    saveDesignDraft();
     setSelectedInputSection("MEAN");
   }
   return (

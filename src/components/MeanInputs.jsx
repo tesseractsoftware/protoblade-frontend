@@ -72,6 +72,11 @@ export default function MeanInputs({
     axialTurbineValues.zeta.every((value) => value === "") ||
     axialTurbineValues.Ys.every((value) => value === "");
 
+  function onClickNext() {
+    saveDesignDraft();
+    setSelectedInputSection("ANNULUS");
+  }
+
   return (
     <div>
       <div className="accordion_select_wrapper">
@@ -742,7 +747,7 @@ export default function MeanInputs({
             (meanLineType === "turbine_cascade" && isTurbineValuesEmpty) ||
             (meanLineType === "axial_turbine" && isAxialValuesEmpty)
           }
-          onClick={() => setSelectedInputSection("ANNULUS")}
+          onClick={() => onClickNext()}
         >
           Next
         </button>

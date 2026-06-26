@@ -61,6 +61,8 @@ export default function BladesInputs({
       setErrors(validationErrors);
       return;
     }
+
+    saveDesignDraft();
     setSelectedInputSection("NBLADE");
   }
 

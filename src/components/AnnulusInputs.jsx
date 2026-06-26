@@ -58,6 +58,11 @@ export default function AnnulusInputs({
 
   const finalGapIndex = Number(numberOfRows);
 
+  function onClickNext() {
+    saveDesignDraft();
+    setSelectedInputSection("BLADES");
+  }
+
   return (
     <div>
       <div className="accordion_select_wrapper">
@@ -319,7 +324,7 @@ export default function AnnulusInputs({
             (annulusType === "fixed_axial_chord" &&
               hasEmptyFixedAxialChordInput)
           }
-          onClick={() => setSelectedInputSection("BLADES")}
+          onClick={() => onClickNext()}
         >
           Next
         </button>
