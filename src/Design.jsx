@@ -151,9 +151,14 @@ export default function Design() {
       nBladeValues,
     };
 
-    savedDesigns[designKey] = designDraft;
+    const updatedSavedDesigns = {
+      ...savedDesigns,
+      [designKey]: designDraft,
+    };
 
-    localStorage.setItem(SAVED_DESIGN_KEY, JSON.stringify(savedDesigns));
+    setSavedDesigns(updatedSavedDesigns);
+
+    localStorage.setItem(SAVED_DESIGN_KEY, JSON.stringify(updatedSavedDesigns));
   };
 
   const [showSavedDesigns, setShowSavedDesigns] = useState(true);
