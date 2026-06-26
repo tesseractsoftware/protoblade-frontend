@@ -6,6 +6,7 @@ export default function InletInputs({
   setSelectedInputSection,
   inletValues,
   setInletValues,
+  saveDesignDraft,
 }) {
   const [info, setInfo] = useState("");
 
@@ -48,6 +49,7 @@ export default function InletInputs({
       setErrors(validationErrors);
       return;
     }
+    saveDesignDraft();
     setSelectedInputSection("REYNOLDS_NUMBER");
   }
 

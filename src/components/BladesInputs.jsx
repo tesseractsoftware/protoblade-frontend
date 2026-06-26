@@ -5,6 +5,7 @@ export default function BladesInputs({
   setSelectedInputSection,
   bladesValues,
   setBladesValues,
+  saveDesignDraft,
 }) {
   const [errors, setErrors] = useState({});
 

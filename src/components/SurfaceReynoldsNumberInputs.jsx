@@ -5,6 +5,7 @@ export default function SurfaceReynoldsNumberInputs({
   setSelectedInputSection,
   surfaceReynoldsValues,
   setSurfaceReynoldsValues,
+  saveDesignDraft,
 }) {
   const [errors, setErrors] = useState({});
 

@@ -9,6 +9,7 @@ export default function MeanInputs({
   setTurbineCascadeValues,
   axialTurbineValues,
   setAxialTurbineValues,
+  saveDesignDraft,
 }) {
   const [info, setInfo] = useState("");
 

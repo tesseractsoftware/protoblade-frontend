@@ -10,6 +10,7 @@ export default function AnnulusInputs({
   setDefaultValues,
   fixedAxialChordValues,
   setFixedAxialChordValues,
+  saveDesignDraft,
 }) {
   const [info, setInfo] = useState("");
 
