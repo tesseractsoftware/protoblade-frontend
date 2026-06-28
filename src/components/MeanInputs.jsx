@@ -103,9 +103,9 @@ export default function MeanInputs({
                 <span>Info</span>
               </div>
               <p>
-                A turbine cascade is a single stationary blade row. An axial
-                turbine represents a turbine stage where flow mainly moves along
-                the axial direction.
+                Here were define the type of  machine. 
+                A Turbine Cascade features a single stationary blade row. 
+                An Axial Turbine represents a turbine stage where the bulk flow is parallel to the axis.
               </p>
             </div>
           )}
@@ -214,8 +214,7 @@ export default function MeanInputs({
                     <span>Info</span>
                   </div>
                   <p>
-                    This controls the direction the flow enters and leaves the
-                    blade row.
+                    Yaw angle ( angle between the flow direction and the meridional direction) at the row inlet.
                   </p>
                 </div>
               )}
@@ -249,8 +248,7 @@ export default function MeanInputs({
                     <span>Info</span>
                   </div>
                   <p>
-                    This controls the direction the flow enters and leaves the
-                    blade row.
+                    Yaw angle ( angle between the flow direction and the meridional direction) at the row exit.
                   </p>
                 </div>
               )}
@@ -286,8 +284,7 @@ export default function MeanInputs({
                   <span>Info</span>
                 </div>
                 <p>
-                  This controls the flow speed at the cascade exit compared with
-                  the speed of sound.
+                  Exit Mach number. 
                 </p>
               </div>
             )}
@@ -323,7 +320,7 @@ export default function MeanInputs({
                   <FiInfo />
                   <span>Info</span>
                 </div>
-                <p>This represents aerodynamic loss through the row.</p>
+                <p>Energy loss coefficient for the row. </p>
               </div>
             )}
             <input
@@ -395,7 +392,7 @@ export default function MeanInputs({
                   <FiInfo />
                   <span>Info</span>
                 </div>
-                <p>Mass flow rate through the turbine.</p>
+                <p>Mass flow rate through the machine.</p>
               </div>
             )}
             <input
@@ -431,8 +428,7 @@ export default function MeanInputs({
                   <span>Info</span>
                 </div>
                 <p>
-                  This represents the main/mean radius used for the turbine
-                  stage.
+                  This represents the mean radius used for the stage.
                 </p>
               </div>
             )}
@@ -469,7 +465,7 @@ export default function MeanInputs({
                   <span>Info</span>
                 </div>
                 <p>
-                  This describes how much work/energy is extracted by the stage.
+                  Non-dimensional parameter to quantify work transfer in the stage.
                 </p>
               </div>
             )}
@@ -505,7 +501,7 @@ export default function MeanInputs({
                   <FiInfo />
                   <span>Info</span>
                 </div>
-                <p>This describes flow speed compared with blade speed.</p>
+                <p>Non-dimensional flow coefficient at the rotor inlet.</p>
               </div>
             )}
             <input
@@ -541,9 +537,7 @@ export default function MeanInputs({
                   <span>Info</span>
                 </div>
                 <p>
-                  The Mach number of the flow leaving the vane/stator row and
-                  entering the rotor. It describes how fast the flow is moving
-                  compared with the local speed of sound at that point.
+                  Vane Exit Mach number 
                 </p>
               </div>
             )}
@@ -579,7 +573,7 @@ export default function MeanInputs({
                   <FiInfo />
                   <span>Info</span>
                 </div>
-                <p>It scales the rotor exit relative Mach number.</p>
+                <p>Rotor exit relative Mach number as a fraction of stator exit Mach Number .</p>
               </div>
             )}
             <input
@@ -615,7 +609,7 @@ export default function MeanInputs({
                     <FiInfo />
                     <span>Info</span>
                   </div>
-                  <p>Controls how axial velocity changes through the stage.</p>
+                  <p>Axial velocity from inlet to outlet of blade row.</p>
                 </div>
               )}
               <input
@@ -649,7 +643,7 @@ export default function MeanInputs({
                     <FiInfo />
                     <span>Info</span>
                   </div>
-                  <p>Controls how axial velocity changes through the stage.</p>
+                  <p>Axial velocity from inlet to outlet of blade row.</p>
                 </div>
               )}
               <input
@@ -686,7 +680,7 @@ export default function MeanInputs({
                     <FiInfo />
                     <span>Info</span>
                   </div>
-                  <p>These represent losses in the vane and rotor.</p>
+                  <p>Entropy increase through blade row .</p>
                 </div>
               )}
               <input
@@ -720,7 +714,7 @@ export default function MeanInputs({
                     <FiInfo />
                     <span>Info</span>
                   </div>
-                  <p>These represent losses in the vane and rotor.</p>
+                  <p>Entropy increase through blade row .</p>
                 </div>
               )}
               <input
