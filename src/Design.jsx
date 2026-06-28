@@ -702,7 +702,7 @@ export default function Design() {
                     <span>Info</span>
                   </div>
                   <p>
-                    The N Blade section controls blade count for each row. 
+                    The Blade Loading section controls blade count for each row. 
                   </p>
                 </div>
               )}
