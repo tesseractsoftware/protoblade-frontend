@@ -1,5 +1,6 @@
 export default function NBladeInputs({
-  setSelectedInputSection,
+  onBack,
+  onNext,
   nBladeValues,
   setNBladeValues,
   saveDesignDraft,
@@ -20,7 +21,7 @@ export default function NBladeInputs({
 
   function onClickNext() {
     saveDesignDraft();
-    setSelectedInputSection("SUMMARY");
+    onNext();
   }
 
   return (
@@ -47,10 +48,7 @@ export default function NBladeInputs({
         );
       })}
       <div className="accordion_controls">
-        <button
-          type="button"
-          onClick={() => setSelectedInputSection("ANNULUS")}
-        >
+        <button type="button" onClick={onBack}>
           Back
         </button>
         <button

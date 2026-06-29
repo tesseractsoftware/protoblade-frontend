@@ -2,7 +2,8 @@ import { useState } from "react";
 import { MdOutlineErrorOutline } from "react-icons/md";
 
 export default function SurfaceReynoldsNumberInputs({
-  setSelectedInputSection,
+  onBack,
+  onNext,
   surfaceReynoldsValues,
   setSurfaceReynoldsValues,
   saveDesignDraft,
@@ -39,7 +40,7 @@ export default function SurfaceReynoldsNumberInputs({
       return;
     }
     saveDesignDraft();
-    setSelectedInputSection("MEAN");
+    onNext();
   }
   return (
     <div>
@@ -72,7 +73,7 @@ export default function SurfaceReynoldsNumberInputs({
         </div>
       )}
       <div className="accordion_controls">
-        <button type="button" onClick={() => setSelectedInputSection("INLET")}>
+        <button type="button" onClick={onBack}>
           Back
         </button>
         <button

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { MdOutlineErrorOutline } from "react-icons/md";
 
 export default function BladesInputs({
-  setSelectedInputSection,
+  onBack,
+  onNext,
   bladesValues,
   setBladesValues,
   saveDesignDraft,
@@ -63,7 +64,7 @@ export default function BladesInputs({
     }
 
     saveDesignDraft();
-    setSelectedInputSection("NBLADE");
+    onNext();
   }
 
   return (
@@ -134,10 +135,7 @@ export default function BladesInputs({
         </div>
       )}
       <div className="accordion_controls">
-        <button
-          type="button"
-          onClick={() => setSelectedInputSection("ANNULUS")}
-        >
+        <button type="button" onClick={onBack}>
           Back
         </button>
         <button

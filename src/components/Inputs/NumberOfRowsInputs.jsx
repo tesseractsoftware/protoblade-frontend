@@ -2,7 +2,7 @@ import { useState } from "react";
 import { MdOutlineErrorOutline } from "react-icons/md";
 
 export default function NumberOfRowsInputs({
-  setSelectedInputSection,
+  onNext,
   designName,
   setDesignName,
   numberOfRows,
@@ -68,7 +68,7 @@ export default function NumberOfRowsInputs({
       return;
     }
     saveDesignDraft();
-    setSelectedInputSection("INLET");
+    onNext();
   }
   return (
     <div>

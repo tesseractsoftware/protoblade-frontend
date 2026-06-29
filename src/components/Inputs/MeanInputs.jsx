@@ -2,7 +2,8 @@ import { useState } from "react";
 import { FiInfo } from "react-icons/fi";
 
 export default function MeanInputs({
-  setSelectedInputSection,
+  onBack,
+  onNext,
   meanLineType,
   setMeanLineType,
   turbineCascadeValues,
@@ -74,7 +75,7 @@ export default function MeanInputs({
 
   function onClickNext() {
     saveDesignDraft();
-    setSelectedInputSection("ANNULUS");
+    onNext();
   }
 
   return (
@@ -103,9 +104,9 @@ export default function MeanInputs({
                 <span>Info</span>
               </div>
               <p>
-                Here were define the type of  machine. 
-                A Turbine Cascade features a single stationary blade row. 
-                An Axial Turbine represents a turbine stage where the bulk flow is parallel to the axis.
+                Here we define the type of machine. A Turbine Cascade features a
+                single stationary blade row. An Axial Turbine represents a
+                turbine stage where the bulk flow is parallel to the axis.
               </p>
             </div>
           )}
@@ -214,7 +215,8 @@ export default function MeanInputs({
                     <span>Info</span>
                   </div>
                   <p>
-                    Yaw angle ( angle between the flow direction and the meridional direction) at the row inlet.
+                    Yaw angle ( angle between the flow direction and the
+                    meridional direction) at the row inlet.
                   </p>
                 </div>
               )}
@@ -248,7 +250,8 @@ export default function MeanInputs({
                     <span>Info</span>
                   </div>
                   <p>
-                    Yaw angle ( angle between the flow direction and the meridional direction) at the row exit.
+                    Yaw angle ( angle between the flow direction and the
+                    meridional direction) at the row exit.
                   </p>
                 </div>
               )}
@@ -283,9 +286,7 @@ export default function MeanInputs({
                   <FiInfo />
                   <span>Info</span>
                 </div>
-                <p>
-                  Exit Mach number. 
-                </p>
+                <p>Exit Mach number.</p>
               </div>
             )}
             <input
@@ -427,9 +428,7 @@ export default function MeanInputs({
                   <FiInfo />
                   <span>Info</span>
                 </div>
-                <p>
-                  This represents the mean radius used for the stage.
-                </p>
+                <p>This represents the mean radius used for the stage.</p>
               </div>
             )}
             <input
@@ -465,7 +464,8 @@ export default function MeanInputs({
                   <span>Info</span>
                 </div>
                 <p>
-                  Non-dimensional parameter to quantify work transfer in the stage.
+                  Non-dimensional parameter to quantify work transfer in the
+                  stage.
                 </p>
               </div>
             )}
@@ -536,9 +536,7 @@ export default function MeanInputs({
                   <FiInfo />
                   <span>Info</span>
                 </div>
-                <p>
-                  Vane Exit Mach number 
-                </p>
+                <p>Vane Exit Mach number</p>
               </div>
             )}
             <input
@@ -573,7 +571,10 @@ export default function MeanInputs({
                   <FiInfo />
                   <span>Info</span>
                 </div>
-                <p>Rotor exit relative Mach number as a fraction of stator exit Mach Number .</p>
+                <p>
+                  Rotor exit relative Mach number as a fraction of stator exit
+                  Mach Number .
+                </p>
               </div>
             )}
             <input
@@ -728,10 +729,7 @@ export default function MeanInputs({
         </div>
       )}
       <div className="accordion_controls">
-        <button
-          type="button"
-          onClick={() => setSelectedInputSection("REYNOLDS_NUMBER")}
-        >
+        <button type="button" onClick={onBack}>
           Back
         </button>
         <button

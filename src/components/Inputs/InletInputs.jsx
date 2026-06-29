@@ -3,7 +3,8 @@ import { FiInfo } from "react-icons/fi";
 import { MdOutlineErrorOutline } from "react-icons/md";
 
 export default function InletInputs({
-  setSelectedInputSection,
+  onBack,
+  onNext,
   inletValues,
   setInletValues,
   saveDesignDraft,
@@ -50,7 +51,7 @@ export default function InletInputs({
       return;
     }
     saveDesignDraft();
-    setSelectedInputSection("REYNOLDS_NUMBER");
+    onNext();
   }
 
   return (
@@ -76,9 +77,7 @@ export default function InletInputs({
                 <FiInfo />
                 <span>Info</span>
               </div>
-              <p>
-                Total pressure at the machine inlet.  Must be above 0.
-              </p>
+              <p>Total pressure at the machine inlet. Must be above 0.</p>
             </div>
           )}
           <input
@@ -108,9 +107,7 @@ export default function InletInputs({
                 <FiInfo />
                 <span>Info</span>
               </div>
-              <p>
-                Total temperature at the machine inlet. Must be above 0
-              </p>
+              <p>Total temperature at the machine inlet. Must be above 0</p>
             </div>
           )}
           <input
@@ -144,7 +141,7 @@ export default function InletInputs({
                 <span>Info</span>
               </div>
               <p>
-                Specific heat capacity at constant pressure at machine inlet. 
+                Specific heat capacity at constant pressure at machine inlet.
               </p>
             </div>
           )}
@@ -175,9 +172,7 @@ export default function InletInputs({
                 <FiInfo />
                 <span>Info</span>
               </div>
-              <p>
-                Ratio of specific heats of fluid at machine inlet. 
-              </p>
+              <p>Ratio of specific heats of fluid at machine inlet.</p>
             </div>
           )}
           <input
@@ -203,10 +198,7 @@ export default function InletInputs({
         </div>
       )}
       <div className="accordion_controls">
-        <button
-          type="button"
-          onClick={() => setSelectedInputSection("NUMBEROFROWS")}
-        >
+        <button type="button" onClick={onBack}>
           Back
         </button>
         <button

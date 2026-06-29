@@ -24,6 +24,22 @@ export default function Design() {
   const [selectedMode, setSelectedMode] = useState("STANDARD");
   const [selectedInputSection, setSelectedInputSection] =
     useState("MACHINEINFO");
+
+  const [unlockedSection, setUnlockedSection] = useState(["MACHINEINFO"]);
+
+  const unlockSectionAndGoNext = (nextSectionId) => {
+    setUnlockedSection((prevUnlockedSection) => {
+      if (prevUnlockedSection.includes(nextSectionId)) {
+        return prevUnlockedSection;
+      }
+
+      return [...prevUnlockedSection, nextSectionId];
+    });
+
+    setSelectedInputSection(nextSectionId);
+  };
+
+  const isSectionUnlocked = (sectionId) => unlockedSection.includes(sectionId);
   const [showTemplates, setShowTemplates] = useState(false);
 
   const [info, setInfo] = useState("");
@@ -311,9 +327,10 @@ export default function Design() {
               setSelectedInputSection={setSelectedInputSection}
               info={info}
               setInfo={setInfo}
+              disabled={!isSectionUnlocked("MACHINEINFO")}
             >
               <NumberOfRowsInputs
-                setSelectedInputSection={setSelectedInputSection}
+                onNext={() => unlockSectionAndGoNext("INLET")}
                 designName={designName}
                 setDesignName={setDesignName}
                 numberOfRows={numberOfRows}
@@ -330,9 +347,11 @@ export default function Design() {
               setSelectedInputSection={setSelectedInputSection}
               info={info}
               setInfo={setInfo}
+              disabled={!isSectionUnlocked("INLET")}
             >
               <InletInputs
-                setSelectedInputSection={setSelectedInputSection}
+                onBack={() => setSelectedInputSection("MACHINEINFO")}
+                onNext={() => unlockSectionAndGoNext("REYNOLDS_NUMBER")}
                 inletValues={inletValues}
                 setInletValues={setInletValues}
                 saveDesignDraft={saveDesignDraft}
@@ -347,9 +366,11 @@ export default function Design() {
               setSelectedInputSection={setSelectedInputSection}
               info={info}
               setInfo={setInfo}
+              disabled={!isSectionUnlocked("REYNOLDS_NUMBER")}
             >
               <SurfaceReynoldsNumberInputs
-                setSelectedInputSection={setSelectedInputSection}
+                onBack={() => setSelectedInputSection("INLET")}
+                onNext={() => unlockSectionAndGoNext("MEAN")}
                 surfaceReynoldsValues={surfaceReynoldsValues}
                 setSurfaceReynoldsValues={setSurfaceReynoldsValues}
                 saveDesignDraft={saveDesignDraft}
@@ -364,9 +385,11 @@ export default function Design() {
               setSelectedInputSection={setSelectedInputSection}
               info={info}
               setInfo={setInfo}
+              disabled={!isSectionUnlocked("MEAN")}
             >
               <MeanInputs
-                setSelectedInputSection={setSelectedInputSection}
+                onBack={() => setSelectedInputSection("REYNOLDS_NUMBER")}
+                onNext={() => unlockSectionAndGoNext("ANNULUS")}
                 meanLineType={meanLineType}
                 setMeanLineType={setMeanLineType}
                 turbineCascadeValues={turbineCascadeValues}
@@ -385,9 +408,11 @@ export default function Design() {
               setSelectedInputSection={setSelectedInputSection}
               info={info}
               setInfo={setInfo}
+              disabled={!isSectionUnlocked("ANNULUS")}
             >
               <AnnulusInputs
-                setSelectedInputSection={setSelectedInputSection}
+                onBack={() => setSelectedInputSection("MEAN")}
+                onNext={() => unlockSectionAndGoNext("BLADES")}
                 annulusType={annulusType}
                 setAnnulusType={setAnnulusType}
                 numberOfRows={numberOfRows}
@@ -407,9 +432,11 @@ export default function Design() {
               setSelectedInputSection={setSelectedInputSection}
               info={info}
               setInfo={setInfo}
+              disabled={!isSectionUnlocked("BLADES")}
             >
               <BladesInputs
-                setSelectedInputSection={setSelectedInputSection}
+                onBack={() => setSelectedInputSection("ANNULUS")}
+                onNext={() => unlockSectionAndGoNext("NBLADES")}
                 bladesValues={bladesValues}
                 setBladesValues={setBladesValues}
                 saveDesignDraft={saveDesignDraft}
@@ -424,9 +451,11 @@ export default function Design() {
               setSelectedInputSection={setSelectedInputSection}
               info={info}
               setInfo={setInfo}
+              disabled={!isSectionUnlocked("NBLADES")}
             >
               <NBladeInputs
-                setSelectedInputSection={setSelectedInputSection}
+                onBack={() => setSelectedInputSection("BLADES")}
+                onNext={() => unlockSectionAndGoNext("SUMMARY")}
                 nBladeValues={nBladeValues}
                 setNBladeValues={setNBladeValues}
                 saveDesignDraft={saveDesignDraft}
@@ -441,6 +470,7 @@ export default function Design() {
               setSelectedInputSection={setSelectedInputSection}
               info={info}
               setInfo={setInfo}
+              disabled={!isSectionUnlocked("SUMMARY")}
             >
               <SummaryInputs
                 setSelectedInputSection={setSelectedInputSection}

@@ -327,6 +327,10 @@
     cursor: pointer;
 }
 
+.accordion_header_disabled {
+  cursor: default;
+}
+
 .accordion_header p {
   font-size: 1.5rem;
   font-weight: 500;
@@ -383,6 +387,10 @@
 
 .accordion_header_icon.open {
     transform: rotate(360deg);
+}
+
+.accordion_icon_disabled {
+  color: #9ca3af;
 }
 
 .accordion_header_icon_other {

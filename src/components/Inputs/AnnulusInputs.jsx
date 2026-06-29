@@ -2,7 +2,8 @@ import { useState } from "react";
 import { FiInfo } from "react-icons/fi";
 
 export default function AnnulusInputs({
-  setSelectedInputSection,
+  onBack,
+  onNext,
   annulusType,
   setAnnulusType,
   numberOfRows,
@@ -60,7 +61,7 @@ export default function AnnulusInputs({
 
   function onClickNext() {
     saveDesignDraft();
-    setSelectedInputSection("BLADES");
+    onNext();
   }
 
   return (
@@ -330,7 +331,7 @@ export default function AnnulusInputs({
         </div>
       )}
       <div className="accordion_controls">
-        <button type="button" onClick={() => setSelectedInputSection("MEAN")}>
+        <button type="button" onClick={onBack}>
           Back
         </button>
         <button

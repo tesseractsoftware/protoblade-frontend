@@ -8,17 +8,19 @@ export default function AccordionItem({
   setSelectedInputSection,
   info,
   setInfo,
+  disabled,
   children,
 }) {
   return (
     <div className={`accordion_item`}>
       <div
-        className="accordion_header"
-        onClick={() =>
+        className={`accordion_header ${disabled ? "accordion_header_disabled" : ""}`}
+        onClick={() => {
+          if (disabled) return;
           setSelectedInputSection((prevSelectedInput) =>
             prevSelectedInput === id ? "" : id,
-          )
-        }
+          );
+        }}
       >
         <p>
           {title}
@@ -33,7 +35,7 @@ export default function AccordionItem({
           </span>
         </p>
         <div
-          className={`accordion_header_icon ${selectedInputSection === id ? "open" : ""}`}
+          className={`accordion_header_icon ${selectedInputSection === id ? "open" : ""} ${disabled ? "accordion_icon_disabled" : ""}`}
         >
           {selectedInputSection === id ? <FiMinusCircle /> : <FiPlusCircle />}
         </div>
