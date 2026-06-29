@@ -23,7 +23,7 @@ const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 export default function Design() {
   const [selectedMode, setSelectedMode] = useState("STANDARD");
   const [selectedInputSection, setSelectedInputSection] =
-    useState("NUMBEROFROWS");
+    useState("MACHINEINFO");
   const [showTemplates, setShowTemplates] = useState(false);
 
   const [info, setInfo] = useState("");
@@ -304,7 +304,7 @@ export default function Design() {
 
           <section className="design-accordion">
             <AccordionItem
-              id="NUMBEROFROWS"
+              id="MACHINEINFO"
               title="Machine Information"
               infoText={titleInfo.machineInfo}
               selectedInputSection={selectedInputSection}
