@@ -21,15 +21,22 @@
 
 .saved_designs_title {
   position: absolute;
-  top: -1rem;
+  top: -1.5rem;
   left: 1.25rem;
 
   display: flex;
   align-items: center;
   gap: 0.5rem;
 
-  background-color: var(--colour-bg-page);
-  padding: 0 0.6rem;
+  background-color: var(--colour-bg-surface);
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--colour-border);
+}
+
+.saved_designs_title.open {
+  border: none;
+  padding: 0.5rem 0.7rem;
 }
 
 
@@ -579,6 +586,11 @@
 .accordion_error_box li {
   margin-bottom: 0.25rem;
 } 
+
+.accordion_error_box p {
+  color: #fb2c36;
+  font-size: 0.85rem;
+}
 
 .accordion_controls {
     display: flex;

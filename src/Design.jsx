@@ -17,6 +17,7 @@ import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 import AccordionItem from "./components/AccordionItem";
 import { titleInfo } from "./data/titleInfo";
 import MachineInformationInputs from "./components/Inputs/MachineInformationInputs";
+import { MdOutlineErrorOutline } from "react-icons/md";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -148,8 +149,29 @@ export default function Design() {
     return JSON.parse(localStorage.getItem(SAVED_DESIGN_KEY)) || {};
   });
 
+  const MAX_SAVED_DESIGNS = 10;
+  const [savedDesignsError, setSavedDesignsError] = useState("");
+
+  useEffect(() => {
+    const savedDesignCount = Object.keys(savedDesigns).length;
+
+    if (savedDesignCount >= MAX_SAVED_DESIGNS) {
+      setSavedDesignsError(
+        "You can only save up to 10 designs. Your inputs can still be completed, but new designs will not be saved.",
+      );
+    } else {
+      setSavedDesignsError("");
+    }
+  }, [savedDesigns]);
   const saveDesignDraft = () => {
     const designKey = designName.trim().toLowerCase().replace(/\s+/g, "-");
+
+    const isExistingDesign = savedDesigns[designKey];
+    const savedDesignCount = Object.keys(savedDesigns).length;
+
+    if (!isExistingDesign && savedDesignCount >= MAX_SAVED_DESIGNS) {
+      return;
+    }
 
     const designDraft = {
       designName,
@@ -209,7 +231,9 @@ export default function Design() {
           <div
             className={`saved_designs_content ${showSavedDesigns ? "open" : ""}`}
           >
-            <div className="saved_designs_title">
+            <div
+              className={`saved_designs_title ${showSavedDesigns ? "open" : ""}`}
+            >
               <h2>Saved Designs </h2>
               <span
                 onClick={() =>
@@ -315,6 +339,16 @@ export default function Design() {
                   <p>Turbine Cascade</p>
                 </button>
               </div>
+            </div>
+          )}
+
+          {savedDesignsError && (
+            <div className="accordion_error_box">
+              <div className="accordion_error_box_title">
+                <MdOutlineErrorOutline />
+                <span>Save Limit Reached</span>
+              </div>
+              <p>{savedDesignsError}</p>
             </div>
           )}
 
