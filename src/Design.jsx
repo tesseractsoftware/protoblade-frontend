@@ -473,14 +473,15 @@ export default function Design() {
               disabled={!isSectionUnlocked("SUMMARY")}
             >
               <SummaryInputs
-                setSelectedInputSection={setSelectedInputSection}
+                onBack={() => setSelectedInputSection("NBLADES")}
+                designName={designName}
+                numberOfRows={numberOfRows}
                 inletValues={inletValues}
                 surfaceReynoldsValues={surfaceReynoldsValues}
                 meanLineType={meanLineType}
                 turbineCascadeValues={turbineCascadeValues}
                 axialTurbineValues={axialTurbineValues}
                 annulusType={annulusType}
-                numberOfRows={numberOfRows}
                 defaultValues={defaultValues}
                 fixedAxialChordValues={fixedAxialChordValues}
                 bladesValues={bladesValues}

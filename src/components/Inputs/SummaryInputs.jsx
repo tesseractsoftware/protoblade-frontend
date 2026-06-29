@@ -1,12 +1,13 @@
 export default function SummaryInputs({
-  // setSelectedInputSection,
+  onBack,
+  designName,
+  numberOfRows,
   inletValues,
   surfaceReynoldsValues,
   meanLineType,
   turbineCascadeValues,
   axialTurbineValues,
   annulusType,
-  // numberOfRows,
   defaultValues,
   fixedAxialChordValues,
   bladesValues,
@@ -89,6 +90,22 @@ export default function SummaryInputs({
       <p className="summary_intro">
         Check your inputs before submitting the design.
       </p>
+
+      <div className="summary_section">
+        <h3 className="summary_section_title">Machine Information</h3>
+        <div className="summary_row">
+          <span className="summary_label">Design Name</span>
+          <span className="summary_value">
+            {formatSummaryValue(designName)}
+          </span>
+        </div>
+        <div className="summary_row">
+          <span className="summary_label">Number of Rows</span>
+          <span className="summary_value">
+            {formatSummaryValue(numberOfRows)}
+          </span>
+        </div>
+      </div>
 
       <div className="summary_section">
         <h3 className="summary_section_title">Inlet</h3>
@@ -216,6 +233,13 @@ export default function SummaryInputs({
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="accordion_controls">
+        <button type="button" onClick={onBack}>
+          Back
+        </button>
+        <button type="button">Submit</button>
       </div>
     </div>
   );
