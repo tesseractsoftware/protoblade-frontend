@@ -15,6 +15,7 @@ import BladesInputs from "./components/BladesInputs";
 import { templates } from "./data/designTemplates";
 import { HiOutlineTemplate } from "react-icons/hi";
 import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
+import AccordionItem from "./components/AccordionItem";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -183,6 +184,23 @@ export default function Design() {
     setSavedDesigns({});
   };
 
+  const titleInfo = {
+    machineInfo: "This is high level information about the machine.",
+    inletInfo:
+      "The Inlet section describes the fluid conditions upstream of the first row.",
+    surfaceReynoldsInfo:
+      "The Surface Reynolds Number is defined using the suction surface length and machine inlet conditions.",
+    meanLineInfo:
+      "The Mean Line section defines the main aerodynamic design parameters.",
+    annulusInfo:
+      " The Annulus section defines the machine endwalls (hub and casing) , gaps between blade rows and chord lengths.",
+    bladesInfo:
+      "The Blades section controls the shape of the blade section. This is where the user adjusts thickness and camber distrubtions.",
+    nBladesInfo: "The Blade Loading section controls blade count for each row.",
+    summary:
+      "The summary section shows all of your selected design inputs before submitting to the solver.",
+  };
+
   return (
     <main>
       <NavigationBar />
@@ -272,7 +290,6 @@ export default function Design() {
 
             <p>Quickly fill the form using a ready-made blade design setup.</p>
           </div>
-
           {showTemplates && (
             <div className="template">
               <h3>Templates</h3>
@@ -302,489 +319,160 @@ export default function Design() {
           )}
 
           <section className="design-accordion">
-            <div className={`accordion_item`}>
-              <div
-                className="accordion_header"
-                onClick={() =>
-                  setSelectedInputSection((prevSelectedInput) =>
-                    prevSelectedInput === "NUMBEROFROWS" ? "" : "NUMBEROFROWS",
-                  )
-                }
-              >
-                <p>
-                  Machine Information
-                  <span
-                    className="accordion_header_info_icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setInfo((prevInfo) =>
-                        prevInfo === "NUMBEROFROWS" ? "" : "NUMBEROFROWS",
-                      );
-                    }}
-                  >
-                    <FiInfo />
-                  </span>
-                </p>
-                <div
-                  className={`accordion_header_icon ${selectedInputSection === "NUMBEROFROWS" ? "open" : ""}`}
-                >
-                  {selectedInputSection === "NUMBEROFROWS" ? (
-                    <FiMinusCircle />
-                  ) : (
-                    <FiPlusCircle />
-                  )}
-                </div>
-              </div>
-              {info === "NUMBEROFROWS" && (
-                <div className="accordion_header_info">
-                  <div className="accordion_header_info_title">
-                    <FiInfo />
-                    <span>Info</span>
-                  </div>
-                  <p>This is high level information about the machine.</p>
-                </div>
-              )}
-              <div
-                className={`accordion_content ${selectedInputSection === "NUMBEROFROWS" ? "open" : ""}`}
-              >
-                <div className="accordion_content_inner">
-                  <NumberOfRowsInputs
-                    setSelectedInputSection={setSelectedInputSection}
-                    designName={designName}
-                    setDesignName={setDesignName}
-                    numberOfRows={numberOfRows}
-                    setNumberOfRows={setNumberOfRows}
-                    saveDesignDraft={saveDesignDraft}
-                  />
-                </div>
-              </div>
-            </div>
+            <AccordionItem
+              id="NUMBEROFROWS"
+              title="Machine Information"
+              infoText={titleInfo.machineInfo}
+              selectedInputSection={selectedInputSection}
+              setSelectedInputSection={setSelectedInputSection}
+              info={info}
+              setInfo={setInfo}
+            >
+              <NumberOfRowsInputs
+                setSelectedInputSection={setSelectedInputSection}
+                designName={designName}
+                setDesignName={setDesignName}
+                numberOfRows={numberOfRows}
+                setNumberOfRows={setNumberOfRows}
+                saveDesignDraft={saveDesignDraft}
+              />
+            </AccordionItem>
 
-            <div className={`accordion_item`}>
-              <div
-                className="accordion_header"
-                onClick={() =>
-                  setSelectedInputSection((prevSelectedInput) =>
-                    prevSelectedInput === "INLET" ? "" : "INLET",
-                  )
-                }
-              >
-                <p>
-                  Inlet
-                  <span
-                    className="accordion_header_info_icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setInfo((prevInfo) =>
-                        prevInfo === "INLET" ? "" : "INLET",
-                      );
-                    }}
-                  >
-                    <FiInfo />
-                  </span>
-                </p>
-                <div
-                  className={`accordion_header_icon ${selectedInputSection === "INLET" ? "open" : ""}`}
-                >
-                  {selectedInputSection === "INLET" ? (
-                    <FiMinusCircle />
-                  ) : (
-                    <FiPlusCircle />
-                  )}
-                </div>
-              </div>
-              {info === "INLET" && (
-                <div className="accordion_header_info">
-                  <div className="accordion_header_info_title">
-                    <FiInfo />
-                    <span>Info</span>
-                  </div>
-                  <p>
-                    The Inlet section describes the fluid conditions upstream of the first row.
-                  </p>
-                </div>
-              )}
-              <div
-                className={`accordion_content ${selectedInputSection === "INLET" ? "open" : ""}`}
-              >
-                <div className="accordion_content_inner">
-                  <InletInputs
-                    setSelectedInputSection={setSelectedInputSection}
-                    inletValues={inletValues}
-                    setInletValues={setInletValues}
-                    saveDesignDraft={saveDesignDraft}
-                  />
-                </div>
-              </div>
-            </div>
+            <AccordionItem
+              id="INLET"
+              title="Inlet"
+              infoText={titleInfo.inletInfo}
+              selectedInputSection={selectedInputSection}
+              setSelectedInputSection={setSelectedInputSection}
+              info={info}
+              setInfo={setInfo}
+            >
+              <InletInputs
+                setSelectedInputSection={setSelectedInputSection}
+                inletValues={inletValues}
+                setInletValues={setInletValues}
+                saveDesignDraft={saveDesignDraft}
+              />
+            </AccordionItem>
 
-            <div className={`accordion_item`}>
-              <div
-                className="accordion_header"
-                onClick={() =>
-                  setSelectedInputSection((prevSelectedInput) =>
-                    prevSelectedInput === "REYNOLDS_NUMBER"
-                      ? ""
-                      : "REYNOLDS_NUMBER",
-                  )
-                }
-              >
-                <p>
-                  Surface Reynolds Number
-                  <span
-                    className="accordion_header_info_icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setInfo((prevInfo) =>
-                        prevInfo === "REYNOLDS_NUMBER" ? "" : "REYNOLDS_NUMBER",
-                      );
-                    }}
-                  >
-                    <FiInfo />
-                  </span>
-                </p>
-                <div
-                  className={`accordion_header_icon ${selectedInputSection === "REYNOLDS_NUMBER" ? "open" : ""}`}
-                >
-                  {selectedInputSection === "REYNOLDS_NUMBER" ? (
-                    <FiMinusCircle />
-                  ) : (
-                    <FiPlusCircle />
-                  )}
-                </div>
-              </div>
-              {info === "REYNOLDS_NUMBER" && (
-                <div className="accordion_header_info">
-                  <div className="accordion_header_info_title">
-                    <FiInfo />
-                    <span>Info</span>
-                  </div>
-                  <p>
-                    The Surface Reynolds Number is defined using the suction surface length and machine inlet conditions.
-                  </p>
-                </div>
-              )}
-              <div
-                className={`accordion_content ${selectedInputSection === "REYNOLDS_NUMBER" ? "open" : ""}`}
-              >
-                <div className="accordion_content_inner">
-                  <SurfaceReynoldsNumberInputs
-                    setSelectedInputSection={setSelectedInputSection}
-                    surfaceReynoldsValues={surfaceReynoldsValues}
-                    setSurfaceReynoldsValues={setSurfaceReynoldsValues}
-                    saveDesignDraft={saveDesignDraft}
-                  />
-                </div>
-              </div>
-            </div>
+            <AccordionItem
+              id="REYNOLDS_NUMBER"
+              title="Surface Reynolds Number"
+              infoText={titleInfo.inletInfo}
+              selectedInputSection={selectedInputSection}
+              setSelectedInputSection={setSelectedInputSection}
+              info={info}
+              setInfo={setInfo}
+            >
+              <SurfaceReynoldsNumberInputs
+                setSelectedInputSection={setSelectedInputSection}
+                surfaceReynoldsValues={surfaceReynoldsValues}
+                setSurfaceReynoldsValues={setSurfaceReynoldsValues}
+                saveDesignDraft={saveDesignDraft}
+              />
+            </AccordionItem>
 
-            <div className={`accordion_item`}>
-              <div
-                className="accordion_header"
-                onClick={() =>
-                  setSelectedInputSection((prevSelectedInput) =>
-                    prevSelectedInput === "MEAN" ? "" : "MEAN",
-                  )
-                }
-              >
-                <p>
-                  Mean Line Parameters
-                  <span
-                    className="accordion_header_info_icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setInfo((prevInfo) =>
-                        prevInfo === "MEAN" ? "" : "MEAN",
-                      );
-                    }}
-                  >
-                    <FiInfo />
-                  </span>
-                </p>
-                <div
-                  className={`accordion_header_icon ${selectedInputSection === "MEAN" ? "open" : ""}`}
-                >
-                  {selectedInputSection === "MEAN" ? (
-                    <FiMinusCircle />
-                  ) : (
-                    <FiPlusCircle />
-                  )}
-                </div>
-              </div>
-              {info === "MEAN" && (
-                <div className="accordion_header_info">
-                  <div className="accordion_header_info_title">
-                    <FiInfo />
-                    <span>Info</span>
-                  </div>
-                  <p>
-                    The Mean Line section defines the main aerodynamic design parameters.
-                  </p>
-                </div>
-              )}
-              <div
-                className={`accordion_content ${selectedInputSection === "MEAN" ? "open" : ""}`}
-              >
-                <div className="accordion_content_inner">
-                  <MeanInputs
-                    setSelectedInputSection={setSelectedInputSection}
-                    meanLineType={meanLineType}
-                    setMeanLineType={setMeanLineType}
-                    turbineCascadeValues={turbineCascadeValues}
-                    setTurbineCascadeValues={setTurbineCascadeValues}
-                    axialTurbineValues={axialTurbineValues}
-                    setAxialTurbineValues={setAxialTurbineValues}
-                    saveDesignDraft={saveDesignDraft}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className={`accordion_item`}>
-              <div
-                className="accordion_header"
-                onClick={() =>
-                  setSelectedInputSection((prevSelectedInput) =>
-                    prevSelectedInput === "ANNULUS" ? "" : "ANNULUS",
-                  )
-                }
-              >
-                <p>
-                  Annulus
-                  <span
-                    className="accordion_header_info_icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setInfo((prevInfo) =>
-                        prevInfo === "ANNULUS" ? "" : "ANNULUS",
-                      );
-                    }}
-                  >
-                    <FiInfo />
-                  </span>
-                </p>
-                <div
-                  className={`accordion_header_icon ${selectedInputSection === "ANNULUS" ? "open" : ""}`}
-                >
-                  {selectedInputSection === "ANNULUS" ? (
-                    <FiMinusCircle />
-                  ) : (
-                    <FiPlusCircle />
-                  )}
-                </div>
-              </div>
-              {info === "ANNULUS" && (
-                <div className="accordion_header_info">
-                  <div className="accordion_header_info_title">
-                    <FiInfo />
-                    <span>Info</span>
-                  </div>
-                  <p>
-                    The Annulus section defines the machine endwalls (hub and casing)
-                    , gaps between blade rows and chord lengths.
-                  </p>
-                </div>
-              )}
-              <div
-                className={`accordion_content ${selectedInputSection === "ANNULUS" ? "open" : ""}`}
-              >
-                <div className="accordion_content_inner">
-                  <AnnulusInputs
-                    setSelectedInputSection={setSelectedInputSection}
-                    annulusType={annulusType}
-                    setAnnulusType={setAnnulusType}
-                    numberOfRows={numberOfRows}
-                    defaultValues={defaultValues}
-                    setDefaultValues={setDefaultValues}
-                    fixedAxialChordValues={fixedAxialChordValues}
-                    setFixedAxialChordValues={setFixedAxialChordValues}
-                    saveDesignDraft={saveDesignDraft}
-                  />
-                </div>
-              </div>
-            </div>
+            <AccordionItem
+              id="MEAN"
+              title="Mean Line Parameters"
+              infoText={titleInfo.inletInfo}
+              selectedInputSection={selectedInputSection}
+              setSelectedInputSection={setSelectedInputSection}
+              info={info}
+              setInfo={setInfo}
+            >
+              <MeanInputs
+                setSelectedInputSection={setSelectedInputSection}
+                meanLineType={meanLineType}
+                setMeanLineType={setMeanLineType}
+                turbineCascadeValues={turbineCascadeValues}
+                setTurbineCascadeValues={setTurbineCascadeValues}
+                axialTurbineValues={axialTurbineValues}
+                setAxialTurbineValues={setAxialTurbineValues}
+                saveDesignDraft={saveDesignDraft}
+              />
+            </AccordionItem>
 
-            <div className={`accordion_item`}>
-              <div
-                className="accordion_header"
-                onClick={() =>
-                  setSelectedInputSection((prevSelectedInput) =>
-                    prevSelectedInput === "BLADES" ? "" : "BLADES",
-                  )
-                }
-              >
-                <p>
-                  Blades
-                  <span
-                    className="accordion_header_info_icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setInfo((prevInfo) =>
-                        prevInfo === "BLADES" ? "" : "BLADES",
-                      );
-                    }}
-                  >
-                    <FiInfo />
-                  </span>
-                </p>
-                <div
-                  className={`accordion_header_icon ${selectedInputSection === "BLADES" ? "open" : ""}`}
-                >
-                  {selectedInputSection === "BLADES" ? (
-                    <FiMinusCircle />
-                  ) : (
-                    <FiPlusCircle />
-                  )}
-                </div>
-              </div>
-              {info === "BLADES" && (
-                <div className="accordion_header_info">
-                  <div className="accordion_header_info_title">
-                    <FiInfo />
-                    <span>Info</span>
-                  </div>
-                  <p>
-                    The Blades section controls the shape of the blade section.
-                    This is where the user adjusts thickness and camber distrubtions. 
-                  </p>
-                </div>
-              )}
-              <div
-                className={`accordion_content ${selectedInputSection === "BLADES" ? "open" : ""}`}
-              >
-                <div className="accordion_content_inner">
-                  <BladesInputs
-                    setSelectedInputSection={setSelectedInputSection}
-                    bladesValues={bladesValues}
-                    setBladesValues={setBladesValues}
-                    saveDesignDraft={saveDesignDraft}
-                  />
-                </div>
-              </div>
-            </div>
+            <AccordionItem
+              id="ANNULUS"
+              title="Annulus"
+              infoText={titleInfo.inletInfo}
+              selectedInputSection={selectedInputSection}
+              setSelectedInputSection={setSelectedInputSection}
+              info={info}
+              setInfo={setInfo}
+            >
+              <AnnulusInputs
+                setSelectedInputSection={setSelectedInputSection}
+                annulusType={annulusType}
+                setAnnulusType={setAnnulusType}
+                numberOfRows={numberOfRows}
+                defaultValues={defaultValues}
+                setDefaultValues={setDefaultValues}
+                fixedAxialChordValues={fixedAxialChordValues}
+                setFixedAxialChordValues={setFixedAxialChordValues}
+                saveDesignDraft={saveDesignDraft}
+              />
+            </AccordionItem>
 
-            <div className={`accordion_item`}>
-              <div
-                className="accordion_header"
-                onClick={() =>
-                  setSelectedInputSection((prevSelectedInput) =>
-                    prevSelectedInput === "NBLADE" ? "" : "NBLADE",
-                  )
-                }
-              >
-                <p>
-                  Blade Numbers
-                  <span
-                    className="accordion_header_info_icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setInfo((prevInfo) =>
-                        prevInfo === "NBLADE" ? "" : "NBLADE",
-                      );
-                    }}
-                  >
-                    <FiInfo />
-                  </span>
-                </p>
-                <div
-                  className={`accordion_header_icon ${selectedInputSection === "NBLADE" ? "open" : ""}`}
-                >
-                  {selectedInputSection === "NBLADE" ? (
-                    <FiMinusCircle />
-                  ) : (
-                    <FiPlusCircle />
-                  )}
-                </div>
-              </div>
-              {info === "NBLADE" && (
-                <div className="accordion_header_info">
-                  <div className="accordion_header_info_title">
-                    <FiInfo />
-                    <span>Info</span>
-                  </div>
-                  <p>
-                    The Blade Loading section controls blade count for each row. 
-                  </p>
-                </div>
-              )}
-              <div
-                className={`accordion_content ${selectedInputSection === "NBLADE" ? "open" : ""}`}
-              >
-                <div className="accordion_content_inner">
-                  <NBladeInputs
-                    setSelectedInputSection={setSelectedInputSection}
-                    nBladeValues={nBladeValues}
-                    setNBladeValues={setNBladeValues}
-                    saveDesignDraft={saveDesignDraft}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className={`accordion_item`}>
-              <div
-                className="accordion_header"
-                onClick={() =>
-                  setSelectedInputSection((prevSelectedInput) =>
-                    prevSelectedInput === "SUMMARY" ? "" : "SUMMARY",
-                  )
-                }
-              >
-                <p>
-                  Summary
-                  <span
-                    className="accordion_header_info_icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setInfo((prevInfo) =>
-                        prevInfo === "SUMMARY" ? "" : "SUMMARY",
-                      );
-                    }}
-                  >
-                    <FiInfo />
-                  </span>
-                </p>
-                <div
-                  className={`accordion_header_icon ${selectedInputSection === "SUMMARY" ? "open" : ""}`}
-                >
-                  {selectedInputSection === "SUMMARY" ? (
-                    <FiMinusCircle />
-                  ) : (
-                    <FiPlusCircle />
-                  )}
-                </div>
-              </div>
-              {info === "SUMMARY" && (
-                <div className="accordion_header_info">
-                  <div className="accordion_header_info_title">
-                    <FiInfo />
-                    <span>Info</span>
-                  </div>
-                  <p>
-                    The summary section shows all of your selected design inputs
-                    before sumbitting to the solver.
-                  </p>
-                </div>
-              )}
-              <div
-                className={`accordion_content ${selectedInputSection === "SUMMARY" ? "open" : ""}`}
-              >
-                <div className="accordion_content_inner">
-                  <SummaryInputs
-                    setSelectedInputSection={setSelectedInputSection}
-                    inletValues={inletValues}
-                    surfaceReynoldsValues={surfaceReynoldsValues}
-                    meanLineType={meanLineType}
-                    turbineCascadeValues={turbineCascadeValues}
-                    axialTurbineValues={axialTurbineValues}
-                    annulusType={annulusType}
-                    numberOfRows={numberOfRows}
-                    defaultValues={defaultValues}
-                    fixedAxialChordValues={fixedAxialChordValues}
-                    bladesValues={bladesValues}
-                    nBladeValues={nBladeValues}
-                  />
-                </div>
-              </div>
-            </div>
+            <AccordionItem
+              id="BLADES"
+              title="Blades"
+              infoText={titleInfo.inletInfo}
+              selectedInputSection={selectedInputSection}
+              setSelectedInputSection={setSelectedInputSection}
+              info={info}
+              setInfo={setInfo}
+            >
+              <BladesInputs
+                setSelectedInputSection={setSelectedInputSection}
+                bladesValues={bladesValues}
+                setBladesValues={setBladesValues}
+                saveDesignDraft={saveDesignDraft}
+              />
+            </AccordionItem>
+
+            <AccordionItem
+              id="NBLADES"
+              title="Blade Numbers"
+              infoText={titleInfo.inletInfo}
+              selectedInputSection={selectedInputSection}
+              setSelectedInputSection={setSelectedInputSection}
+              info={info}
+              setInfo={setInfo}
+            >
+              <NBladeInputs
+                setSelectedInputSection={setSelectedInputSection}
+                nBladeValues={nBladeValues}
+                setNBladeValues={setNBladeValues}
+                saveDesignDraft={saveDesignDraft}
+              />
+            </AccordionItem>
+
+            <AccordionItem
+              id="SUMMARY"
+              title="Summary"
+              infoText={titleInfo.inletInfo}
+              selectedInputSection={selectedInputSection}
+              setSelectedInputSection={setSelectedInputSection}
+              info={info}
+              setInfo={setInfo}
+            >
+              <SummaryInputs
+                setSelectedInputSection={setSelectedInputSection}
+                inletValues={inletValues}
+                surfaceReynoldsValues={surfaceReynoldsValues}
+                meanLineType={meanLineType}
+                turbineCascadeValues={turbineCascadeValues}
+                axialTurbineValues={axialTurbineValues}
+                annulusType={annulusType}
+                numberOfRows={numberOfRows}
+                defaultValues={defaultValues}
+                fixedAxialChordValues={fixedAxialChordValues}
+                bladesValues={bladesValues}
+                nBladeValues={nBladeValues}
+              />
+            </AccordionItem>
           </section>
         </div>
       </div>
