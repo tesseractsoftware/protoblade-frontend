@@ -42,7 +42,7 @@ export const templates = {
   },
 
   turbineCascade: {
-    numberOfRows: 2,
+    numberOfRows: 1,
     inletValues: {
       Po: 1e5,
       To: 300,

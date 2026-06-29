@@ -189,6 +189,23 @@ export default function AnnulusInputs({
               </div>
             );
           })}
+          <p className="annulus_row_label">Exit Gap</p>
+
+          <div className="accordion_inputs">
+            <label>
+              <span>
+                Meridional chord aspect ratio <small>(-)</small>
+                <span className="accordion_input_mandatory"> *</span>
+              </span>
+
+              <input
+                type="number"
+                name="AR_gap"
+                value={defaultValues.AR_gap[finalGapIndex] ?? ""}
+                onChange={(e) => handledefaultValuesChange(e, finalGapIndex)}
+              />
+            </label>
+          </div>
         </div>
       )}
 
