@@ -115,9 +115,6 @@ export default function NumberOfRowsInputs({
         </div>
       )}
       <div className="accordion_controls">
-        <button type="button" disabled>
-          Back
-        </button>
         <button
           type="button"
           disabled={hasEmptyInput || hasErrors}

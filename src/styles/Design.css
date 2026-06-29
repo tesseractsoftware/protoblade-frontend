@@ -583,8 +583,11 @@
 .accordion_controls {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
     margin-top: 2rem;
+}
+
+.accordion_controls button:last-child {
+  margin-left: auto;
 }
 
 .accordion_controls button {
