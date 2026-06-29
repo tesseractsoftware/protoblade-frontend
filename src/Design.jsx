@@ -343,8 +343,8 @@ export default function Design() {
           )}
 
           {savedDesignsError && (
-            <div className="accordion_error_box">
-              <div className="accordion_error_box_title">
+            <div className="design_error_box">
+              <div className="design_error_box_title">
                 <MdOutlineErrorOutline />
                 <span>Save Limit Reached</span>
               </div>
