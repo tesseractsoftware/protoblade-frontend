@@ -175,7 +175,7 @@ export default function AnnulusInputs({
                           <FiInfo />
                           <span>Info</span>
                         </div>
-                        <p>It controls chord size relative to span.</p>
+                        <p> Ratio bewteen span and meridional chord.</p>
                       </div>
                     )}
                     <input

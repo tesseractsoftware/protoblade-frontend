@@ -312,7 +312,7 @@ export default function Design() {
                 }
               >
                 <p>
-                  Number of Rows
+                  Machine Information
                   <span
                     className="accordion_header_info_icon"
                     onClick={(e) => {
@@ -341,7 +341,7 @@ export default function Design() {
                     <FiInfo />
                     <span>Info</span>
                   </div>
-                  <p>This is the number of rows that the turbine has.</p>
+                  <p>This is high level information about the machine.</p>
                 </div>
               )}
               <div
@@ -400,9 +400,7 @@ export default function Design() {
                     <span>Info</span>
                   </div>
                   <p>
-                    The Inlet section describes the gas conditions before it
-                    enters the blade design. These values define the starting
-                    thermodynamic state of the flow.
+                    The Inlet section describes the fluid conditions upstream of the first row.
                   </p>
                 </div>
               )}
@@ -462,10 +460,7 @@ export default function Design() {
                     <span>Info</span>
                   </div>
                   <p>
-                    The Surface Reynolds Number controls the Reynolds number
-                    based on the suction surface length. In simple terms, it
-                    helps describe whether the flow behaves more like low-speed
-                    viscous flow or high-speed turbulent flow.
+                    The Surface Reynolds Number is defined using the suction surface length and machine inlet conditions.
                   </p>
                 </div>
               )}
@@ -493,7 +488,7 @@ export default function Design() {
                 }
               >
                 <p>
-                  Mean
+                  Mean Line Parameters
                   <span
                     className="accordion_header_info_icon"
                     onClick={(e) => {
@@ -523,11 +518,7 @@ export default function Design() {
                     <span>Info</span>
                   </div>
                   <p>
-                    The Mean Line section is one of the most important parts. It
-                    defines the main aerodynamic design. Instead of designing
-                    every 3D detail straight away, the solver first uses a
-                    simplified line through the machine to estimate flow angles,
-                    velocities, areas, and radii.
+                    The Mean Line section defines the main aerodynamic design parameters.
                   </p>
                 </div>
               )}
@@ -588,10 +579,8 @@ export default function Design() {
                     <span>Info</span>
                   </div>
                   <p>
-                    The Annulus section defines the physical flow passage around
-                    the machine: the space between hub and casing where the
-                    air/gas flows. It controls chord lengths, gaps, and the
-                    overall layout of the blade rows.
+                    The Annulus section defines the machine endwalls (hub and casing)
+                    , gaps between blade rows and chord lengths.
                   </p>
                 </div>
               )}
@@ -655,9 +644,7 @@ export default function Design() {
                   </div>
                   <p>
                     The Blades section controls the shape of the blade section.
-                    This is where the user adjusts thickness and camber. These
-                    values affect the blade geometry, so this section would
-                    benefit from a visual preview.
+                    This is where the user adjusts thickness and camber distrubtions. 
                   </p>
                 </div>
               )}
@@ -685,7 +672,7 @@ export default function Design() {
                 }
               >
                 <p>
-                  N Blades
+                  Blade Numbers
                   <span
                     className="accordion_header_info_icon"
                     onClick={(e) => {
@@ -715,10 +702,7 @@ export default function Design() {
                     <span>Info</span>
                   </div>
                   <p>
-                    The N Blade section controls blade count/load through the
-                    circulation coefficient. In simple terms, this helps the
-                    solver decide how many blades are needed for the desired
-                    loading.
+                    The Blade Loading section controls blade count for each row. 
                   </p>
                 </div>
               )}

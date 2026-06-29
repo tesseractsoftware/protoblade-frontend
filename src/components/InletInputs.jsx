@@ -77,8 +77,7 @@ export default function InletInputs({
                 <span>Info</span>
               </div>
               <p>
-                Total pressure at the inlet. This is the pressure the flow would
-                have if slowed down without losses. Must be above 0.
+                Total pressure at the machine inlet.  Must be above 0.
               </p>
             </div>
           )}
@@ -110,8 +109,7 @@ export default function InletInputs({
                 <span>Info</span>
               </div>
               <p>
-                Total temperature at the inlet. This is the temperature of the
-                flow including its kinetic energy effect. Must be above 0
+                Total temperature at the machine inlet. Must be above 0
               </p>
             </div>
           )}
@@ -146,9 +144,7 @@ export default function InletInputs({
                 <span>Info</span>
               </div>
               <p>
-                Specific heat capacity at constant pressure. It tells the solver
-                how much energy is needed to raise the gas temperature. Must be
-                above 0.
+                Specific heat capacity at constant pressure at machine inlet. 
               </p>
             </div>
           )}
@@ -180,9 +176,7 @@ export default function InletInputs({
                 <span>Info</span>
               </div>
               <p>
-                Ratio of specific heats. This affects compressible-flow
-                calculations such as Mach number and pressure/temperature
-                relations.
+                Ratio of specific heats of fluid at machine inlet. 
               </p>
             </div>
           )}
