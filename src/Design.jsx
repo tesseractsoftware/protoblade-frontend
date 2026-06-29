@@ -10,13 +10,13 @@ import AnnulusInputs from "./components/Inputs/AnnulusInputs";
 import NBladeInputs from "./components/Inputs/NBladeInputs";
 import SummaryInputs from "./components/Inputs/SummaryInputs";
 import { LuSparkles } from "react-icons/lu";
-import NumberOfRowsInputs from "./components/Inputs/NumberOfRowsInputs";
 import BladesInputs from "./components/Inputs/BladesInputs";
 import { templates } from "./data/designTemplates";
 import { HiOutlineTemplate } from "react-icons/hi";
 import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 import AccordionItem from "./components/AccordionItem";
 import { titleInfo } from "./data/titleInfo";
+import MachineInformationInputs from "./components/Inputs/MachineInformationInputs";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -329,7 +329,7 @@ export default function Design() {
               setInfo={setInfo}
               disabled={!isSectionUnlocked("MACHINEINFO")}
             >
-              <NumberOfRowsInputs
+              <MachineInformationInputs
                 onNext={() => unlockSectionAndGoNext("INLET")}
                 designName={designName}
                 setDesignName={setDesignName}

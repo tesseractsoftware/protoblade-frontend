@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { MdOutlineErrorOutline } from "react-icons/md";
 
-export default function NumberOfRowsInputs({
+export default function MachineInformationInputs({
   onNext,
   designName,
   setDesignName,
