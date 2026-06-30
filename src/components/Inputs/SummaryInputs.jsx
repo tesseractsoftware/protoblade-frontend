@@ -6,6 +6,7 @@ import {
   typeLabels,
   units,
 } from "../../data/summaryLabels";
+import { useNavigate } from "react-router-dom";
 
 export default function SummaryInputs({
   onBack,
@@ -23,6 +24,8 @@ export default function SummaryInputs({
   nBladeValues,
   setError,
 }) {
+  const navigate = useNavigate();
+
   const isEmptyValue = (value) => {
     return value === "" || value === null || value === undefined;
   };
@@ -69,15 +72,15 @@ export default function SummaryInputs({
         ttlHours: Number(ttlHours),
       });
 
-      console.log("Created design:", createDesign);
+      console.log("Created design:", createdDesign);
 
       localStorage.setItem(
         SAVED_DESIGN,
         JSON.stringify({
-          designId: createDesign.design_id,
-          editKey: createDesign.edit_key,
-          viewKey: createDesign.view_key,
-          expiresAt: createDesign.expires_at,
+          designId: createdDesign.design_id,
+          editKey: createdDesign.edit_key,
+          viewKey: createdDesign.view_key,
+          expiresAt: createdDesign.expires_at,
         }),
       );
 
@@ -123,8 +126,8 @@ export default function SummaryInputs({
       });
 
       const job = await submitDesignJob({
-        designId: created.design_id,
-        key: created.edit_key,
+        designId: createdDesign.design_id,
+        key: createdDesign.edit_key,
         payload: {
           inlet: {
             Po: inletValues.Po,
@@ -165,6 +168,8 @@ export default function SummaryInputs({
 
       const jobId = job.job_id;
       localStorage.setItem(SAVED_JOB, JSON.stringify({ jobId: jobId }));
+
+      navigate("/jobs");
     } catch (err) {
       console.error("Submit failed:", err);
       setError(err.message || "Failed to create design.");
