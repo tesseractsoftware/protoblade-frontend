@@ -1,3 +1,12 @@
+import { useState } from "react";
+import { createDesign, submitDesignJob } from "../../api/protobladeAPI";
+import {
+  annulusLabels,
+  meanLabels,
+  typeLabels,
+  units,
+} from "../../data/summaryLabels";
+
 export default function SummaryInputs({
   onBack,
   designName,
@@ -13,45 +22,6 @@ export default function SummaryInputs({
   bladesValues,
   nBladeValues,
 }) {
-  const meanLabels = {
-    span: "Inlet and Outlet Spans",
-    Alpha: "Inlet and Outlet Yaw angles",
-    ma2: "Exit Mach Number",
-    Yh: "Energy Loss Coefficient",
-    htr: "Inlet Hub To Tip Ratio",
-    mdot: "Mass Flow Rate",
-    rrms: "Root Mean Square Radius",
-    psi: "Stage Loading Coefficient",
-    phi2: "Rotor Inlet Flow Coefficient",
-    Ma2: "Vane Exit Mach Number",
-    fac_Ma3_rel: "Rotor Relative Mach Number Factor",
-    zeta: "Axial Velocity Ratios",
-    Ys: "Entropy Loss Coefficient",
-  };
-
-  const annulusLabels = {
-    AR_gap: "Meridional Chord Aspect Ratio",
-    AR_chord: "Span to Meridional Chord Aspect Ratio",
-    cx_gap: "Axial Gap",
-    cx_row: "Axial Chord",
-  };
-
-  const typeLabels = {
-    turbine_cascade: "Turbine Cascade",
-    axial_turbine: "Axial Turbine",
-    default: "Default",
-    fixed_axial_chord: "Fixed Axial Chord",
-  };
-
-  const units = {
-    span: "m",
-    Alpha: "deg",
-    mdot: "kg/s",
-    rrms: "m",
-    cx_gap: "m",
-    cx_row: "m",
-  };
-
   const isEmptyValue = (value) => {
     return value === "" || value === null || value === undefined;
   };
@@ -82,6 +52,129 @@ export default function SummaryInputs({
     return formatSummaryValue(
       value.split(",").map((item) => Number(item.trim())),
     );
+  };
+
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const ttlHours = 24;
+
+  const handleSubmit = async () => {
+    console.log("Submit clicked");
+    setLoading(true);
+    setError("");
+    try {
+      const created = await createDesign({
+        name: designName.trim(),
+        ttlHours: Number(ttlHours),
+      });
+
+      console.log("Created design:", created);
+
+      localStorage.setItem(
+        "protoblade-created-design",
+        JSON.stringify({
+          designId: created.design_id,
+          editKey: created.edit_key,
+          viewKey: created.view_key,
+          expiresAt: created.expires_at,
+        }),
+      );
+
+      console.log(
+        "Design created and saved to localStorage. Design id is " +
+          created.design_id,
+      );
+
+      const selectedMeanLine =
+        meanLineType === "turbine_cascade"
+          ? {
+              type: "turbine_cascade",
+              span: turbineCascadeValues.span,
+              Alpha: turbineCascadeValues.Alpha,
+              Ma2: turbineCascadeValues.Ma2,
+              Yh: turbineCascadeValues.Yh,
+              htr: turbineCascadeValues.htr,
+            }
+          : {
+              type: "axial_turbine",
+              mdot: axialTurbineValues.mdot,
+              rrms: axialTurbineValues.rrms,
+              psi: axialTurbineValues.psi,
+              phi2: axialTurbineValues.phi2,
+              Ma2: axialTurbineValues.Ma2,
+              facMa3_rel: axialTurbineValues.facMa3_rel,
+              zeta: axialTurbineValues.zeta,
+              Ys: axialTurbineValues.Ys,
+            };
+
+      const selectedAnnulus =
+        annulusType === "default"
+          ? {
+              AR_gap: defaultValues.AR_gap,
+              AR_chord: defaultValues.AR_chord,
+            }
+          : {
+              cx_gap: fixedAxialChordValues.cx_gap,
+              cx_row: fixedAxialChordValues.cx_row,
+            };
+
+      const blades = bladesValues.map((blade) => {
+        return {
+          spf: Number(blade.spf),
+          thick: blade.thick.split(",").map((value) => Number(value.trim())),
+          camber: blade.camber.split(",").map((value) => Number(value.trim())),
+        };
+      });
+
+      const job = await submitDesignJob({
+        designId: created.design_id,
+        key: created.edit_key,
+        payload: {
+          inlet: {
+            Po: inletValues.Po,
+            To: inletValues.To,
+            cp: inletValues.cp,
+            gamma: inletValues.gamma,
+          },
+          Re_surf: surfaceReynoldsValues.Re_surf,
+          mean_line: selectedMeanLine,
+          annulus: selectedAnnulus,
+          blades: blades,
+          mesh: {
+            type: "h",
+            AR_cusp: 2.0,
+            ni_cusp: 5,
+            yplus: 30.0,
+            resolution_factor: 0.5,
+          },
+          nblade: nBladeValues,
+          solver: {
+            type: "ember",
+            n_step: 2000,
+            n_step_avg: 500,
+          },
+          post_process: [
+            {
+              type: "sections",
+            },
+            {
+              type: "contour",
+              coord: "spf",
+              value: 0.5,
+              variable: "Ma_rel",
+            },
+          ],
+        },
+      });
+
+      console.log("Job return:" + job);
+      const nextJobId = job.job_id || job.id;
+    } catch (err) {
+      console.error("Submit failed:", err);
+      setError(err.message || "Failed to create design.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -239,8 +332,11 @@ export default function SummaryInputs({
         <button type="button" onClick={onBack}>
           Back
         </button>
-        <button type="button">Submit</button>
+        <button type="button" onClick={handleSubmit}>
+          Submit
+        </button>
       </div>
+      {error && <div>error</div>}
     </div>
   );
 }
