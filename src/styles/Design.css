@@ -1,3 +1,71 @@
+main {
+  position: relative;
+}
+
+.design_main_error_box {
+  position: sticky;
+  top: 5rem;
+  z-index: 20;
+
+  display: flex;
+  justify-content: space-between;
+
+  border-radius: var(--radius-md);
+
+  margin: 0rem auto;
+  max-width: 1100px;
+  padding: 1rem 1.25rem;
+
+  background-color: #fb2c36;
+  color: white;
+
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.design_main_error_content strong {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.design_main_error_content p {
+  margin: 0;
+  color: #fff5f5;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.design_main_error_close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.7rem;
+  height: 2.7rem;
+
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: white;
+
+  font-size: 1.4rem;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.design_main_error_close:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: scale(1.05);
+}
+
+.design_main_error_close:active {
+  transform: scale(0.95);
+}
+
 .saved_designs_section {
   display: flex;
   justify-content: center;
@@ -794,4 +862,5 @@
   left: auto;
   right: 0;
 }
+
 

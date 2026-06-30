@@ -18,6 +18,7 @@ import AccordionItem from "./components/AccordionItem";
 import { titleInfo } from "./data/titleInfo";
 import MachineInformationInputs from "./components/Inputs/MachineInformationInputs";
 import { MdOutlineErrorOutline } from "react-icons/md";
+import { IoClose } from "react-icons/io5";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -47,6 +48,8 @@ export default function Design() {
 
   const [designName, setDesignName] = useState("");
   const [numberOfRows, setNumberOfRows] = useState("");
+
+  const [error, setError] = useState("");
 
   //Inlet Values
   const [inletValues, setInletValues] = useState({
@@ -226,6 +229,21 @@ export default function Design() {
   return (
     <main>
       <NavigationBar />
+      {error && (
+        <div className="design_main_error_box">
+          <div>
+            <strong>Something went wrong.</strong>
+            <p>{error}</p>
+          </div>
+          <button
+            type="button"
+            className="design_main_error_close"
+            onClick={() => setError("")}
+          >
+            <IoClose />
+          </button>
+        </div>
+      )}
       {Object.keys(savedDesigns).length > 0 && (
         <div className="saved_designs_section">
           <div
@@ -520,6 +538,7 @@ export default function Design() {
                 fixedAxialChordValues={fixedAxialChordValues}
                 bladesValues={bladesValues}
                 nBladeValues={nBladeValues}
+                setError={setError}
               />
             </AccordionItem>
           </section>

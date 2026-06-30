@@ -21,6 +21,7 @@ export default function SummaryInputs({
   fixedAxialChordValues,
   bladesValues,
   nBladeValues,
+  setError,
 }) {
   const isEmptyValue = (value) => {
     return value === "" || value === null || value === undefined;
@@ -54,35 +55,30 @@ export default function SummaryInputs({
     );
   };
 
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const ttlHours = 24;
+  const SAVED_DESIGN = "protoblade-saved-design";
+  const SAVED_JOB = "protoblade-saved-job";
 
   const handleSubmit = async () => {
-    console.log("Submit clicked");
     setLoading(true);
     setError("");
     try {
-      const created = await createDesign({
+      const createdDesign = await createDesign({
         name: designName.trim(),
         ttlHours: Number(ttlHours),
       });
 
-      console.log("Created design:", created);
+      console.log("Created design:", createDesign);
 
       localStorage.setItem(
-        "protoblade-created-design",
+        SAVED_DESIGN,
         JSON.stringify({
-          designId: created.design_id,
-          editKey: created.edit_key,
-          viewKey: created.view_key,
-          expiresAt: created.expires_at,
+          designId: createDesign.design_id,
+          editKey: createDesign.edit_key,
+          viewKey: createDesign.view_key,
+          expiresAt: createDesign.expires_at,
         }),
-      );
-
-      console.log(
-        "Design created and saved to localStorage. Design id is " +
-          created.design_id,
       );
 
       const selectedMeanLine =
@@ -167,8 +163,8 @@ export default function SummaryInputs({
         },
       });
 
-      console.log("Job return:" + job);
-      const nextJobId = job.job_id || job.id;
+      const jobId = job.job_id;
+      localStorage.setItem(SAVED_JOB, JSON.stringify({ jobId: jobId }));
     } catch (err) {
       console.error("Submit failed:", err);
       setError(err.message || "Failed to create design.");
@@ -332,11 +328,10 @@ export default function SummaryInputs({
         <button type="button" onClick={onBack}>
           Back
         </button>
-        <button type="button" onClick={handleSubmit}>
-          Submit
+        <button type="button" onClick={handleSubmit} disabled={loading}>
+          {loading ? "Submitting..." : "Submit"}
         </button>
       </div>
-      {error && <div>error</div>}
     </div>
   );
 }
