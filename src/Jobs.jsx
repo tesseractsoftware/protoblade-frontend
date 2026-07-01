@@ -1,12 +1,41 @@
 import { useEffect, useState } from "react";
 import NavigationBar from "./components/NavigationBar";
 import "./styles/Job.css";
+import { getJobStatus } from "./api/protobladeAPI";
 
 export default function Jobs() {
   const [userJobs, setUserJobs] = useState({});
 
-  const userSavedJobs = localStorage.getItem("protoblade-saved-job");
-  console.log(userSavedJobs);
+  useEffect(() => {
+    async function loadJobs() {
+      try {
+        const userSavedJobs = JSON.parse(
+          localStorage.getItem("protoblade-saved-job"),
+        );
+
+        const jobEntries = Object.entries(userSavedJobs);
+
+        if (jobEntries === 0) {
+          setUserJobs({});
+          console.log("No user jobs to show");
+          return;
+        }
+
+        const jobs = await Promise.all(
+          jobEntries.map(async ([designKey, jobId]) => {
+            const jobStatus = await getJobStatus({ jobId });
+
+            return [designKey, jobStatus];
+          }),
+        );
+        setUserJobs(Object.fromEntries(jobs));
+        console.log(userJobs);
+      } catch (error) {
+        console.log(error);
+      }
+    }
+    loadJobs();
+  }, []);
 
   return (
     <main>
