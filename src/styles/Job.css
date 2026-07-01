@@ -1,3 +1,95 @@
-.job {
-    margin: 1rem 1rem;
+.jobs {
+    margin: 1.5rem 2rem;
+}
+
+.jobs_title {
+    font-weight: 500;
+    font-size: 2rem;
+}
+
+.jobs_description {
+    color: var( --colour-text-secondary);
+}
+
+.job_items {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+
+}
+
+.jobs_heading {
+   background-color: #f1f2f5; 
+   border-top-left-radius: var(--radius-card);
+   border-top-right-radius: var(--radius-card);
+   border: 1px solid var(--colour-border);
+
+   padding: 1.5rem 1.5rem 1.5rem 1.5rem;
+}
+
+.job_item{ 
+    display: grid;
+    grid-template-columns: 120px 1fr 1.4fr;
+    align-items: center;
+    gap: 1rem;
+
+    border-bottom: 1px solid var(--colour-border);
+    padding: 1rem 1.25rem;
+    
+    transition: background-color 0.2s ease;
+}
+
+
+.status_badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+
+  width: 100px;
+}
+
+.status_queued {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+}
+
+.status_running {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+}
+
+.status_succeeded {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.status_failed {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+.job_name {
+    font-size: 1rem;
+    font-weight: 600;
+
+    align-content: center;
+}
+
+.job_information {
+    
+}
+
+.job_id {
+    color: var(--colour-text-secondary);
 }

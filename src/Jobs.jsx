@@ -3,6 +3,13 @@ import NavigationBar from "./components/NavigationBar";
 import "./styles/Job.css";
 import { getJobStatus } from "./api/protobladeAPI";
 
+const statuses = {
+  queued: { className: "status_queued" },
+  running: { className: "status_running" },
+  succeeded: { className: "status_succeeded" },
+  failed: { className: "status_failed" },
+};
+
 export default function Jobs() {
   const [userJobs, setUserJobs] = useState({});
 
@@ -29,7 +36,7 @@ export default function Jobs() {
           }),
         );
 
-        console.log("Jobs Fetched: ", jobs);
+        console.log("Jobs Fetched: ", Object.fromEntries(jobs));
         setUserJobs(Object.fromEntries(jobs));
       } catch (error) {
         console.log(error);
@@ -41,8 +48,43 @@ export default function Jobs() {
   return (
     <main>
       <NavigationBar />
-      <div className="job">
-        <h2>All Jobs</h2>
+      <div className="jobs">
+        <h2 className="jobs_title">Jobs</h2>
+        <p className="jobs_description">
+          All designs that have been submitted for jobs
+        </p>
+        <div className="job_items">
+          <div className="jobs_heading">
+            <p>No. of Jobs: {Object.keys(userJobs).length}</p>
+          </div>
+          {Object.entries(userJobs).map(([name, item]) => (
+            <div className="job_item" key={item.job_id}>
+              <span
+                className={`status_badge ${statuses[item.status].className}`}
+              >
+                {item.status}
+              </span>
+              <div>
+                <p className="job_name">{name}</p>
+              </div>
+              <div className="job_meta">
+                <p>
+                  Design ID: <span className="job_id">{item.design_id}</span>
+                </p>
+                <p>
+                  Job ID: <span className="job_id">{item.job_id}</span>
+                </p>
+              </div>
+              <div>
+                {item.status === "running" && item.progress_pct !== null && (
+                  <p className="job_progress">
+                    {item.progress_message} ({item.progress_pct}%)
+                  </p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </main>
   );
