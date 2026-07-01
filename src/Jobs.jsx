@@ -68,18 +68,25 @@ export default function Jobs() {
                 <p className="job_name">{name}</p>
               </div>
               <div className="job_meta">
-                <p>
-                  Design ID: <span className="job_id">{item.design_id}</span>
-                </p>
-                <p>
-                  Job ID: <span className="job_id">{item.job_id}</span>
-                </p>
+                <span className="job_meta_label">Design ID</span>
+                <span className="job_id">{item.design_id}</span>
               </div>
-              <div>
-                {item.status === "running" && item.progress_pct !== null && (
+
+              <div className="job_meta">
+                <span className="job_meta_label">Job ID</span>
+                <span className="job_id">{item.job_id}</span>
+              </div>
+              <div className="job_progress_area">
+                {item.status === "running" && item.progress_pct !== null ? (
                   <p className="job_progress">
                     {item.progress_message} ({item.progress_pct}%)
                   </p>
+                ) : item.status === "failed" ? (
+                  <p className="job_error">Failed</p>
+                ) : item.status === "succeeded" ? (
+                  <p className="job_success">Complete</p>
+                ) : (
+                  <p className="job_waiting">Waiting</p>
                 )}
               </div>
             </div>
