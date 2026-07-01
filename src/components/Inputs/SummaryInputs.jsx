@@ -109,7 +109,7 @@ export default function SummaryInputs({
               psi: axialTurbineValues.psi,
               phi2: axialTurbineValues.phi2,
               Ma2: axialTurbineValues.Ma2,
-              facMa3_rel: axialTurbineValues.facMa3_rel,
+              fac_Ma3_rel: axialTurbineValues.fac_Ma3_rel,
               zeta: axialTurbineValues.zeta,
               Ys: axialTurbineValues.Ys,
             };
@@ -143,7 +143,7 @@ export default function SummaryInputs({
             cp: inletValues.cp,
             gamma: inletValues.gamma,
           },
-          Re_surf: surfaceReynoldsValues.Re_surf,
+          Re_surf: surfaceReynoldsValues.re_surf,
           mean_line: selectedMeanLine,
           annulus: selectedAnnulus,
           blades: blades,

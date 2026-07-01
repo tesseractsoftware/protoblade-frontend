@@ -15,7 +15,7 @@ export default function Jobs() {
 
         const jobEntries = Object.entries(userSavedJobs);
 
-        if (jobEntries === 0) {
+        if (jobEntries.length === 0) {
           setUserJobs({});
           console.log("No user jobs to show");
           return;
@@ -28,8 +28,9 @@ export default function Jobs() {
             return [designKey, jobStatus];
           }),
         );
+
+        console.log("Jobs Fetched: ", jobs);
         setUserJobs(Object.fromEntries(jobs));
-        console.log(userJobs);
       } catch (error) {
         console.log(error);
       }
