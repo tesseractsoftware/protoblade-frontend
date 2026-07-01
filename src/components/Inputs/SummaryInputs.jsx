@@ -74,15 +74,23 @@ export default function SummaryInputs({
 
       console.log("Created design:", createdDesign);
 
-      localStorage.setItem(
-        SAVED_DESIGN,
-        JSON.stringify({
-          designId: createdDesign.design_id,
-          editKey: createdDesign.edit_key,
-          viewKey: createdDesign.view_key,
-          expiresAt: createdDesign.expires_at,
-        }),
-      );
+      const designObject = {
+        designId: createdDesign.design_id,
+        editKey: createdDesign.edit_key,
+        viewKey: createdDesign.view_key,
+        expiresAt: createdDesign.expires_at,
+      };
+
+      const savedDesigns = JSON.parse(localStorage.getItem(SAVED_DESIGN)) || {};
+
+      const designKey = designName.trim().toLowerCase().replace(/\s+/g, "-");
+
+      const updatedSavedDesigns = {
+        ...savedDesigns,
+        [designKey]: designObject,
+      };
+
+      localStorage.setItem(SAVED_DESIGN, JSON.stringify(updatedSavedDesigns));
 
       const selectedMeanLine =
         meanLineType === "turbine_cascade"
@@ -167,7 +175,15 @@ export default function SummaryInputs({
       });
 
       const jobId = job.job_id;
-      localStorage.setItem(SAVED_JOB, JSON.stringify({ jobId: jobId }));
+
+      const savedJobs = JSON.parse(localStorage.getItem(SAVED_JOB)) || {};
+
+      const updatedSavedJobs = {
+        ...savedJobs,
+        [designName]: jobId,
+      };
+
+      localStorage.setItem(SAVED_JOB, JSON.stringify(updatedSavedJobs));
 
       navigate("/jobs");
     } catch (err) {
