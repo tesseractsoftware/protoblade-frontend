@@ -27,12 +27,12 @@ export default function Jobs() {
   const [userJobs, setUserJobs] = useState({});
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [showSpinner, setShowSpinner] = useState(false);
 
   useEffect(() => {
     async function loadJobs() {
-      const timeout = 
+      const spinnerTimer = setTimeout(() => setShowSpinner(true), 300);
       try {
-        setLoading(true);
         const userSavedJobs =
           JSON.parse(localStorage.getItem("protoblade-saved-job")) ?? {};
 
@@ -72,6 +72,8 @@ export default function Jobs() {
         console.log(errors);
       } finally {
         setLoading(false);
+        clearTimeout(spinnerTimer);
+        setShowSpinner(false);
       }
     }
     loadJobs();
@@ -86,11 +88,15 @@ export default function Jobs() {
           All designs that have been submitted for jobs
         </p>
         <div className="job_items">
-          <div className="jobs_heading"/>
+          <div className="jobs_heading" />
           {loading ? (
-            <div className="loading_section">
-              <div className="loading_spinner" />
-            </div>
+            showSpinner ? (
+              <div className="loading_section">
+                <div className="loading_spinner" />
+              </div>
+            ) : (
+              <div className="loading_section" />
+            )
           ) : Object.keys(userJobs).length === 0 ? (
             <div className="jobs_empty_state">
               <div className="jobs_empty_icon">
