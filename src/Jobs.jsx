@@ -2,18 +2,7 @@ import { useEffect, useState } from "react";
 import NavigationBar from "./components/NavigationBar";
 import "./styles/Job.css";
 import { getJobStatus } from "./api/protobladeAPI";
-import {
-  IoRefresh,
-  IoTimeOutline,
-  IoSync,
-  IoCheckmarkCircle,
-  IoCloseCircle,
-  IoBugOutline,
-  IoTerminalOutline,
-  IoBriefcaseOutline,
-  IoAlertCircleOutline,
-  IoSearch,
-} from "react-icons/io5";
+import { IoAlertCircleOutline, IoSearch } from "react-icons/io5";
 import { FiInbox } from "react-icons/fi";
 
 const statuses = {
@@ -74,7 +63,7 @@ export default function Jobs() {
               const jobStatus = await getJobStatus({ jobId });
 
               return [designKey, jobStatus];
-            } catch (error) {
+            } catch {
               return [
                 designKey,
                 {
@@ -94,7 +83,8 @@ export default function Jobs() {
         console.log("Jobs Fetched: ", Object.fromEntries(jobs));
         setUserJobs(Object.fromEntries(jobs));
       } catch (error) {
-        console.log(errors);
+        setError("Could not load your jobs. Please try again.");
+        console.log(error);
       } finally {
         setLoading(false);
         clearTimeout(spinnerTimer);
@@ -105,7 +95,7 @@ export default function Jobs() {
   }, []);
 
   useEffect(() => {
-    const jobsToPoll = Object.entries(userJobs).filter(([key, item]) => {
+    const jobsToPoll = Object.entries(userJobs).filter(([, item]) => {
       return STATUSES_TO_POLL.includes(item.status);
     });
 
@@ -120,11 +110,11 @@ export default function Jobs() {
             const updatedJobStatus = await getJobStatus({ jobId: item.job_id });
 
             return [designKey, updatedJobStatus];
-          } catch (error) {
+          } catch {
             return [
               designKey,
               {
-                job_id: item.job_Id,
+                job_id: item.job_id,
                 design_id: null,
                 status: "not_found",
                 progress_message: null,
@@ -160,6 +150,12 @@ export default function Jobs() {
       <NavigationBar />
       <div className="jobs">
         <div className="job_top">
+          {error && (
+            <div className="jobs_error">
+              <IoAlertCircleOutline />
+              <p>{error}</p>
+            </div>
+          )}
           <div>
             <h2 className="jobs_title">Jobs</h2>
             <p className="jobs_description">
