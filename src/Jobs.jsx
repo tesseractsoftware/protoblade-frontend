@@ -101,7 +101,7 @@ export default function Jobs() {
             return [
               designKey,
               {
-                job_id: jobId,
+                job_id: item.job_Id,
                 design_id: null,
                 status: "not_found",
                 progress_message: null,
@@ -118,7 +118,16 @@ export default function Jobs() {
         ...prevUserJobs,
         ...Object.fromEntries(updatedJobs),
       }));
+
+      const stillHasJobsToPoll = Object.values(userJobs).some((jobs) =>
+        STATUSES_TO_POLL.includes(jobs.status),
+      );
+
+      if (!stillHasJobsToPoll) {
+        clearInterval(intervalId);
+      }
     }, 1000);
+    return () => clearInterval(intervalId);
   }, [userJobs]);
 
   return (
@@ -165,9 +174,9 @@ export default function Jobs() {
                   <span className="job_id">{item.job_id}</span>
                 </div>
                 <div className="job_progress_area">
-                  {item.progress_pct !== null ? (
+                  {item.status === "running" ? (
                     <p className="job_progress">
-                      {item.progress_message} ({item.progress_pct}%)
+                      In Progress: {item.progress_pct}%
                     </p>
                   ) : item.status === "failed" ? (
                     <p className="job_error">{item.error || "Failed"}</p>
