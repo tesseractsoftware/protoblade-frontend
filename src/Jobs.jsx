@@ -119,6 +119,8 @@ export default function Jobs() {
         ...Object.fromEntries(updatedJobs),
       }));
 
+      console.log(userJobs);
+
       const stillHasJobsToPoll = Object.values(userJobs).some((jobs) =>
         STATUSES_TO_POLL.includes(jobs.status),
       );
@@ -139,7 +141,12 @@ export default function Jobs() {
           All designs that have been submitted for jobs
         </p>
         <div className="job_items">
-          <div className="jobs_heading" />
+          <div className="jobs_heading">
+            <span>Status</span>
+            <span>Design Name</span>
+            <span>Job ID</span>
+            <span>Progress</span>{" "}
+          </div>
           {loading ? (
             showSpinner ? (
               <div className="loading_section">
@@ -158,38 +165,49 @@ export default function Jobs() {
               <a href="/design">Create your design</a>
             </div>
           ) : (
-            Object.entries(userJobs).map(([name, item]) => (
-              <div className="job_item" key={item.job_id}>
-                <span
-                  className={`status_badge ${statuses[item.status].className}`}
-                >
-                  {item.status === "not_found" ? "Error" : item.status}
-                </span>
-                <div>
-                  <p className="job_name">{name}</p>
-                </div>
+            Object.entries(userJobs).map(([name, item]) => {
+              const status = item.status?.toLowerCase();
+              const progressPct = item.progress_pct;
+              const hasProgress =
+                progressPct !== null && progressPct !== undefined;
 
-                <div className="job_meta">
-                  <span className="job_meta_label">Job ID</span>
-                  <span className="job_id">{item.job_id}</span>
+              return (
+                <div className="job_item" key={item.job_id}>
+                  <span
+                    className={`status_badge ${statuses[item.status].className}`}
+                  >
+                    {status === "not_found" ? "Error" : status}
+                  </span>
+                  <div>
+                    <p className="job_name">{name}</p>
+                  </div>
+
+                  <div className="job_meta">
+                    <span className="job_id">{item.job_id}</span>
+                  </div>
+                  <div className="job_progress_area">
+                    {status === "running" ? (
+                      <p className="job_progress">
+                        {"In progress"}
+                        {hasProgress ? `: ${progressPct}%` : ""}
+                      </p>
+                    ) : status === "queued" ? (
+                      <p className="job_waiting">Waiting to start</p>
+                    ) : status === "failed" ? (
+                      <p className="job_error">{item.error || "Failed"}</p>
+                    ) : status === "not_found" ? (
+                      <p className="job_error">
+                        {item.error || "This job could not be found."}
+                      </p>
+                    ) : status === "succeeded" ? (
+                      <p className="job_success">Complete</p>
+                    ) : (
+                      <p className="job_waiting">Waiting</p>
+                    )}
+                  </div>
                 </div>
-                <div className="job_progress_area">
-                  {item.status === "running" ? (
-                    <p className="job_progress">
-                      In Progress: {item.progress_pct}%
-                    </p>
-                  ) : item.status === "failed" ? (
-                    <p className="job_error">{item.error || "Failed"}</p>
-                  ) : item.status === "not_found" ? (
-                    <p className="job_error">{item.error}</p>
-                  ) : item.status === "succeeded" ? (
-                    <p className="job_success">Complete</p>
-                  ) : (
-                    <p className="job_waiting">Waiting</p>
-                  )}
-                </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       </div>

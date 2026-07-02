@@ -19,12 +19,23 @@
 }
 
 .jobs_heading {
-   background-color: var(--colour-bg-soft-blue); 
-   border-top-left-radius: var(--radius-card);
-   border-top-right-radius: var(--radius-card);
-   border: 1px solid var(--colour-border);
+  display: grid;
+  grid-template-columns: 130px 1fr 1.4fr 1.4fr;
+  align-items: center;
+  gap: 1rem;
 
-   padding: 1.5rem 1.5rem 1.5rem 1.5rem;
+  padding: 0.9rem 1.25rem;
+
+  background-color: #f8fafc;
+  border: 1px solid var(--colour-border);
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .job_item{ 
