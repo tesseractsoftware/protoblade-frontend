@@ -2,12 +2,25 @@ import { useEffect, useState } from "react";
 import NavigationBar from "./components/NavigationBar";
 import "./styles/Job.css";
 import { getJobStatus } from "./api/protobladeAPI";
+import {
+  IoRefresh,
+  IoTimeOutline,
+  IoSync,
+  IoCheckmarkCircle,
+  IoCloseCircle,
+  IoBugOutline,
+  IoTerminalOutline,
+  IoBriefcaseOutline,
+  IoAlertCircleOutline,
+} from "react-icons/io5";
+import { FiInbox } from "react-icons/fi";
 
 const statuses = {
   queued: { className: "status_queued" },
   running: { className: "status_running" },
   succeeded: { className: "status_succeeded" },
   failed: { className: "status_failed" },
+  not_found: { className: "status_failed" },
 };
 
 export default function Jobs() {
@@ -16,30 +29,43 @@ export default function Jobs() {
   useEffect(() => {
     async function loadJobs() {
       try {
-        const userSavedJobs = JSON.parse(
-          localStorage.getItem("protoblade-saved-job"),
-        );
+        const userSavedJobs =
+          JSON.parse(localStorage.getItem("protoblade-saved-job")) ?? {};
 
         const jobEntries = Object.entries(userSavedJobs);
 
         if (jobEntries.length === 0) {
           setUserJobs({});
-          console.log("No user jobs to show");
           return;
         }
 
         const jobs = await Promise.all(
           jobEntries.map(async ([designKey, jobId]) => {
-            const jobStatus = await getJobStatus({ jobId });
+            try {
+              const jobStatus = await getJobStatus({ jobId });
 
-            return [designKey, jobStatus];
+              return [designKey, jobStatus];
+            } catch (error) {
+              return [
+                designKey,
+                {
+                  job_id: jobId,
+                  design_id: null,
+                  status: "not_found",
+                  progress_message: null,
+                  progress_pct: null,
+                  error:
+                    "This job could not be found. It may have expired or been deleted.",
+                },
+              ];
+            }
           }),
         );
 
         console.log("Jobs Fetched: ", Object.fromEntries(jobs));
         setUserJobs(Object.fromEntries(jobs));
       } catch (error) {
-        console.log(error);
+        console.log(errors);
       }
     }
     loadJobs();
@@ -54,43 +80,50 @@ export default function Jobs() {
           All designs that have been submitted for jobs
         </p>
         <div className="job_items">
-          <div className="jobs_heading">
-            <p>No. of Jobs: {Object.keys(userJobs).length}</p>
-          </div>
-          {Object.entries(userJobs).map(([name, item]) => (
-            <div className="job_item" key={item.job_id}>
-              <span
-                className={`status_badge ${statuses[item.status].className}`}
-              >
-                {item.status}
-              </span>
-              <div>
-                <p className="job_name">{name}</p>
+          <div className="jobs_heading"></div>
+          {Object.keys(userJobs).length === 0 ? (
+            <div className="jobs_empty_state">
+              <div className="jobs_empty_icon">
+                <FiInbox />
               </div>
-              <div className="job_meta">
-                <span className="job_meta_label">Design ID</span>
-                <span className="job_id">{item.design_id}</span>
-              </div>
-
-              <div className="job_meta">
-                <span className="job_meta_label">Job ID</span>
-                <span className="job_id">{item.job_id}</span>
-              </div>
-              <div className="job_progress_area">
-                {item.status === "running" && item.progress_pct !== null ? (
-                  <p className="job_progress">
-                    {item.progress_message} ({item.progress_pct}%)
-                  </p>
-                ) : item.status === "failed" ? (
-                  <p className="job_error">Failed</p>
-                ) : item.status === "succeeded" ? (
-                  <p className="job_success">Complete</p>
-                ) : (
-                  <p className="job_waiting">Waiting</p>
-                )}
-              </div>
+              <h2>No Jobs Yet</h2>
+              <p>When you submit a design, the job status will appear here.</p>
+              <a href="/design">Create your design</a>
             </div>
-          ))}
+          ) : (
+            Object.entries(userJobs).map(([name, item]) => (
+              <div className="job_item" key={item.job_id}>
+                <span
+                  className={`status_badge ${statuses[item.status].className}`}
+                >
+                  {item.status === "not_found" ? "Error" : item.status}
+                </span>
+                <div>
+                  <p className="job_name">{name}</p>
+                </div>
+
+                <div className="job_meta">
+                  <span className="job_meta_label">Job ID</span>
+                  <span className="job_id">{item.job_id}</span>
+                </div>
+                <div className="job_progress_area">
+                  {item.status === "running" && item.progress_pct !== null ? (
+                    <p className="job_progress">
+                      {item.progress_message} ({item.progress_pct}%)
+                    </p>
+                  ) : item.status === "failed" ? (
+                    <p className="job_error">{item.error || "Failed"}</p>
+                  ) : item.status === "not_found" ? (
+                    <p className="job_error">{item.error}</p>
+                  ) : item.status === "succeeded" ? (
+                    <p className="job_success">Complete</p>
+                  ) : (
+                    <p className="job_waiting">Waiting</p>
+                  )}
+                </div>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </main>
