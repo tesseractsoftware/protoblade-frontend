@@ -25,10 +25,14 @@ const statuses = {
 
 export default function Jobs() {
   const [userJobs, setUserJobs] = useState({});
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadJobs() {
+      const timeout = 
       try {
+        setLoading(true);
         const userSavedJobs =
           JSON.parse(localStorage.getItem("protoblade-saved-job")) ?? {};
 
@@ -66,6 +70,8 @@ export default function Jobs() {
         setUserJobs(Object.fromEntries(jobs));
       } catch (error) {
         console.log(errors);
+      } finally {
+        setLoading(false);
       }
     }
     loadJobs();
@@ -80,8 +86,12 @@ export default function Jobs() {
           All designs that have been submitted for jobs
         </p>
         <div className="job_items">
-          <div className="jobs_heading"></div>
-          {Object.keys(userJobs).length === 0 ? (
+          <div className="jobs_heading"/>
+          {loading ? (
+            <div className="loading_section">
+              <div className="loading_spinner" />
+            </div>
+          ) : Object.keys(userJobs).length === 0 ? (
             <div className="jobs_empty_state">
               <div className="jobs_empty_icon">
                 <FiInbox />
