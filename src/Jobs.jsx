@@ -23,6 +23,8 @@ const statuses = {
   not_found: { className: "status_failed" },
 };
 
+const STATUSES_TO_POLL = ["queued", "running"];
+
 export default function Jobs() {
   const [userJobs, setUserJobs] = useState({});
   const [error, setError] = useState("");
@@ -79,6 +81,46 @@ export default function Jobs() {
     loadJobs();
   }, []);
 
+  useEffect(() => {
+    const jobsToPoll = Object.entries(userJobs).filter(([key, item]) => {
+      return STATUSES_TO_POLL.includes(item.status);
+    });
+
+    if (jobsToPoll.length === 0) return;
+
+    const intervalId = setInterval(async () => {
+      console.log("Tick");
+
+      const updatedJobs = await Promise.all(
+        jobsToPoll.map(async ([designKey, item]) => {
+          try {
+            const updatedJobStatus = await getJobStatus({ jobId: item.job_id });
+
+            return [designKey, updatedJobStatus];
+          } catch (error) {
+            return [
+              designKey,
+              {
+                job_id: jobId,
+                design_id: null,
+                status: "not_found",
+                progress_message: null,
+                progress_pct: null,
+                error:
+                  "This job could not be found. It may have expired or been deleted.",
+              },
+            ];
+          }
+        }),
+      );
+
+      setUserJobs((prevUserJobs) => ({
+        ...prevUserJobs,
+        ...Object.fromEntries(updatedJobs),
+      }));
+    }, 1000);
+  }, [userJobs]);
+
   return (
     <main>
       <NavigationBar />
@@ -123,7 +165,7 @@ export default function Jobs() {
                   <span className="job_id">{item.job_id}</span>
                 </div>
                 <div className="job_progress_area">
-                  {item.status === "running" && item.progress_pct !== null ? (
+                  {item.progress_pct !== null ? (
                     <p className="job_progress">
                       {item.progress_message} ({item.progress_pct}%)
                     </p>
