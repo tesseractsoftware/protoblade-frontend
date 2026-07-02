@@ -12,6 +12,7 @@ import {
   IoTerminalOutline,
   IoBriefcaseOutline,
   IoAlertCircleOutline,
+  IoSearch,
 } from "react-icons/io5";
 import { FiInbox } from "react-icons/fi";
 
@@ -30,6 +31,28 @@ export default function Jobs() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [showSpinner, setShowSpinner] = useState(false);
+
+  const [inputText, setInputText] = useState("");
+
+  const onChangeFilter = (e) => {
+    setInputText(e.target.value);
+    console.log(e.target.value);
+  };
+
+  const filteredJobs =
+    inputText.trim() === ""
+      ? userJobs
+      : Object.fromEntries(
+          Object.entries(userJobs).filter(([name, item]) => {
+            const searchText = inputText.toLowerCase();
+
+            return (
+              name.toLowerCase().includes(searchText) ||
+              item.job_id?.toLowerCase().includes(searchText) ||
+              item.status?.toLowerCase().includes(searchText)
+            );
+          }),
+        );
 
   useEffect(() => {
     async function loadJobs() {
@@ -136,10 +159,23 @@ export default function Jobs() {
     <main>
       <NavigationBar />
       <div className="jobs">
-        <h2 className="jobs_title">Jobs</h2>
-        <p className="jobs_description">
-          All designs that have been submitted for jobs
-        </p>
+        <div className="job_top">
+          <div>
+            <h2 className="jobs_title">Jobs</h2>
+            <p className="jobs_description">
+              All designs that have been submitted for jobs
+            </p>
+          </div>
+          <div className="job_search">
+            <IoSearch />
+            <input
+              type="text"
+              placeholder="Search..."
+              value={inputText}
+              onChange={onChangeFilter}
+            />
+          </div>
+        </div>
         <div className="job_items">
           <div className="jobs_heading">
             <span>Status</span>
@@ -155,7 +191,7 @@ export default function Jobs() {
             ) : (
               <div className="loading_section" />
             )
-          ) : Object.keys(userJobs).length === 0 ? (
+          ) : Object.keys(filteredJobs).length === 0 ? (
             <div className="jobs_empty_state">
               <div className="jobs_empty_icon">
                 <FiInbox />
@@ -165,7 +201,7 @@ export default function Jobs() {
               <a href="/design">Create your design</a>
             </div>
           ) : (
-            Object.entries(userJobs).map(([name, item]) => {
+            Object.entries(filteredJobs).map(([name, item]) => {
               const status = item.status?.toLowerCase();
               const progressPct = item.progress_pct;
               const hasProgress =
@@ -182,7 +218,7 @@ export default function Jobs() {
                     <p className="job_name">{name}</p>
                   </div>
 
-                  <div className="job_meta">
+                  <div>
                     <span className="job_id">{item.job_id}</span>
                   </div>
                   <div className="job_progress_area">
