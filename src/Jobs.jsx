@@ -146,6 +146,19 @@ export default function Jobs() {
     return () => clearInterval(intervalId);
   }, [userJobs]);
 
+  const formatDate = (dateString) => {
+    if (!dateString) return "Not started";
+
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    }).format(new Date(dateString));
+  };
+
   return (
     <main>
       <NavigationBar />
@@ -178,7 +191,8 @@ export default function Jobs() {
             <span>Status</span>
             <span>Design Name</span>
             <span>Job ID</span>
-            <span>Progress</span>{" "}
+            <span>Data Submitted</span>
+            <span>Progress</span>
           </div>
           {loading ? (
             showSpinner ? (
@@ -221,6 +235,9 @@ export default function Jobs() {
 
                   <div>
                     <span className="job_id">{item.job_id}</span>
+                  </div>
+                  <div className="job_date">
+                    <span>{formatDate(item.started_at)}</span>
                   </div>
                   <div className="job_progress_area">
                     {status === "running" ? (

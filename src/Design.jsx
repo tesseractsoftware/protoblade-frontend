@@ -18,7 +18,7 @@ import AccordionItem from "./components/AccordionItem";
 import { titleInfo } from "./data/titleInfo";
 import MachineInformationInputs from "./components/Inputs/MachineInformationInputs";
 import { MdOutlineErrorOutline } from "react-icons/md";
-import { IoClose, IoCloseCircleOutline } from "react-icons/io5";
+import { IoClose } from "react-icons/io5";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
