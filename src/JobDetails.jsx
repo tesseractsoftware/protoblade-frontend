@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import NavigationBar from "./components/NavigationBar";
 import { getJobResult } from "./api/protobladeAPI";
 import { useParams } from "react-router-dom";
+import "./styles/JobDetails.css";
 
 export default function JobDetails() {
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState("");
   const [job, setJob] = useState(null);
 
   let { id } = useParams();
@@ -22,10 +24,74 @@ export default function JobDetails() {
     loadJob();
   }, [id]);
 
+  const meanlineResults = job?.result?.summary?.meanline_results;
+
   return (
     <div>
       <NavigationBar />
-      <p>Job Detials page</p>
+
+      <main className="job_details">
+        <h1 className="job_details_title">Job Details</h1>
+
+        {loading && <p>Loading job...</p>}
+
+        {error && <p className="job_error">{error}</p>}
+
+        {job && (
+          <section className="job_result">
+            <div className="job_result_header">
+              <div className="job_result_id">
+                <p>Job ID:</p>
+                <p>{job.job_id}</p>
+              </div>
+              <span className={`status_badge status_${job.status}`}>
+                {job.status}
+              </span>
+            </div>
+
+            <p className="job_summary">{job.result?.summary?.summary}</p>
+
+            <div className="job_meta">
+              <p>
+                Input size:{" "}
+                <span>{job.result?.summary?.input_size ?? "-"}</span>
+              </p>
+              <p>
+                Artifacts: <span>{job.result?.artifacts?.length ?? 0}</span>
+              </p>
+            </div>
+
+            {meanlineResults && (
+              <div className="job_table_wrapper">
+                <h3>Meanline Results</h3>
+
+                <table className="job_table">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Nominal</th>
+                      <th>Actual</th>
+                      <th>Error Abs</th>
+                      <th>Error Rel %</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Object.entries(meanlineResults).map(([name, value]) => (
+                      <tr key={name}>
+                        <td>{name}</td>
+                        <td>{value.Nominal ?? "-"}</td>
+                        <td>{value.Actual ?? "-"}</td>
+                        <td>{value.Err_abs ?? "-"}</td>
+                        <td>{value["Err_rel/%"] ?? "-"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        )}
+      </main>
     </div>
   );
 }
