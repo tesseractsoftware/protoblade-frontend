@@ -231,7 +231,7 @@ export default function Design() {
   const clearSavedDesign = (keyToDelete) => {
     const previouslySaved = JSON.parse(localStorage.getItem(SAVED_DESIGN_KEY));
     const updatedSavedDesignsArr = Object.entries(previouslySaved).filter(
-      ([key, item]) => key !== keyToDelete,
+      ([key]) => key !== keyToDelete,
     );
     const updatedSavedDesigns = Object.fromEntries(updatedSavedDesignsArr);
     localStorage.setItem(SAVED_DESIGN_KEY, JSON.stringify(updatedSavedDesigns));

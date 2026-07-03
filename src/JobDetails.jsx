@@ -14,11 +14,14 @@ export default function JobDetails() {
   useEffect(() => {
     async function loadJob() {
       try {
+        setLoading(true);
         const fetchedJob = await getJobResult({ jobId: id });
         setJob(fetchedJob);
         console.log(fetchedJob);
       } catch (error) {
         setError(error);
+      } finally {
+        setLoading(false);
       }
     }
     loadJob();
