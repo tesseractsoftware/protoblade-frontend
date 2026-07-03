@@ -4,6 +4,7 @@ import NavigationBar from "./components/NavigationBar";
 import LandingPage from "./LandingPage";
 import Design from "./Design";
 import Jobs from "./Jobs";
+import JobDetails from "./JobDetails";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/design" element={<Design />} />
           <Route path="/jobs" element={<Jobs />} />
+          <Route path="/jobs/:id" element={<JobDetails />} />
         </Routes>
       </main>
       <Footer />

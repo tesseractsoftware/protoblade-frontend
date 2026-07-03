@@ -50,3 +50,8 @@ export async function getJobStatus({ jobId }) {
   const response = await fetch(`${API_BASE_URL}/jobs/${jobId}`);
   return handleResponse(response);
 }
+
+export async function getJobResult({ jobId }) {
+  const response = await fetch(`${API_BASE_URL}/jobs/${jobId}/result`);
+  return handleResponse(response);
+}

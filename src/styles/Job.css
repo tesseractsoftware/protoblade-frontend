@@ -105,10 +105,12 @@
     padding: 1rem 1.25rem;
     
     transition: background-color 0.2s ease;
+    
 }
 
 .job_item:hover:hover {
     background-color: var( --colour-bg-soft-blue);
+    cursor: pointer;
 }
 
 

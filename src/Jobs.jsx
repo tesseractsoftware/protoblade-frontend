@@ -4,6 +4,7 @@ import "./styles/Job.css";
 import { getJobStatus } from "./api/protobladeAPI";
 import { IoAlertCircleOutline, IoSearch } from "react-icons/io5";
 import { FiInbox } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
 
 const statuses = {
   queued: { className: "status_queued" },
@@ -22,6 +23,8 @@ export default function Jobs() {
   const [showSpinner, setShowSpinner] = useState(false);
 
   const [inputText, setInputText] = useState("");
+
+  const navigate = useNavigate();
 
   const onChangeFilter = (e) => {
     setInputText(e.target.value);
@@ -102,8 +105,6 @@ export default function Jobs() {
     if (jobsToPoll.length === 0) return;
 
     const intervalId = setInterval(async () => {
-      console.log("Tick");
-
       const updatedJobs = await Promise.all(
         jobsToPoll.map(async ([designKey, item]) => {
           try {
@@ -204,7 +205,11 @@ export default function Jobs() {
                 progressPct !== null && progressPct !== undefined;
 
               return (
-                <div className="job_item" key={item.job_id}>
+                <div
+                  className="job_item"
+                  key={item.job_id}
+                  onClick={() => navigate(`/jobs/${item.job_id}`)}
+                >
                   <span
                     className={`status_badge ${statuses[item.status].className}`}
                   >
