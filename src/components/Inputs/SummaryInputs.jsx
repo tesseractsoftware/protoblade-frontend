@@ -121,6 +121,7 @@ export default function SummaryInputs({
               AR_chord: defaultValues.AR_chord,
             }
           : {
+              type: annulusType,
               cx_gap: fixedAxialChordValues.cx_gap,
               cx_row: fixedAxialChordValues.cx_row,
             };
@@ -133,45 +134,49 @@ export default function SummaryInputs({
         };
       });
 
+      const payload = {
+        inlet: {
+          Po: inletValues.Po,
+          To: inletValues.To,
+          cp: inletValues.cp,
+          gamma: inletValues.gamma,
+        },
+        Re_surf: surfaceReynoldsValues.re_surf,
+        mean_line: selectedMeanLine,
+        annulus: selectedAnnulus,
+        blades: blades,
+        mesh: {
+          type: "h",
+          AR_cusp: 2.0,
+          ni_cusp: 5,
+          yplus: 30.0,
+          resolution_factor: 0.5,
+        },
+        nblade: nBladeValues,
+        solver: {
+          type: "ember",
+          n_step: 2000,
+          n_step_avg: 500,
+        },
+        post_process: [
+          {
+            type: "sections",
+          },
+          {
+            type: "contour",
+            coord: "spf",
+            value: 0.5,
+            variable: "Ma_rel",
+          },
+        ],
+      };
+
+      console.log("Submitting design payload:", payload);
+
       const job = await submitDesignJob({
         designId: createdDesign.design_id,
         key: createdDesign.edit_key,
-        payload: {
-          inlet: {
-            Po: inletValues.Po,
-            To: inletValues.To,
-            cp: inletValues.cp,
-            gamma: inletValues.gamma,
-          },
-          Re_surf: surfaceReynoldsValues.re_surf,
-          mean_line: selectedMeanLine,
-          annulus: selectedAnnulus,
-          blades: blades,
-          mesh: {
-            type: "h",
-            AR_cusp: 2.0,
-            ni_cusp: 5,
-            yplus: 30.0,
-            resolution_factor: 0.5,
-          },
-          nblade: nBladeValues,
-          solver: {
-            type: "ember",
-            n_step: 2000,
-            n_step_avg: 500,
-          },
-          post_process: [
-            {
-              type: "sections",
-            },
-            {
-              type: "contour",
-              coord: "spf",
-              value: 0.5,
-              variable: "Ma_rel",
-            },
-          ],
-        },
+        payload,
       });
 
       const jobId = job.job_id;
