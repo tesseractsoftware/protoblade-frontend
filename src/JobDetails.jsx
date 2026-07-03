@@ -26,6 +26,20 @@ export default function JobDetails() {
 
   const meanlineResults = job?.result?.summary?.meanline_results;
 
+  const nameLabels = {
+    "Alpha[0]": "Inlet Alpha",
+    "Alpha[1]": "Outlet Alpha",
+    "Beta[0]": "Inlet Beta",
+    "Beta[1]": "Outlet Beta",
+    "span[0]": "Inlet Span",
+    "span[1]": "Outlet Span",
+    Ma2: "Exit Mach Number",
+    RR: "Reaction Ratio",
+    Yh: "Energy Loss Coefficient",
+    Ys: "Entropy Loss Coefficient",
+    htr: "Hub To Tip Ratio",
+  };
+
   return (
     <div>
       <NavigationBar />
@@ -63,7 +77,10 @@ export default function JobDetails() {
 
             {meanlineResults && (
               <div className="job_table_wrapper">
-                <h3>Meanline Results</h3>
+                <div className="job_table_title">
+                  <h3>Meanline Results</h3>
+                  <span>{Object.keys(meanlineResults).length} variables</span>
+                </div>
 
                 <table className="job_table">
                   <thead>
@@ -78,7 +95,7 @@ export default function JobDetails() {
                   <tbody>
                     {Object.entries(meanlineResults).map(([name, value]) => (
                       <tr key={name}>
-                        <td>{name}</td>
+                        <td>{nameLabels[name] ?? name}</td>
                         <td>{value.Nominal ?? "-"}</td>
                         <td>{value.Actual ?? "-"}</td>
                         <td>{value.Err_abs ?? "-"}</td>

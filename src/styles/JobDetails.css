@@ -43,8 +43,14 @@
 .job_meta {
     display: flex;
     flex-direction: row;
-    gap: 3rem;
+    gap: 1.5rem;
     margin-top: 1rem;
+}
+
+.job_meta p {
+    padding: 0.6rem 1rem;
+    background-color: var(--colour-bg-blue);
+    border-radius: var(--radius-md);
 }
 
 .job_meta span {
@@ -64,11 +70,29 @@
 .job_table_wrapper h3 {
     font-weight: 500;
     font-size: 1.1rem;
-    padding: 0.9rem 1rem;
     color: var(--colour-text-primary);
-    border-bottom: 1px solid var(--colour-border-light);
 
     letter-spacing: 0.03rem;
+}
+
+.job_table_title {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    padding: 0.9rem 1rem;
+
+    align-items: center;
+    border-bottom: 1px solid var(--colour-border-light);
+}
+
+.job_table_title span {
+    padding: 0.4rem;
+    background-color: rgb(234, 230, 230);
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    color: var(--colour-text-muted);
+    font-weight: 200;
 }
 
 .job_table {
@@ -78,7 +102,7 @@
 } 
 
 .job_table thead tr {
-  background: var(--colour-bg-soft-blue);
+  background: var(--colour-bg-blue);
 }
 
 .job_table th {
@@ -107,6 +131,6 @@
 }
 
 .job_table tbody tr:hover {
-  background: var(--colour-bg-blue);
+  background: var(--colour-bg-soft-blue);
 }
 
