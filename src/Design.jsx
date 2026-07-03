@@ -18,7 +18,7 @@ import AccordionItem from "./components/AccordionItem";
 import { titleInfo } from "./data/titleInfo";
 import MachineInformationInputs from "./components/Inputs/MachineInformationInputs";
 import { MdOutlineErrorOutline } from "react-icons/md";
-import { IoClose } from "react-icons/io5";
+import { IoClose, IoCloseCircleOutline } from "react-icons/io5";
 
 const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
 
@@ -152,6 +152,8 @@ export default function Design() {
     return JSON.parse(localStorage.getItem(SAVED_DESIGN_KEY)) || {};
   });
 
+  console.log(savedDesigns);
+
   const MAX_SAVED_DESIGNS = 10;
   const [savedDesignsError, setSavedDesignsError] = useState("");
 
@@ -226,6 +228,17 @@ export default function Design() {
     setSavedDesigns({});
   };
 
+  const clearSavedDesign = (keyToDelete) => {
+    const previouslySaved = JSON.parse(localStorage.getItem(SAVED_DESIGN_KEY));
+    const updatedSavedDesignsArr = Object.entries(previouslySaved).filter(
+      ([key, item]) => key !== keyToDelete,
+    );
+    const updatedSavedDesigns = Object.fromEntries(updatedSavedDesignsArr);
+    localStorage.setItem(SAVED_DESIGN_KEY, JSON.stringify(updatedSavedDesigns));
+
+    setSavedDesigns(updatedSavedDesigns);
+  };
+
   return (
     <main>
       <NavigationBar />
@@ -268,12 +281,21 @@ export default function Design() {
                 <div className="saved_designs">
                   {Object.entries(savedDesigns).map(([key, design]) => {
                     return (
-                      <button
-                        type="button"
+                      <div
                         key={key}
                         className="saved_design_box"
                         onClick={() => setSavedDesign(design)}
                       >
+                        <button
+                          type="button"
+                          className="clear_saved_design"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            clearSavedDesign(key);
+                          }}
+                        >
+                          <IoClose />
+                        </button>
                         <span className="saved_design_icon">
                           <HiOutlineTemplate />
                         </span>
@@ -287,7 +309,7 @@ export default function Design() {
                                 : null}
                           </small>
                         </div>
-                      </button>
+                      </div>
                     );
                   })}
                 </div>
