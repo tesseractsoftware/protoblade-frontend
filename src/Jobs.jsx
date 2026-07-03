@@ -16,6 +16,8 @@ const statuses = {
 
 const STATUSES_TO_POLL = ["queued", "running"];
 
+const STATUSES_NOT_CLICKABLE = ["failed", "not_found"];
+
 export default function Jobs() {
   const [userJobs, setUserJobs] = useState({});
   const [error, setError] = useState("");
@@ -159,6 +161,13 @@ export default function Jobs() {
     }).format(new Date(dateString));
   };
 
+  const clickedJob = (job) => {
+    if (STATUSES_NOT_CLICKABLE.includes(job.status)) {
+      return;
+    }
+    navigate(`/jobs/${job.job_id}`);
+  };
+
   return (
     <main>
       <NavigationBar />
@@ -220,9 +229,9 @@ export default function Jobs() {
 
               return (
                 <div
-                  className="job_item"
+                  className={`job_item ${STATUSES_NOT_CLICKABLE.includes(item.status) ? "job_item_unclickable" : ""}`}
                   key={item.job_id}
-                  onClick={() => navigate(`/jobs/${item.job_id}`)}
+                  onClick={() => clickedJob(item)}
                 >
                   <span
                     className={`status_badge ${statuses[item.status].className}`}

@@ -108,9 +108,12 @@
     
 }
 
-.job_item:hover:hover {
-    background-color: var( --colour-bg-soft-blue);
-    cursor: pointer;
+.job_item:hover {
+  background-color: var(--colour-bg-soft-blue);
+}
+
+.job_item:not(.job_item_unclickable):hover {
+  cursor: pointer;
 }
 
 
