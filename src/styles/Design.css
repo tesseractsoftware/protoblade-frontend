@@ -281,7 +281,7 @@ main {
 .design_content h1{
     font-weight: 500;
     text-align: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
 }
 
 .design_content_explanation {
@@ -297,41 +297,6 @@ main {
   margin-top: 2rem;
 }
 
-.design_content_buttons button {
-    padding: 0.85rem 1.4rem;
-    width: 40%;
-    border: 1px solid var(--colour-bg-blue);
-    border-radius: var(--radius-pill);
-    background-color: var(--colour-bg-surface);
-    color: var(--colour-text-secondary);
-    font-size: 1rem;
-    font-weight: 500;
-    letter-spacing: 0.03rem;
-    cursor: pointer;
-    box-shadow: var(--shadow-soft);
-
-    transition:
-        transform 0.2s ease,
-        background-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.design_content_buttons button:hover {
-    background-color: var(--colour-bg-blue);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-primary);
-}
-
-.design_content_buttons button:active {
-    background-color: var(--colour-primary);
-    
-}
-
-.design_content_buttons button.selected {
-  background-color: var(--colour-primary-hover);
-  color: var(--colour-text-white);
-  box-shadow: var(--shadow-primary);
-}
 
 .template_toggle {
   margin-top: 1.5rem;

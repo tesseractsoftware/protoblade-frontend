@@ -20,10 +20,7 @@ import MachineInformationInputs from "./components/Inputs/MachineInformationInpu
 import { MdOutlineErrorOutline } from "react-icons/md";
 import { IoClose } from "react-icons/io5";
 
-const Mode = { WIZARD: "WIZARD", STANDARD: "STANDARD" };
-
 export default function Design() {
-  const [selectedMode, setSelectedMode] = useState("STANDARD");
   const [selectedInputSection, setSelectedInputSection] =
     useState("MACHINEINFO");
 
@@ -326,23 +323,7 @@ export default function Design() {
       <div className="design">
         <div className="design_content">
           <h1>Design</h1>
-          <p className="design_content_explanation">
-            Choose how you want to create your blade design
-          </p>
-          <div className="design_content_buttons">
-            <button
-              onClick={() => setSelectedMode(Mode.STANDARD)}
-              className={selectedMode === Mode.STANDARD ? "selected" : ""}
-            >
-              Standard Mode
-            </button>
-            <button
-              onClick={() => setSelectedMode(Mode.WIZARD)}
-              className={selectedMode === Mode.WIZARD ? "selected" : ""}
-            >
-              Wizard Mode
-            </button>
-          </div>
+          <p className="design_content_explanation">Complete the design form</p>
 
           <div className="template_toggle">
             <button
