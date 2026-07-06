@@ -20,6 +20,17 @@ import MachineInformationInputs from "./components/Inputs/MachineInformationInpu
 import { MdOutlineErrorOutline } from "react-icons/md";
 import { IoClose } from "react-icons/io5";
 
+const allSectionUnlocked = [
+  "MACHINEINFO",
+  "INLET",
+  "REYNOLDS_NUMBER",
+  "MEAN",
+  "ANNULUS",
+  "BLADES",
+  "NBLADES",
+  "SUMMARY",
+];
+
 export default function Design() {
   const [selectedInputSection, setSelectedInputSection] =
     useState("MACHINEINFO");
@@ -141,6 +152,8 @@ export default function Design() {
     setBladesValues(template.bladeValues);
 
     setNBladeValues(template.nBladeValues);
+
+    setUnlockedSection(allSectionUnlocked);
   };
 
   const SAVED_DESIGN_KEY = "protoblade-saved-designs";
