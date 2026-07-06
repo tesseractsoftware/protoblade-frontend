@@ -18,7 +18,7 @@ export default function Footer() {
           <NavLink to="/" className="footer_logo_link">
             <img
               className="footer_logo_img"
-              src="/logo_50x50.png"
+              src="/icon_300x300.png"
               alt="Tesseract Software"
             />
             <span className="footer_logo_text">
