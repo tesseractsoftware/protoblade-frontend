@@ -204,6 +204,8 @@ export default function Design() {
 
       bladesValues,
       nBladeValues,
+
+      unlockedSection,
     };
 
     const updatedSavedDesigns = {
@@ -231,6 +233,11 @@ export default function Design() {
     setFixedAxialChordValues(design.fixedAxialChordValues);
     setBladesValues(design.bladesValues);
     setNBladeValues(design.nBladeValues);
+
+    const sections = design.unlockedSection ?? ["MACHINEINFO"];
+
+    setUnlockedSection(sections);
+    setSelectedInputSection(sections[sections.length - 1]);
   };
 
   const clearSavedDesigns = () => {
