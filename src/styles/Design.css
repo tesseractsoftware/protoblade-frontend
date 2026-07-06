@@ -290,57 +290,61 @@ main {
     color: var(--colour-text-muted);
 }
 
-.design_content_buttons {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-
-.template_toggle {
-  margin-top: 1.5rem;
-  margin-bottom: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  align-items: center;
-}
-
-.template_toggle button {
-  width: fit-content;
-  border: none;
-  background: none;
-  padding: 0;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--colour-primary);
-  cursor: pointer;
-}
-
-.template_toggle button:hover {
-  text-decoration: underline;
-}
-
-.template_toggle p {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--colour-text-secondary);
-}
-
 .template {
-  margin-top: 1rem;
-  padding: 1.25rem;
+  margin-top: 1.5rem;
+
   border: 1px solid var(--colour-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
+
   background-color: var(--colour-bg-surface);
 }
 
-.template h3 {
+.template_toggle {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  align-items: center;
+  
+  padding: 1.5rem;
+}
+
+.template_toggle h2 {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.5rem;
   font-weight: 500;
-  font-size: 1.4rem;
-  margin: 0.2rem 0 0.7rem 0;
-  color: var(--colour-text-primary);
+  color: var(--colour-text-main);
+}
+
+.template_toggle p {
+  color: var(--colour-text-secondary);
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.template_toggle button {
+  padding: 0.75rem 2rem;
+  width: 200px;
+
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--colour-primary);
+
+  color: var(--colour-text-white);
+  font-weight: 500;
+  font-size: 1rem;
+
+  cursor: pointer;
+
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.template_toggle button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.template_section {
+  padding: 0rem 1.5rem 1.5rem 1.5rem;
 }
 
 .template_boxes {

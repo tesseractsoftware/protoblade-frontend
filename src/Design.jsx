@@ -323,45 +323,54 @@ export default function Design() {
       <div className="design">
         <div className="design_content">
           <h1>Design</h1>
-          <p className="design_content_explanation">Complete the design form</p>
+          <p className="design_content_explanation">
+            Build your blade design step by step, or start from a predefined
+            setup.
+          </p>
 
-          <div className="template_toggle">
-            <button
-              type="button"
-              onClick={() => setShowTemplates((prev) => !prev)}
-            >
-              {showTemplates ? "Hide templates" : "Use predefined templates"}
-            </button>
-
-            <p>Quickly fill the form using a ready-made blade design setup.</p>
-          </div>
-          {showTemplates && (
-            <div className="template">
-              <h3>Templates</h3>
-              <div className="template_boxes">
-                <button
-                  type="button"
-                  className="template_box"
-                  onClick={() => applyTemplate(templates.axialTurbine)}
-                >
-                  <span className="template_box_icon">
-                    <LuSparkles />
-                  </span>
-                  <p>Single Stage Axial Turbine</p>
-                </button>
-                <button
-                  type="button"
-                  className="template_box"
-                  onClick={() => applyTemplate(templates.turbineCascade)}
-                >
-                  <span className="template_box_icon">
-                    <LuSparkles />
-                  </span>
-                  <p>Turbine Cascade</p>
-                </button>
+          <div className="template">
+            <div className="template_toggle">
+              <div>
+                <h2>Start from a template</h2>
+                <p>
+                  Use a ready-made setup to quickly populate the form. You can
+                  still edit every value afterwards.
+                </p>
               </div>
+              <button
+                type="button"
+                onClick={() => setShowTemplates((prev) => !prev)}
+              >
+                {showTemplates ? "Hide templates" : "Choose a template"}
+              </button>
             </div>
-          )}
+            {showTemplates && (
+              <div className="template_section">
+                <div className="template_boxes">
+                  <button
+                    type="button"
+                    className="template_box"
+                    onClick={() => applyTemplate(templates.axialTurbine)}
+                  >
+                    <span className="template_box_icon">
+                      <LuSparkles />
+                    </span>
+                    <p>Single Stage Axial Turbine</p>
+                  </button>
+                  <button
+                    type="button"
+                    className="template_box"
+                    onClick={() => applyTemplate(templates.turbineCascade)}
+                  >
+                    <span className="template_box_icon">
+                      <LuSparkles />
+                    </span>
+                    <p>Turbine Cascade</p>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
 
           {savedDesignsError && (
             <div className="design_error_box">
