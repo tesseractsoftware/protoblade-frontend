@@ -5,6 +5,7 @@ import LandingPage from "./LandingPage";
 import Design from "./Design";
 import Jobs from "./Jobs";
 import JobDetails from "./JobDetails";
+import AboutUs from "./AboutUs";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path="/design" element={<Design />} />
           <Route path="/jobs" element={<Jobs />} />
           <Route path="/jobs/:id" element={<JobDetails />} />
+          <Route path="/about" element={<AboutUs />} />
         </Routes>
       </main>
       <Footer />
