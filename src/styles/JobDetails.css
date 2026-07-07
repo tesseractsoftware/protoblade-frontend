@@ -64,7 +64,6 @@
     overflow: hidden; 
 
     margin-top: 1.5rem;
-    width: 85%;
 }
 
 .job_table_wrapper h3 {
@@ -136,7 +135,7 @@
 
 .job_graph_wrapper {
   margin-top: 1.5rem;
-  width: 85%;
+  width: 100%;
 }
 
 .job_graph_title {

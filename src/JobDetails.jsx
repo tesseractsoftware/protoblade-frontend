@@ -4,6 +4,7 @@ import { getJobResult } from "./api/protobladeAPI";
 import { useParams } from "react-router-dom";
 import "./styles/JobDetails.css";
 import XRViewGraph from "./components/XRViewGraph";
+import VKIBladeGraph from "./components/VKIBladeGraph";
 
 export default function JobDetails() {
   const [error, setError] = useState("");
@@ -122,6 +123,20 @@ export default function JobDetails() {
 
               <div className="job_graph_card">
                 <XRViewGraph />
+              </div>
+            </div>
+            <div className="job_graph_wrapper">
+              <div className="job_graph_title">
+                <div>
+                  <h3>VKI Blade View</h3>
+                  <p>
+                    Hub, casing, leading edge, trailing edge and cross lines
+                  </p>
+                </div>
+              </div>
+
+              <div className="job_graph_card">
+                <VKIBladeGraph />
               </div>
             </div>
           </section>

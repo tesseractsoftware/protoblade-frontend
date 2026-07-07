@@ -1,0 +1,56 @@
+import {
+  Chart as ChartJS,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Tooltip,
+  Legend,
+} from "chart.js";
+import { Line } from "react-chartjs-2";
+import graphData from "../data/vki_blade.json";
+
+ChartJS.register(LinearScale, PointElement, LineElement, Tooltip, Legend);
+
+export default function VKIBladeGraph() {
+  const surface1Data = graphData.surface1.map(([x, y]) => ({ x, y }));
+  const surface2Data = graphData.surface2.map(([x, y]) => ({ x, y }));
+
+  return (
+    <Line
+      data={{
+        datasets: [
+          {
+            label: "Surface 1",
+            data: surface1Data,
+            fill: false,
+            tension: 0,
+            pointRadius: 0,
+            borderWidth: 2,
+            borderColor: "#93c5fd",
+            backgroundColor: "#93c5fd",
+          },
+          {
+            label: "Surface 2",
+            data: surface2Data,
+            fill: false,
+            tension: 0,
+            pointRadius: 0,
+            borderWidth: 2,
+            borderColor: "#fdc693",
+            backgroundColor: "#fdc693",
+          },
+        ],
+      }}
+      options={{
+        scales: {
+          x: {
+            type: "linear",
+          },
+          y: {
+            type: "linear",
+          },
+        },
+      }}
+    />
+  );
+}
