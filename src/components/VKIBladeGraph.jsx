@@ -6,10 +6,18 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import zoomPlugin from "chartjs-plugin-zoom";
 import { Line } from "react-chartjs-2";
 import graphData from "../data/vki_blade.json";
 
-ChartJS.register(LinearScale, PointElement, LineElement, Tooltip, Legend);
+ChartJS.register(
+  LinearScale,
+  PointElement,
+  LineElement,
+  Tooltip,
+  Legend,
+  zoomPlugin,
+);
 
 export default function VKIBladeGraph() {
   const surface1Data = graphData.surface1.map(([x, y]) => ({ x, y }));
@@ -24,7 +32,7 @@ export default function VKIBladeGraph() {
             data: surface1Data,
             fill: false,
             tension: 0,
-            pointRadius: 0,
+            pointRadius: 0.5,
             borderWidth: 2,
             borderColor: "#93c5fd",
             backgroundColor: "#93c5fd",
@@ -34,7 +42,7 @@ export default function VKIBladeGraph() {
             data: surface2Data,
             fill: false,
             tension: 0,
-            pointRadius: 0,
+            pointRadius: 0.5,
             borderWidth: 2,
             borderColor: "#fdc693",
             backgroundColor: "#fdc693",
@@ -45,9 +53,33 @@ export default function VKIBladeGraph() {
         scales: {
           x: {
             type: "linear",
+            grid: {
+              display: false,
+            },
           },
           y: {
             type: "linear",
+            grid: {
+              display: false,
+            },
+          },
+        },
+        plugins: {
+          zoom: {
+            pan: {
+              enabled: true,
+              mode: "xy",
+            },
+            zoom: {
+              wheel: {
+                enabled: true,
+                speed: 0.02,
+              },
+              pinch: {
+                enabled: true,
+              },
+              mode: "xy",
+            },
           },
         },
       }}
