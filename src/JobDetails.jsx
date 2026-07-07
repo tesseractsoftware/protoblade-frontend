@@ -3,7 +3,7 @@ import NavigationBar from "./components/NavigationBar";
 import { getJobResult } from "./api/protobladeAPI";
 import { useParams } from "react-router-dom";
 import "./styles/JobDetails.css";
-import XRViewChart from "./components/XRViewGraph";
+import XRViewGraph from "./components/XRViewGraph";
 
 export default function JobDetails() {
   const [error, setError] = useState("");
@@ -110,7 +110,20 @@ export default function JobDetails() {
                 </table>
               </div>
             )}
-            <XRViewChart />
+            <div className="job_graph_wrapper">
+              <div className="job_graph_title">
+                <div>
+                  <h3>XR View</h3>
+                  <p>
+                    Hub, casing, leading edge, trailing edge and cross lines
+                  </p>
+                </div>
+              </div>
+
+              <div className="job_graph_card">
+                <XRViewGraph />
+              </div>
+            </div>
           </section>
         )}
       </main>

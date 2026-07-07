@@ -1,112 +1,46 @@
-import { useEffect, useRef } from "react";
-
 import {
   Chart as ChartJS,
   LinearScale,
   PointElement,
   LineElement,
-  LineController,
   Tooltip,
   Legend,
 } from "chart.js";
+import { Line } from "react-chartjs-2";
+import graphData from "../data/xr_view_data.json";
 
-ChartJS.register(
-  LinearScale,
-  PointElement,
-  LineElement,
-  LineController,
-  Tooltip,
-  Legend,
-);
-
-const createLineDataset = (label, points) => {
-  return {
-    label,
-    data: points,
-    fill: false,
-    tension: 0,
-    pointRadius: 0,
-    borderWidth: 2,
-  };
-};
+ChartJS.register(LinearScale, PointElement, LineElement, Tooltip, Legend);
 
 export default function XRViewGraph() {
-  const canvasRef = useRef(null);
-  const chartRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-
-    if (!canvas) return;
-
-    const data = {
-      datasets: [
-        createLineDataset("Hub", [
-          { x: 0, y: 1 },
-          { x: 1, y: 1 },
-        ]),
-        createLineDataset("Casing", [
-          { x: 0, y: 2 },
-          { x: 1, y: 2 },
-        ]),
-        createLineDataset("LE", [
-          { x: 0.25, y: 1 },
-          { x: 0.25, y: 2 },
-        ]),
-        createLineDataset("TE", [
-          { x: 0.75, y: 1 },
-          { x: 0.75, y: 2 },
-        ]),
-        createLineDataset("Cross 1", [
-          { x: 0.25, y: 1 },
-          { x: 0.75, y: 2 },
-        ]),
-        createLineDataset("Cross 2", [
-          { x: 0.25, y: 2 },
-          { x: 0.75, y: 1 },
-        ]),
-      ],
-    };
-
-    const options = {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: {
-        x: {
-          type: "linear",
-          min: 0,
-          max: 1,
-          title: {
-            display: true,
-            text: "x",
-          },
-        },
-        y: {
-          min: 0.8,
-          max: 2.2,
-          title: {
-            display: true,
-            text: "r",
-          },
-        },
-      },
-    };
-
-    chartRef.current = new ChartJS(canvas, {
-      type: "line",
-      data,
-      options,
-    });
-
-    return () => {
-      chartRef.current.destroy();
-      chartRef.current = null;
-    };
-  }, []);
-
   return (
-    <div style={{ height: "400px" }}>
-      <canvas ref={canvasRef}></canvas>
-    </div>
+    <Line
+      key={graphData.length}
+      data={{
+        datasets: graphData.map((line) => ({
+          label: line.label,
+          data: line.data,
+          fill: false,
+          tension: 0,
+          pointRadius: 3,
+          borderWidth: 2,
+          borderColor: "#93c5fd",
+          backgroundColor: "#93c5fd",
+        })),
+      }}
+      options={{
+        scales: {
+          x: {
+            type: "linear",
+            min: -0.1,
+            max: 1.1,
+          },
+          y: {
+            type: "linear",
+            min: 0.8,
+            max: 2.2,
+          },
+        },
+      }}
+    />
   );
 }

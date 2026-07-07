@@ -134,3 +134,36 @@
   background: var(--colour-bg-soft-blue);
 }
 
+.job_graph_wrapper {
+  margin-top: 1.5rem;
+  width: 85%;
+}
+
+.job_graph_title {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--colour-border-light);
+  border-bottom: none;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--colour-bg-surface);
+}
+
+.job_graph_title h3 {
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--colour-text-primary);
+  letter-spacing: 0.03rem;
+}
+
+.job_graph_title p {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--colour-text-muted);
+}
+
+.job_graph_card {
+  padding: 1.25rem;
+  min-height: 360px;
+
+  border: 1px solid var(--colour-border-light);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
