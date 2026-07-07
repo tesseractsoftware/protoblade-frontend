@@ -2,9 +2,14 @@ import { useEffect, useState } from "react";
 import NavigationBar from "./components/NavigationBar";
 import "./styles/Job.css";
 import { getJobStatus } from "./api/protobladeAPI";
-import { IoAlertCircleOutline, IoSearch } from "react-icons/io5";
+import {
+  IoAlertCircleOutline,
+  IoCloseCircleOutline,
+  IoSearch,
+} from "react-icons/io5";
 import { FiInbox } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
+import { IoMdClock, IoMdClose } from "react-icons/io";
 
 const statuses = {
   queued: { className: "status_queued" },
@@ -16,7 +21,9 @@ const statuses = {
 
 const STATUSES_TO_POLL = ["queued", "running"];
 
-const STATUSES_NOT_CLICKABLE = ["failed", "not_found"];
+const STATUSES_NOT_CLICKABLE = ["failed", "not_found", "queued", "running"];
+
+const STATUSES_FAILED = ["failed", "not_found"];
 
 export default function Jobs() {
   const [userJobs, setUserJobs] = useState({});
@@ -149,7 +156,7 @@ export default function Jobs() {
   }, [userJobs]);
 
   const formatDate = (dateString, status) => {
-    if (!dateString && STATUSES_NOT_CLICKABLE.includes(status)) return "N/A";
+    if (!dateString && STATUSES_FAILED.includes(status)) return "N/A";
 
     if (!dateString) return "Not started";
 
@@ -162,6 +169,21 @@ export default function Jobs() {
       second: "2-digit",
     }).format(new Date(dateString));
   };
+
+  function removeJob(name) {
+    const savedJobs =
+      JSON.parse(localStorage.getItem("protoblade-saved-job")) ?? {};
+
+    delete savedJobs[name];
+
+    localStorage.setItem("protoblade-saved-job", JSON.stringify(savedJobs));
+
+    setUserJobs((prevJobs) => {
+      const updatedJobs = { ...prevJobs };
+      delete updatedJobs[name];
+      return updatedJobs;
+    });
+  }
 
   const clickedJob = (job) => {
     if (STATUSES_NOT_CLICKABLE.includes(job.status)) {
@@ -278,6 +300,15 @@ export default function Jobs() {
                       <p className="job_waiting">Waiting</p>
                     )}
                   </div>
+                  <button
+                    className="remove_job_icon"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      removeJob(name);
+                    }}
+                  >
+                    <IoMdClose />
+                  </button>
                 </div>
               );
             })

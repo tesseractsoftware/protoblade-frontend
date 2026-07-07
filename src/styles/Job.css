@@ -76,7 +76,7 @@
 
 .jobs_heading {
   display: grid;
-  grid-template-columns: 130px 1fr 1.4fr 1.4fr 1.4fr;
+  grid-template-columns: 130px 1fr 1.4fr 1.4fr 1.4fr 40px;
   align-items: center;
   gap: 1rem;
 
@@ -96,7 +96,7 @@
 
 .job_item{ 
     display: grid;
-    grid-template-columns: 130px 1fr 1.4fr 1.4fr 1.4fr;
+    grid-template-columns: 130px 1fr 1.4fr 1.4fr 1.4fr 40px;
     align-items: center;
     gap: 1rem;
     background-color: var(--colour-bg-surface);
@@ -207,6 +207,39 @@
 
 .job_waiting {
   color: #4b5563;
+}
+
+.remove_job_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: transparent;
+  color: #64748b;
+
+  font-size: 1.5rem;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.remove_job_icon:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
+  transform: scale(1.05);
+}
+
+.remove_job_icon:active {
+  transform: scale(0.95);
 }
 
 .jobs_empty_state {
