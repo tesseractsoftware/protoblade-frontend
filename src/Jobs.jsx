@@ -148,7 +148,9 @@ export default function Jobs() {
     return () => clearInterval(intervalId);
   }, [userJobs]);
 
-  const formatDate = (dateString) => {
+  const formatDate = (dateString, status) => {
+    if (!dateString && STATUSES_NOT_CLICKABLE.includes(status)) return "N/A";
+
     if (!dateString) return "Not started";
 
     return new Intl.DateTimeFormat("en-GB", {
@@ -211,7 +213,7 @@ export default function Jobs() {
             ) : (
               <div className="loading_section" />
             )
-          ) : Object.keys(filteredJobs).length === 0 ? (
+          ) : Object.keys(filteredJobs).length === 0 && inputText === "" ? (
             <div className="jobs_empty_state">
               <div className="jobs_empty_icon">
                 <FiInbox />
@@ -219,6 +221,14 @@ export default function Jobs() {
               <h2>No Jobs Yet</h2>
               <p>When you submit a design, the job status will appear here.</p>
               <a href="/design">Create your design</a>
+            </div>
+          ) : Object.keys(filteredJobs).length === 0 && inputText !== "" ? (
+            <div className="jobs_empty_state">
+              <div className="jobs_empty_icon">
+                <FiInbox />
+              </div>
+              <h2>No Matching Jobs</h2>
+              <p>No jobs match your current search. Try changing the filter.</p>
             </div>
           ) : (
             Object.entries(filteredJobs).map(([name, item]) => {
@@ -246,7 +256,7 @@ export default function Jobs() {
                     <span className="job_id">{item.job_id}</span>
                   </div>
                   <div className="job_date">
-                    <span>{formatDate(item.started_at)}</span>
+                    <span>{formatDate(item.started_at, item.status)}</span>
                   </div>
                   <div className="job_progress_area">
                     {status === "running" ? (
