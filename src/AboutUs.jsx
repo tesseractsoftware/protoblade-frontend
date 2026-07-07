@@ -17,34 +17,36 @@ export default function AboutUs() {
           </h2>
         </div>
         <div className="aboutus_white">
-          <h3>Who are we?</h3>
+          <h3>What is Protoblade</h3>
           <p>
-            Protoblade is a software built to create blade designs. We have
-            provided a way to communicate with the turbigen solver in a more
-            robust and quicker way. Protoblade uses the turbigen solver to
-            compute values against the design so that you can tweak and build
-            the best design that you require.
+            Protoblade makes it simple to go from a initial blade concept to a
+            fully complete design. By providing an intuitive interface to the
+            turbigen solver, Protoblade steamlines design workflow, allowing you
+            to create, refine, and evaluate blade geometries. Protoblade uses
+            the turbigen solver to compute values against the design so that you
+            can tweak and build the best design that you require.
           </p>
         </div>
         <div className="aboutus_colour">
           <h3>How it works?</h3>
           <p>
-            You create a design. Autosave is enabled so It you haven't finished,
-            you can return right back to your design and continue. Once, your
-            design is complete, submit it. You can view the job status whilst we
-            do all the hard calculations and prepare the results for you. Once
-            completed, you can review the results and review
+            Protoblade is a web based blade design platform that enable
+            engineers and researchers to create turbomachinery blade designs.
+            The application manages the entire workflow, from defining design
+            parameters to submitting the design and reviewing calculated
+            results. Protoblade provides a simple easy to use interface.
           </p>
         </div>
         <div className="aboutus_white">
-          <h3>Another section</h3>
+          <h3>Why Protoblade?</h3>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores
-            alias voluptates laborum, repellat repudiandae magnam amet dolorum
-            similique, doloribus maxime ipsam mollitia quod culpa dolor
-            recusandae rerum ipsa facilis eveniet! Earum, illo sequi
-            perspiciatis totam nemo corporis corrupti, ullam nam autem fuga
-            reprehenderit dolorum possimus ratione tempora commodi repellat
+            Protoblade is designed to simplify blade design creation,
+            simulation, and result analysis together in once place. Automatic
+            saving protects your progress. There is integrated job tracking that
+            keeps you informed as calculations are performed in the background.
+            Results are then presented through clear tables and visualisations,
+            making it easy to understand the performance of your design and
+            identify opportunities for improvement.
           </p>
         </div>
       </div>
