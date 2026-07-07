@@ -5,6 +5,7 @@ import { useParams } from "react-router-dom";
 import "./styles/JobDetails.css";
 import XRViewGraph from "./components/XRViewGraph";
 import VKIBladeGraph from "./components/VKIBladeGraph";
+import { IoAlertCircleOutline } from "react-icons/io5";
 
 export default function JobDetails() {
   const [error, setError] = useState("");
@@ -52,9 +53,18 @@ export default function JobDetails() {
       <main className="job_details">
         <h1 className="job_details_title">Job Details</h1>
 
-        {loading && <p>Loading job...</p>}
+        {loading && (
+          <div className="loading_section">
+            <div className="loading_spinner" />
+          </div>
+        )}
 
-        {error && <p className="job_error">{error}</p>}
+        {error && (
+          <div className="job_details_error">
+            <IoAlertCircleOutline />
+            <p>{error.messager || "Failed to load job result"}</p>
+          </div>
+        )}
 
         {job && (
           <section className="job_result">

@@ -267,3 +267,29 @@
     transform: rotate(360deg);
   }
 }
+
+.jobs_error {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  margin: 1rem auto;
+  padding: 1rem 1.25rem;
+
+  color: #991b1b;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.jobs_error svg {
+  flex-shrink: 0;
+  font-size: 1.4rem;
+}
+
+.jobs_error p {
+  margin: 0;
+}
