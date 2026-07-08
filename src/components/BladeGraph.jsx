@@ -19,7 +19,7 @@ ChartJS.register(
   zoomPlugin,
 );
 
-export default function VKIBladeGraph() {
+export default function BladeGraph() {
   const surface1Data = graphData.surface1.map(([x, y]) => ({ x, y }));
   const surface2Data = graphData.surface2.map(([x, y]) => ({ x, y }));
 
@@ -50,18 +50,20 @@ export default function VKIBladeGraph() {
         ],
       }}
       options={{
+        responsive: true,
+        maintainAspectRatio: false,
         scales: {
           x: {
             type: "linear",
-            grid: {
-              display: false,
-            },
+            min: 0,
+            max: 0.04,
+            grid: { display: false },
           },
           y: {
             type: "linear",
-            grid: {
-              display: false,
-            },
+            min: -0.06,
+            max: 0.02,
+            grid: { display: false },
           },
         },
         plugins: {

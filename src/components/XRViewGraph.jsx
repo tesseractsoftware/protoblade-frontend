@@ -36,6 +36,8 @@ export default function XRViewGraph() {
         })),
       }}
       options={{
+        responsive: true,
+        maintainAspectRatio: false,
         scales: {
           x: {
             type: "linear",
