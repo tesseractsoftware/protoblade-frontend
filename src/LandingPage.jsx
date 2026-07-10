@@ -15,7 +15,6 @@ import { VscSendToRemoteAgent } from "react-icons/vsc";
 import { LuBookText } from "react-icons/lu";
 
 export default function LandingPage() {
-
   return (
     <main>
       <NavigationBar />
@@ -35,12 +34,12 @@ export default function LandingPage() {
                 of the complicated calculations.
               </p>
               <div className="landing-hero_actions">
-                <NavLink to="/" className="primary_button">
+                <NavLink to="/design" className="primary_button">
                   Start Designing
                 </NavLink>
 
-                <NavLink to="/" className="secondary_button">
-                  Resume Previous Design
+                <NavLink to="/jobs" className="secondary_button">
+                  View your Jobs
                 </NavLink>
               </div>
             </div>
