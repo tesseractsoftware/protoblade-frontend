@@ -138,7 +138,7 @@ export default function JobDetails() {
                 </div>
               </div>
 
-              <div className="job_graph_card">
+              <div className="job_xrview_card">
                 <div className="xr_chart_box">
                   <XRViewGraph />
                 </div>
@@ -154,16 +154,18 @@ export default function JobDetails() {
                 </div>
               </div>
 
-              {bladeRows.map((row) => (
-                <div key={row.id} className="job_blade_graph">
-                  <p className="row_label">{row.label}</p>
-                  <div className="">
-                    <div className="blade_chart_box">
-                      <BladeGraph />
+              <div className="blade_graph_section">
+                {bladeRows.map((row) => (
+                  <div key={row.id}>
+                    <p className="row_label">{row.label}</p>
+                    <div className="">
+                      <div className="blade_chart_box">
+                        <BladeGraph />
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </section>
         )}

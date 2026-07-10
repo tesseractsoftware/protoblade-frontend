@@ -161,7 +161,7 @@
   color: var(--colour-text-muted);
 }
 
-.job_graph_card {
+.job_xrview_card {
   padding: 1.25rem;
   border: 1px solid var(--colour-border-light);
   border-radius: 0 0 var(--radius-md) var(--radius-md);
@@ -178,7 +178,9 @@
   height: 480px;
 }
 
-.job_blade_graph {
+.blade_graph_section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--colour-border-light);
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   padding: 0rem 1.25rem 1.25rem 1.25rem;
@@ -245,3 +247,4 @@
     transform: rotate(360deg);
   }
 }
+
