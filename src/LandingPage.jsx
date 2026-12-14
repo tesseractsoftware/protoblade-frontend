@@ -33,6 +33,7 @@ export default function LandingPage() {
                 design, and retreive 1D metrics and geometric plots, without any
                 of the complicated calculations.
               </p>
+              {/* TEMP (holding page): hidden until launch
               <div className="landing-hero_actions">
                 <NavLink to="/design" className="primary_button">
                   Start Designing
@@ -42,6 +43,7 @@ export default function LandingPage() {
                   View your Jobs
                 </NavLink>
               </div>
+              */}
             </div>
             <div className="landing-hero_visual">
               <div className="landing-hero_icon_container">
@@ -159,6 +161,7 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+        {/* TEMP (holding page): hidden until launch
         <section className="landing-nomenclature">
           <div className="landing-nomenclature_icon_text">
             <div className="landing-nomenclature_icon">
@@ -177,6 +180,7 @@ export default function LandingPage() {
             View Nomenclature
           </button>
         </section>
+        */}
       </div>
     </main>
   );

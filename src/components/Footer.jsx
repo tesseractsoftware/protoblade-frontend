@@ -42,16 +42,20 @@ export default function Footer() {
             <div className="footer_links_group">
               <h3>Navigation</h3>
               <NavLink to="/">Home</NavLink>
+              {/* TEMP (holding page): hidden until launch
               <NavLink to="/nomenclature">Nomenclature</NavLink>
               <NavLink to="/design">Design</NavLink>
               <NavLink to="/jobs">Jobs</NavLink>
+              */}
             </div>
             <div className="footer_links_group">
               <h3>Company</h3>
               <NavLink to="/about">About Us</NavLink>
               <NavLink to="/contact">Contact Us</NavLink>
+              {/* TEMP (holding page): hidden until launch
               <NavLink to="/privacy-policy">Privacy Policy</NavLink>
               <NavLink to="/terms-of-service">Terms of Service</NavLink>
+              */}
             </div>
           </div>
         </div>

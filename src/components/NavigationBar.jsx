@@ -19,9 +19,11 @@ export default function NavigationBar() {
       </div>
       <div className="header_links">
         <NavLink to="/">Home</NavLink>
+        {/* TEMP (holding page): hidden until launch
         <NavLink to="/nomenclature">Nomenclature</NavLink>
         <NavLink to="/design">Design</NavLink>
         <NavLink to="/jobs">Jobs</NavLink>
+        */}
       </div>
     </nav>
   );
