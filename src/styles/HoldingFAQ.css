@@ -39,6 +39,12 @@
   color: var(--colour-text-primary);
 }
 
+.holding-faq_question_text {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
 .holding-faq_question::-webkit-details-marker {
   display: none;
 }

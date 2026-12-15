@@ -1,12 +1,90 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Protoblade</title>
+    <title>Protoblade | Open Source Turbomachinery and Meanline Design Platform</title>
+    <meta
+      name="description"
+      content="Protoblade is an open source platform that brings together existing turbomachinery design tools, through a web app that can drive multiple meanline design tools."
+    />
+    <link rel="canonical" href="https://protoblade.tesseractsoftware.co.uk/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#424ef5" />
+
+    <link rel="icon" type="image/png" href="/icon_300x300.png" />
+    <link rel="apple-touch-icon" href="/icon_300x300.png" />
+
+    <!-- Social sharing (LinkedIn, Discord, Slack, X etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Protoblade" />
+    <meta property="og:url" content="https://protoblade.tesseractsoftware.co.uk/" />
+    <meta property="og:title" content="Protoblade | Open Source Turbomachinery and Meanline Design Platform" />
+    <meta
+      property="og:description"
+      content="Protoblade is an open source platform that brings together existing turbomachinery design tools, through a web app that can drive multiple meanline design tools."
+    />
+    <meta property="og:image" content="https://protoblade.tesseractsoftware.co.uk/icon_300x300.png" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Protoblade | Open Source Turbomachinery and Meanline Design Platform" />
+    <meta
+      name="twitter:description"
+      content="Protoblade is an open source platform that brings together existing turbomachinery design tools, through a web app that can drive multiple meanline design tools."
+    />
+    <meta name="twitter:image" content="https://protoblade.tesseractsoftware.co.uk/icon_300x300.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://protoblade.tesseractsoftware.co.uk/#website",
+            "url": "https://protoblade.tesseractsoftware.co.uk/",
+            "name": "Protoblade",
+            "inLanguage": "en-GB",
+            "publisher": { "@id": "https://www.tesseractsoftware.co.uk/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://www.tesseractsoftware.co.uk/#organization",
+            "name": "Tesseract Software",
+            "url": "https://www.tesseractsoftware.co.uk",
+            "logo": "https://protoblade.tesseractsoftware.co.uk/icon_300x300.png",
+            "sameAs": [
+              "https://www.linkedin.com/company/tesseract-software-limited/",
+              "https://github.com/tesseractsoftware"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Protoblade",
+            "url": "https://protoblade.tesseractsoftware.co.uk/",
+            "applicationCategory": "DesignApplication",
+            "applicationSubCategory": "Turbomachinery meanline design",
+            "operatingSystem": "Any (web browser)",
+            "description": "Protoblade is an open source platform that brings together existing turbomachinery design tools.",
+            "keywords": "open source turbomachinery, open source meanline, meanline design, turbomachinery design, blade design, turbigen, CFD, CAD",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+            "author": [
+              { "@type": "Person", "name": "John Otter", "sameAs": "https://scholar.google.com/citations?user=lCyCpVYAAAAJ" },
+              { "@type": "Person", "name": "Azaan Jajja" }
+            ],
+            "publisher": { "@id": "https://www.tesseractsoftware.co.uk/#organization" },
+            "sameAs": [
+              "https://github.com/tesseractsoftware/protoblade-frontend",
+              "https://github.com/tesseractsoftware/protoblade_cad"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!--faq-schema-->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
