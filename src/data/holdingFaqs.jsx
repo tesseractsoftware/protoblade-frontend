@@ -88,12 +88,19 @@ export const faqs = [
     question: "Can I contribute to the development of Protoblade?",
     answer: (
       <p>
-        Yes! You can find the repositories at{" "}
-        <ExternalLink href="https://github.com/tesseractsoftware/protoblade-frontend" />{" "}
-        and{" "}
+        Yes! You can find the CAD repository at{" "}
         <ExternalLink href="https://github.com/tesseractsoftware/protoblade_cad" />
         , and you can join our Discord server at{" "}
         <ExternalLink href="https://discord.gg/QEgWEDrM5" />.
+      </p>
+    ),
+  },
+  {
+    question: "Can I run Protoblade locally?",
+    answer: (
+      <p>
+      That will be possible once the tool has launched; currently the process for
+          launching is reserved for collaborators only.
       </p>
     ),
   },

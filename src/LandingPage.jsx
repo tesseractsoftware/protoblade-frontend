@@ -52,16 +52,7 @@ export default function LandingPage() {
                   rel="noopener noreferrer"
                 >
                   <FiMail aria-hidden="true" />
-                  Join the mailing list
-                </a>
-                <a
-                  href="https://github.com/tesseractsoftware/protoblade-frontend"
-                  className="secondary_button"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FiGithub aria-hidden="true" />
-                  View on GitHub
+                  Get Updates
                 </a>
                 <a
                   href="https://discord.gg/QEgWEDrM5"
