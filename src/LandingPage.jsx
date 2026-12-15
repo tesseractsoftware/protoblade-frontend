@@ -37,7 +37,7 @@ export default function LandingPage() {
               </h1>
               <p className="landing-hero_description">
                 Protoblade keeps your design inputs in one place and drives meanline
-                tools for you. Design your machine, submit it and retrieve 1D metrics
+                tools for you. Design your machine, submit it and retrieve 1D metrics,
                 geometric plots and 3D CFD ready CAD with no setup or programming knowledge required.
               </p>
               {/* TEMP (holding page): until launch, the primary action is the
