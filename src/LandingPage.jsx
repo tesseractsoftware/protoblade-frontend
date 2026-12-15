@@ -23,7 +23,7 @@ export default function LandingPage() {
         <section className="landing-hero">
           <div className="landing-hero_content">
             <div className="landing-hero_text">
-              <p className="landing-hero_label">Protoblade Design Platform</p>
+              <p className="landing-hero_label">Protoblade: Open Source Turbomachinery Design Platform</p>
               <h1 className="landing-hero_title">
                 Go from <span className="">conceptual machine design</span> <br /> to
                 3D geometry, faster.
