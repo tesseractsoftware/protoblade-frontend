@@ -17,6 +17,7 @@ import {
 } from "react-icons/fi";
 import { VscSendToRemoteAgent } from "react-icons/vsc";
 import { LuBookText } from "react-icons/lu";
+import { FaDiscord } from "react-icons/fa";
 
 export default function LandingPage() {
   return (
@@ -61,6 +62,15 @@ export default function LandingPage() {
                 >
                   <FiGithub aria-hidden="true" />
                   View on GitHub
+                </a>
+                <a
+                  href="https://discord.gg/QEgWEDrM5"
+                  className="secondary_button"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaDiscord aria-hidden="true" />
+                  Join our Discord
                 </a>
               </div>
               {/* TEMP (holding page): hidden until launch
