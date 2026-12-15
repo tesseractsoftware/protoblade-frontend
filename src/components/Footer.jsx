@@ -50,7 +50,9 @@ export default function Footer() {
             </div>
             <div className="footer_links_group">
               <h3>Company</h3>
+              {/* TEMP (holding page): hidden until launch
               <NavLink to="/about">About Us</NavLink>
+              */}
               <NavLink to="/contact">Contact Us</NavLink>
               {/* TEMP (holding page): hidden until launch
               <NavLink to="/privacy-policy">Privacy Policy</NavLink>
