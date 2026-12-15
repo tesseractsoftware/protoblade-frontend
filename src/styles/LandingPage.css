@@ -56,11 +56,16 @@
 .landing-hero_actions {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
 .primary_button,
 .secondary_button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
   padding: 0.85rem 1.3rem;
   border-radius: var(--radius-pill);
   font-weight: 500;
@@ -70,6 +75,11 @@
     transform 0.2s ease,
     background-color 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+.primary_button svg,
+.secondary_button svg {
+  flex-shrink: 0;
 }
 
 .primary_button {
@@ -110,6 +120,55 @@
 .landing-hero_icon {
   font-size: 12rem;
   color: var(--colour-primary);
+}
+
+.landing-hero_text {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .landing-hero_content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 2.5rem;
+  }
+
+  .landing-hero_visual {
+    align-self: center;
+  }
+
+  .landing-hero_icon_container {
+    width: 220px;
+    height: 220px;
+  }
+
+  .landing-hero_icon {
+    font-size: 8rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .landing {
+    padding: 2rem 0;
+  }
+
+  .landing-hero {
+    padding: 0 4%;
+  }
+
+  .landing-hero_content {
+    padding: 1.75rem;
+  }
+
+  .landing-hero_icon_container {
+    width: 160px;
+    height: 160px;
+  }
+
+  .landing-hero_icon {
+    font-size: 6rem;
+  }
 }
 
 .landing-info_section {

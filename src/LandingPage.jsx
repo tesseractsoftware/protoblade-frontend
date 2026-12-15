@@ -7,7 +7,10 @@ import { NavLink } from "react-router-dom";
 
 import { TbCarFan, TbChartBar, TbServer } from "react-icons/tb";
 import {
+  FiArrowRight, // for the "Launch Protoblade" button (commented out)
   FiDatabase,
+  FiGithub,
+  FiMail,
   FiPlusCircle,
   FiSave,
   FiUploadCloud,
@@ -33,6 +36,33 @@ export default function LandingPage() {
                 tools for you. Design your machine, submit it and retrieve 1D metrics
                 and geometric plots, with no setup or programming knowledge required.
               </p>
+              {/* TEMP (holding page): until launch, the primary action is the
+                  mailing list. At launch, swap in the "Launch Protoblade" button
+                  below as the primary and make the mailing list secondary. */}
+              <div className="landing-hero_actions">
+                {/* <NavLink to="/design" className="primary_button">
+                  Launch Protoblade
+                  <FiArrowRight aria-hidden="true" />
+                </NavLink> */}
+                <a
+                  href="https://buttondown.com/protoblade"
+                  className="primary_button"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FiMail aria-hidden="true" />
+                  Join the mailing list
+                </a>
+                <a
+                  href="https://github.com/tesseractsoftware/protoblade-frontend"
+                  className="secondary_button"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FiGithub aria-hidden="true" />
+                  View on GitHub
+                </a>
+              </div>
               {/* TEMP (holding page): hidden until launch
               <div className="landing-hero_actions">
                 <NavLink to="/design" className="primary_button">
