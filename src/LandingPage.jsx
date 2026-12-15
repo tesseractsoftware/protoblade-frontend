@@ -25,14 +25,13 @@ export default function LandingPage() {
             <div className="landing-hero_text">
               <p className="landing-hero_label">Protoblade Design Platform</p>
               <h1 className="landing-hero_title">
-                Go from <span className="">blade design</span> <br /> to
-                computed results, faster.
+                Go from <span className="">conceptual machine design</span> <br /> to
+                3D geometry, faster.
               </h1>
               <p className="landing-hero_description">
-                Protoblade keeps your design inputs in one place and handles the
-                workflow so you don't have to. Set up your inputs, submit your
-                design, and retreive 1D metrics and geometric plots, without any
-                of the complicated calculations.
+                Protoblade keeps your design inputs in one place and drives meanline
+                tools for you. Design your machine, submit it and retrieve 1D metrics
+                and geometric plots, with no setup or programming knowledge required.
               </p>
               {/* TEMP (holding page): hidden until launch
               <div className="landing-hero_actions">
