@@ -86,8 +86,8 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
-        <BuiltOnTurbigen />
         <HowItWorks />
+        <BuiltOnTurbigen />
         <Team />
         {/*<section className="landing-info_section">*/}
         {/*  <div className="landing-info_heading">*/}
