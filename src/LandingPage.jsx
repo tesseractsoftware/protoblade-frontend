@@ -1,6 +1,7 @@
 import "./styles/LandingPage.css";
 
 import NavigationBar from "./components/NavigationBar";
+import HoldingFAQ from "./components/HoldingFAQ"; // TEMP (holding page)
 
 import { NavLink } from "react-router-dom";
 
@@ -106,6 +107,7 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+        {/* TEMP (holding page): hidden until launch
         <section className="landing-info_section">
           <div className="landing-info_heading">
             <span className="landing-info_label">Under the Hood</span>
@@ -161,6 +163,9 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+        */}
+        {/* TEMP (holding page): FAQ, remove when MVP launches */}
+        <HoldingFAQ />
         {/* TEMP (holding page): hidden until launch
         <section className="landing-nomenclature">
           <div className="landing-nomenclature_icon_text">
