@@ -53,7 +53,7 @@ export default function Footer() {
               {/* TEMP (holding page): hidden until launch
               <NavLink to="/about">About Us</NavLink>
               */}
-              <NavLink to="/contact">Contact Us</NavLink>
+              <a href="mailto:support@tesseractsoftware.co.uk">Contact Us</a>
               {/* TEMP (holding page): hidden until launch
               <NavLink to="/privacy-policy">Privacy Policy</NavLink>
               <NavLink to="/terms-of-service">Terms of Service</NavLink>
