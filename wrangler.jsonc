@@ -1,0 +1,19 @@
+// Cloudflare Workers deployment (static assets only, no server code).
+// Cloudflare builds with `npm run build` and serves the contents of ./dist.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "protoblade",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Landing page only for now: unknown paths return 404 rather than the app.
+    // Switch to "single-page-application" when the Design/Jobs pages go live.
+    "not_found_handling": "none"
+  },
+  // Served on the custom domain; Cloudflare's workers.dev URL is turned off.
+  "routes": [
+    { "pattern": "protoblade.tesseractsoftware.co.uk", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}

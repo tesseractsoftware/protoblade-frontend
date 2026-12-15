@@ -142,6 +142,27 @@ Then open [http://localhost:8080](http://localhost:8080).
 
 `scripts/build_docker_image.sh` builds a tagged image and saves it as a tarball for deployment.
 
+### Deploy to Cloudflare
+
+The public site is served by [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static files from `dist/`. The configuration is in `wrangler.jsonc`, and response headers are in `public/_headers`.
+
+Cloudflare builds and deploys automatically from GitHub (Workers Builds):
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+To deploy by hand from your own machine:
+
+```bash
+npx wrangler login
+```
+
+```bash
+npm run deploy
+```
+
+Only the landing page is served for now, and other paths return 404. When the Design and Jobs pages go live, set `assets.not_found_handling` to `"single-page-application"` in `wrangler.jsonc` and set `VITE_API_BASE_URL` as a build variable in Cloudflare.
+
 ### How designs are stored
 
 The frontend uses the backend's design endpoints:
