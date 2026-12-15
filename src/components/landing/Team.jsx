@@ -46,7 +46,7 @@ export default function Team() {
           <div>
             <h3>Azaan Jajja</h3>
             <p className="landing-team_role">Frontend and user interface</p>
-            <p>Azaan Jajja developed the frontend and user interface.</p>
+            <p>Azaan Jajja (a Computer Science student at Royal Holloway, University of London) developed the frontend and user interface.</p>
           </div>
         </article>
       </div>

@@ -15,7 +15,7 @@ const steps = [
   {
     icon: TbChartBar,
     title: "Results and CAD",
-    text: "Results are relayed in graphical form, including velocity triangles, endwall geometry, blade geometry and fluid properties for each row. CAD geometries for CFD and FEA analysis can be downloaded.",
+    text: "Results are relayed in graphical form, including velocity triangles, endwall geometry, blade geometry and fluid properties for each row. CAD geometries for further CFD and FEA analysis can be downloaded.",
   },
 ];
 
