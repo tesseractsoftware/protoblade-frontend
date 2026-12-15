@@ -72,8 +72,8 @@ const faqs = [
         </p>
         <p>
           The results are then relayed to the user in graphical form. For a
-          typical meanline design, this would include endwalls, [blade
-          geometry?] and gas properties at each row.
+          typical meanline design, this would include velocity triangles, endwall geometry,
+            blade geometry and fluids properties for each row.
         </p>
         <p>
           If the selected tool supports it, a full 3D CFD solution can be run,
