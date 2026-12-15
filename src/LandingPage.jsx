@@ -2,6 +2,9 @@ import "./styles/LandingPage.css";
 
 import NavigationBar from "./components/NavigationBar";
 import HoldingFAQ from "./components/HoldingFAQ"; // TEMP (holding page)
+import BuiltOnTurbigen from "./components/landing/BuiltOnTurbigen";
+import HowItWorks from "./components/landing/HowItWorks";
+import Team from "./components/landing/Team";
 
 import { NavLink } from "react-router-dom";
 
@@ -83,6 +86,9 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+        <BuiltOnTurbigen />
+        <HowItWorks />
+        <Team />
         {/*<section className="landing-info_section">*/}
         {/*  <div className="landing-info_heading">*/}
         {/*    <span className="landing-info_label">Simple process</span>*/}
