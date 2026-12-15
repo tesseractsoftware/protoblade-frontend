@@ -1,6 +1,7 @@
 import "./styles/LandingPage.css";
 
 import NavigationBar from "./components/NavigationBar";
+import HoldingFAQ from "./components/HoldingFAQ"; // TEMP (holding page)
 
 import { NavLink } from "react-router-dom";
 
@@ -22,17 +23,17 @@ export default function LandingPage() {
         <section className="landing-hero">
           <div className="landing-hero_content">
             <div className="landing-hero_text">
-              <p className="landing-hero_label">Protoblade Design Platform</p>
+              <p className="landing-hero_label">Protoblade: Open Source Turbomachinery Design Platform</p>
               <h1 className="landing-hero_title">
-                Go from <span className="">blade design</span> <br /> to
-                computed results, faster.
+                Go from <span className="">conceptual machine design</span> <br /> to
+                3D geometry, faster.
               </h1>
               <p className="landing-hero_description">
-                Protoblade keeps your design inputs in one place and handles the
-                workflow so you don't have to. Set up your inputs, submit your
-                design, and retreive 1D metrics and geometric plots, without any
-                of the complicated calculations.
+                Protoblade keeps your design inputs in one place and drives meanline
+                tools for you. Design your machine, submit it and retrieve 1D metrics
+                and geometric plots, with no setup or programming knowledge required.
               </p>
+              {/* TEMP (holding page): hidden until launch
               <div className="landing-hero_actions">
                 <NavLink to="/design" className="primary_button">
                   Start Designing
@@ -42,6 +43,7 @@ export default function LandingPage() {
                   View your Jobs
                 </NavLink>
               </div>
+              */}
             </div>
             <div className="landing-hero_visual">
               <div className="landing-hero_icon_container">
@@ -50,60 +52,61 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
-        <section className="landing-info_section">
-          <div className="landing-info_heading">
-            <span className="landing-info_label">Simple process</span>
-            <h2 className="landing-info_title">How it works</h2>
-            <p className="landing-info_text">
-              Create, save, submit, and review your design in a clear
-              step-by-step flow.
-            </p>
-          </div>
-          <div className="landing-info_cards">
-            <div className="landing-info_card">
-              <div className="landing-info_card_icon">
-                <FiPlusCircle />
-              </div>
-              <h2>Create</h2>
-              <p>
-                Start a new design and work through inputs step by step.
-                Protoblade helps you move from an idea to a complete blade
-                design.
-              </p>
-            </div>
-            <div className="landing-info_card">
-              <div className="landing-info_card_icon">
-                <FiDatabase />
-              </div>
-              <h2>Save</h2>
-              <p>
-                Haven't finished everything in one go? Don't worry, your design
-                can be saved so you can return later and continue where you left
-                off.
-              </p>
-            </div>
-            <div className="landing-info_card">
-              <div className="landing-info_card_icon">
-                <FiUploadCloud />
-              </div>
-              <h2>Submit</h2>
-              <p>
-                When the design is ready, click submit. Protoblade will handle
-                all of the calculations and prepare the results for you .
-              </p>
-            </div>
-            <div className="landing-info_card">
-              <div className="landing-info_card_icon">
-                <TbChartBar />
-              </div>
-              <h2>Review</h2>
-              <p>
-                Track job status and explore computed metrics and blade geometry
-                outputs when processing is complete
-              </p>
-            </div>
-          </div>
-        </section>
+        {/*<section className="landing-info_section">*/}
+        {/*  <div className="landing-info_heading">*/}
+        {/*    <span className="landing-info_label">Simple process</span>*/}
+        {/*    <h2 className="landing-info_title">How it works</h2>*/}
+        {/*    <p className="landing-info_text">*/}
+        {/*      Create, save, submit, and review your design in a clear*/}
+        {/*      step-by-step flow.*/}
+        {/*    </p>*/}
+        {/*  </div>*/}
+        {/*  <div className="landing-info_cards">*/}
+        {/*    <div className="landing-info_card">*/}
+        {/*      <div className="landing-info_card_icon">*/}
+        {/*        <FiPlusCircle />*/}
+        {/*      </div>*/}
+        {/*      <h2>Create</h2>*/}
+        {/*      <p>*/}
+        {/*        Start a new design and work through inputs step by step.*/}
+        {/*        Protoblade helps you move from an idea to a complete blade*/}
+        {/*        design.*/}
+        {/*      </p>*/}
+        {/*    </div>*/}
+        {/*    <div className="landing-info_card">*/}
+        {/*      <div className="landing-info_card_icon">*/}
+        {/*        <FiDatabase />*/}
+        {/*      </div>*/}
+        {/*      <h2>Save</h2>*/}
+        {/*      <p>*/}
+        {/*        Haven't finished everything in one go? Don't worry, your design*/}
+        {/*        can be saved so you can return later and continue where you left*/}
+        {/*        off.*/}
+        {/*      </p>*/}
+        {/*    </div>*/}
+        {/*    <div className="landing-info_card">*/}
+        {/*      <div className="landing-info_card_icon">*/}
+        {/*        <FiUploadCloud />*/}
+        {/*      </div>*/}
+        {/*      <h2>Submit</h2>*/}
+        {/*      <p>*/}
+        {/*        When the design is ready, click submit. Protoblade will handle*/}
+        {/*        all of the calculations and prepare the results for you .*/}
+        {/*      </p>*/}
+        {/*    </div>*/}
+        {/*    <div className="landing-info_card">*/}
+        {/*      <div className="landing-info_card_icon">*/}
+        {/*        <TbChartBar />*/}
+        {/*      </div>*/}
+        {/*      <h2>Review</h2>*/}
+        {/*      <p>*/}
+        {/*        Track job status and explore computed metrics and blade geometry*/}
+        {/*        outputs when processing is complete*/}
+        {/*      </p>*/}
+        {/*    </div>*/}
+        {/*  </div>*/}
+        {/*</section>*/}
+        {/* TEMP (holding page): hidden until launch
         <section className="landing-info_section">
           <div className="landing-info_heading">
             <span className="landing-info_label">Under the Hood</span>
@@ -159,6 +162,10 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+        */}
+        {/* TEMP (holding page): FAQ, remove when MVP launches */}
+        <HoldingFAQ />
+        {/* TEMP (holding page): hidden until launch
         <section className="landing-nomenclature">
           <div className="landing-nomenclature_icon_text">
             <div className="landing-nomenclature_icon">
@@ -177,6 +184,7 @@ export default function LandingPage() {
             View Nomenclature
           </button>
         </section>
+        */}
       </div>
     </main>
   );
