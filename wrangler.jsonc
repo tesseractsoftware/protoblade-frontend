@@ -1,0 +1,9 @@
+// Cloudflare Pages project settings. When this file is present, Cloudflare
+// uses it instead of the dashboard for these settings.
+// Build command (set in the dashboard): npm run build
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "protoblade",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-01"
+}
