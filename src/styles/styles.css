@@ -327,6 +327,23 @@ footer a:hover {
   cursor: pointer;
 }
 
+@media (max-width: 800px) {
+  .footer_main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+  }
+
+  .footer_links {
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .footer_other {
+    gap: 1rem;
+  }
+}
+
 .footer_bottom {
   padding: 1rem;
   border-top: 1px solid var(--colour-bg-white-transparent);

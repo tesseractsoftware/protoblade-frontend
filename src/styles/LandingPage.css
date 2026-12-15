@@ -172,7 +172,7 @@
 }
 
 .landing-info_section {
-  margin: 3.5rem 3rem 3.5rem 3rem;
+  margin: 3.5rem 6%;
 }
 
 .landing-info_heading {
@@ -316,3 +316,181 @@
 }
 
 
+
+/* Built on turbigen (credibility band under the hero) */
+
+.landing-trust {
+  margin: 2.5rem 6% 0;
+  padding: 2rem 2.5rem;
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+  border-radius: var(--radius-card);
+  background-color: var(--colour-bg-soft-blue);
+  border: 1px solid var(--colour-bg-blue);
+}
+
+.landing-trust_icon {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--colour-bg-surface);
+  color: var(--colour-primary);
+  font-size: 1.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.landing-trust_label {
+  margin: 0 0 0.5rem;
+  color: var(--colour-text-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+}
+
+.landing-trust_statement {
+  margin: 0 0 0.75rem;
+  color: var(--colour-text-primary);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.landing-trust_detail {
+  margin: 0;
+  max-width: 820px;
+  color: var(--colour-text-muted);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.landing-trust a,
+.landing-team a {
+  color: var(--colour-primary);
+}
+
+.landing-trust a:hover,
+.landing-team a:hover {
+  color: var(--colour-primary-hover);
+}
+
+/* How it works (three steps) */
+
+.landing-steps {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-step_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.landing-step_number {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--colour-primary-light, var(--colour-bg-blue));
+  color: var(--colour-primary);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-step h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+/* Who built Protoblade */
+
+.landing-team {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1rem;
+}
+
+.landing-team_card {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 2rem;
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-card);
+  background-color: var(--colour-bg-surface);
+}
+
+.landing-team_avatar {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--colour-primary);
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-team_card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.landing-team_role {
+  margin: 0 0 0.75rem;
+  color: var(--colour-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.landing-team_card p:not(.landing-team_role) {
+  margin: 0;
+  color: var(--colour-text-muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  font-weight: 300;
+}
+
+@media (max-width: 900px) {
+  .landing-info_section {
+    margin: 3rem 6%;
+  }
+
+  .landing-info_cards,
+  .landing-steps,
+  .landing-team {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .landing-trust {
+    margin: 2rem 4% 0;
+    padding: 1.5rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .landing-info_section {
+    margin: 2.5rem 4%;
+  }
+
+  .landing-team_card {
+    padding: 1.5rem;
+  }
+}
