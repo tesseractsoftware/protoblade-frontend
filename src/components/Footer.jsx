@@ -1,4 +1,4 @@
-import { FaArrowUp, FaLinkedin } from "react-icons/fa";
+import { FaArrowUp, FaDiscord, FaLinkedin } from "react-icons/fa";
 import { IoLogoGithub } from "react-icons/io";
 import { MdMail } from "react-icons/md";
 import { Link, NavLink } from "react-router-dom";
@@ -69,14 +69,32 @@ export default function Footer() {
             <a
               href="https://www.linkedin.com/company/tesseract-software-limited/"
               target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Tesseract Software on LinkedIn"
             >
               <FaLinkedin />
             </a>
-            <a href="mailto:support@tesseractsoftware.co.uk">
+            <a
+              href="mailto:support@tesseractsoftware.co.uk"
+              aria-label="Email support"
+            >
               <MdMail />
             </a>
-            <a href="https://github.com/tesseractsoftware" target="_blank">
+            <a
+              href="https://github.com/tesseractsoftware"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Tesseract Software on GitHub"
+            >
               <IoLogoGithub />
+            </a>
+            <a
+              href="https://discord.gg/QEgWEDrM5"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Protoblade Discord server"
+            >
+              <FaDiscord />
             </a>
           </div>
         </div>
