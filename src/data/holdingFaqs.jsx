@@ -1,7 +1,8 @@
 /* eslint-disable react-refresh/only-export-components -- data module, not hot-reloaded */
 // TEMP (holding page): FAQ content for src/components/HoldingFAQ.jsx.
-// "How it works", "Built on turbigen" and "Who built Protoblade" are visible
-// sections on the landing page (src/components/landing/), not FAQs.
+// "How it works" and "Who built Protoblade" are visible sections on the
+// landing page (src/components/landing/), not FAQs. turbigen is covered both
+// here and in the "Built on turbigen" section, on purpose.
 // Also used by src/entry-server.jsx to build the FAQPage structured data.
 
 function ExternalLink({ href, children }) {
@@ -92,6 +93,24 @@ export const faqs = [
         <p>
           It is built into the Protoblade web platform but can also be used
           offline.
+        </p>
+      </>
+    ),
+  },
+  {
+    question: "Which meanline solvers does Protoblade support?",
+    answer: (
+      <>
+        <p>
+          Protoblade is currently compatible with turbigen. It is an open
+          source, solver-agnostic turbomachinery design and automated
+          computational fluid dynamics (CFD) framework, created by James Brind
+          at the University of Cambridge's Whittle Laboratory.
+        </p>
+        <p>
+          There are plans to expand this to other meanline tools. If you have
+          one that you wish to include, please{" "}
+          <a href="mailto:support@tesseractsoftware.co.uk">get in touch</a>.
         </p>
       </>
     ),
