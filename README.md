@@ -5,29 +5,41 @@
 <h1 align="center">Protoblade</h1>
 
 <p align="center">
-  An open source platform that brings together existing turbomachinery design tools.
+  <strong>Open source turbomachinery design platform.</strong><br />
+  Go from conceptual machine design to 3D geometry, faster.
 </p>
 
 <p align="center">
   <a href="https://protoblade.tesseractsoftware.co.uk">Website</a> ·
+  <a href="https://buttondown.com/protoblade">Get updates</a> ·
   <a href="https://discord.gg/QEgWEDrM5">Discord</a> ·
-  <a href="https://buttondown.com/protoblade">Mailing list</a> ·
   <a href="https://github.com/tesseractsoftware/protoblade_cad">protoblade_cad</a>
 </p>
 
 ---
 
+Protoblade keeps your design inputs in one place and drives meanline tools for you. Design your machine, submit it and retrieve 1D metrics, geometric plots and 3D CFD ready CAD, with no setup or programming knowledge required.
+
+> **Built on turbigen.** Protoblade is built on turbigen, developed by James Brind at the University of Cambridge's Whittle Laboratory, and was created by a former Whittle Laboratory researcher.
+
 This repository contains the **Protoblade web frontend**: the user interface used to design a turbomachine, submit it for calculation and view the results.
 
+- [How it works](#how-it-works)
 - [What is Protoblade?](#what-is-protoblade)
 - [Who is Protoblade for?](#who-is-protoblade-for)
-- [How does Protoblade work?](#how-does-protoblade-work)
-- [Which meanline solvers does Protoblade support?](#which-meanline-solvers-does-protoblade-support)
-- [What else can Protoblade do?](#what-else-can-protoblade-do)
+- [Supported meanline tools](#supported-meanline-tools)
+- [CAD generation](#cad-generation)
+- [Can I run Protoblade locally?](#can-i-run-protoblade-locally)
 - [Contributing](#contributing)
-- [Who built Protoblade?](#who-built-protoblade)
-- [Mailing list](#mailing-list)
+- [Who built Protoblade](#who-built-protoblade)
+- [Get updates](#get-updates)
 - [Development](#development)
+
+## How it works
+
+1. **Design.** Design a turbomachine in Protoblade's web user interface. It requires no programming knowledge and can run on any machine with a web browser.
+2. **Submit.** Once you're happy with a design, submit it to the Protoblade servers, where the meanline calculation is run. If the selected tool supports it, a full 3D CFD solution can be run too.
+3. **Results and CAD.** Results are relayed in graphical form, including velocity triangles, endwall geometry, blade geometry and fluid properties for each row. CAD geometries for further CFD and FEA analysis can be downloaded.
 
 ## What is Protoblade?
 
@@ -44,47 +56,36 @@ Existing open source tools require some degree of setup or language-specific kno
 
 Protoblade aims to be a springboard into more advanced design tools and simulation. All designs can be exported to CAD, and configurations for meanline tools can be exported, so work started in Protoblade can be carried on in other tools.
 
-## How does Protoblade work?
-
-Protoblade consists of a web user interface that allows users to design a turbomachine. Once a user is happy with a design, it can be submitted to the Protoblade servers, where the meanline calculation is run.
-
-The results are then relayed to the user in graphical form. For a typical meanline design, this would include velocity triangles, endwall geometry, blade geometry and fluids properties for each row.
-
-If the selected tool supports it, a full 3D CFD solution can be run, with the resultant 1D performance displayed to the user. For each design, CAD geometries for CFD and FEA analysis can be downloaded.
-
-For users working with proprietary designs, Protoblade can be run on their own hardware, as it is open source.
-
-## Which meanline solvers does Protoblade support?
+## Supported meanline tools
 
 Protoblade is currently compatible with turbigen. It is an open source, solver-agnostic turbomachinery design and automated computational fluid dynamics (CFD) framework, created by James Brind at the University of Cambridge's Whittle Laboratory.
 
-There are plans to expand this to other meanline tools. If you have one that you wish to include, please get in touch.
+There are plans to expand Protoblade to other meanline tools. If you have one that you wish to include, please [get in touch](mailto:support@tesseractsoftware.co.uk).
 
-## What else can Protoblade do?
+## CAD generation
 
 Protoblade also features a CAD generation tool: [protoblade_cad](https://github.com/tesseractsoftware/protoblade_cad). This tool can automatically create CFD ready CAD models from a blade definition.
 It is built into the Protoblade web platform but can also be used offline.
 
+## Can I run Protoblade locally?
+
+That will be possible once the tool has launched; currently the process for launching is reserved for collaborators only.
+
 ## Contributing
 
-Yes! You can find the repositories at:
+Yes! You can find the CAD repository at [tesseractsoftware/protoblade_cad](https://github.com/tesseractsoftware/protoblade_cad), and you can join our [Discord server](https://discord.gg/QEgWEDrM5).
 
-- [tesseractsoftware/protoblade-frontend](https://github.com/tesseractsoftware/protoblade-frontend) (this repository)
-- [tesseractsoftware/protoblade_cad](https://github.com/tesseractsoftware/protoblade_cad)
+Issues and pull requests on this repository are also welcome. Please make sure `npm run lint` and `npm run build` pass before opening a pull request, as CI runs both.
 
-and you can join our [Discord server](https://discord.gg/QEgWEDrM5).
+## Who built Protoblade
 
-Issues and pull requests are welcome. Please make sure `npm run lint` and `npm run build` pass before opening a pull request, as CI runs both.
+**John Otter**, creator: Director and Principal Engineer at [Tesseract Software](https://www.tesseractsoftware.co.uk). John is an aerodynamicist turned software engineer, who has worked in turbomachinery in both academia and industry. You can find his publications on [Google Scholar](https://scholar.google.com/citations?user=lCyCpVYAAAAJ).
 
-## Who built Protoblade?
+**Azaan Jajja**, frontend and user interface: Azaan Jajja (a Computer Science student at Royal Holloway, University of London) developed the frontend and user interface.
 
-The Protoblade project was created by John Otter, Director and Principal Engineer at [Tesseract Software](https://www.tesseractsoftware.co.uk). John is an aerodynamicist turned software engineer, who has worked in turbomachinery in both academia and industry. You can find his publications on [Google Scholar](https://scholar.google.com/citations?user=lCyCpVYAAAAJ).
+## Get updates
 
-Azaan Jajja developed the frontend and user interface.
-
-## Mailing list
-
-Yes! You can subscribe at [buttondown.com/protoblade](https://buttondown.com/protoblade) to get updates on new features and releases.
+You can subscribe at [buttondown.com/protoblade](https://buttondown.com/protoblade) to get updates on new features and releases.
 
 ---
 
@@ -95,7 +96,7 @@ The frontend is a [React](https://react.dev) + [Vite](https://vite.dev) app. It 
 ### Requirements
 
 - Node.js 20 or later
-- A running Protoblade backend (default `http://localhost:8000`)
+- A running Protoblade backend (default `http://localhost:8000`) for the Design and Jobs pages. The backend isn't public yet; access is currently for collaborators only. The landing page runs without it.
 
 ### Quick start
 
@@ -189,6 +190,7 @@ src/
   Jobs.jsx            Submitted jobs list
   JobDetails.jsx      Results for a single job
   components/         Shared UI components
+    landing/          Landing page sections (How it works, Built on turbigen, team)
   api/                Backend API clients
   storage/            localStorage helpers
   data/               Templates, labels and static data

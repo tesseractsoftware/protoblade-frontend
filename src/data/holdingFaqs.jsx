@@ -1,5 +1,8 @@
 /* eslint-disable react-refresh/only-export-components -- data module, not hot-reloaded */
 // TEMP (holding page): FAQ content for src/components/HoldingFAQ.jsx.
+// "How it works" and "Who built Protoblade" are visible sections on the
+// landing page (src/components/landing/), not FAQs. turbigen is covered both
+// here and in the "Built on turbigen" section, on purpose.
 // Also used by src/entry-server.jsx to build the FAQPage structured data.
 
 function ExternalLink({ href, children }) {
@@ -58,42 +61,22 @@ export const faqs = [
     ),
   },
   {
-    question: "How does Protoblade work?",
-    answer: (
-      <>
-        <p>
-          Protoblade consists of a web user interface that allows users to
-          design a turbomachine. Once a user is happy with a design, it can be
-          submitted to the Protoblade servers, where the meanline calculation is
-          run.
-        </p>
-        <p>
-          The results are then relayed to the user in graphical form. For a
-          typical meanline design, this would include velocity triangles, endwall geometry,
-            blade geometry and fluids properties for each row.
-        </p>
-        <p>
-          If the selected tool supports it, a full 3D CFD solution can be run,
-          with the resultant 1D performance displayed to the user. For each
-          design, CAD geometries for CFD and FEA analysis can be downloaded.
-        </p>
-        <p>
-          For users working with proprietary designs, Protoblade can be run on
-          their own hardware, as it is open source.
-        </p>
-      </>
-    ),
-  },
-  {
     question: "Can I contribute to the development of Protoblade?",
     answer: (
       <p>
-        Yes! You can find the repositories at{" "}
-        <ExternalLink href="https://github.com/tesseractsoftware/protoblade-frontend" />{" "}
-        and{" "}
+        Yes! You can find the CAD repository at{" "}
         <ExternalLink href="https://github.com/tesseractsoftware/protoblade_cad" />
         , and you can join our Discord server at{" "}
         <ExternalLink href="https://discord.gg/QEgWEDrM5" />.
+      </p>
+    ),
+  },
+  {
+    question: "Can I run Protoblade locally?",
+    answer: (
+      <p>
+      That will be possible once the tool has launched; currently the process for
+          launching is reserved for collaborators only.
       </p>
     ),
   },
@@ -126,26 +109,9 @@ export const faqs = [
         </p>
         <p>
           There are plans to expand this to other meanline tools. If you have
-          one that you wish to include, please get in touch.
+          one that you wish to include, please{" "}
+          <a href="mailto:support@tesseractsoftware.co.uk">get in touch</a>.
         </p>
-      </>
-    ),
-  },
-  {
-    question: "Who built Protoblade?",
-    answer: (
-      <>
-        <p>
-          The Protoblade project was created by John Otter, Director and
-          Principal Engineer at Tesseract Software. John is an aerodynamicist
-          turned software engineer, who has worked in turbomachinery in both
-          academia and industry. You can find his publications on{" "}
-          <ExternalLink href="https://scholar.google.com/citations?user=lCyCpVYAAAAJ">
-            Google Scholar
-          </ExternalLink>
-          .
-        </p>
-        <p>Azaan Jajja developed the frontend and user interface.</p>
       </>
     ),
   },

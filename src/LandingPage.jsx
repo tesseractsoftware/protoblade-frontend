@@ -2,18 +2,25 @@ import "./styles/LandingPage.css";
 
 import NavigationBar from "./components/NavigationBar";
 import HoldingFAQ from "./components/HoldingFAQ"; // TEMP (holding page)
+import BuiltOnTurbigen from "./components/landing/BuiltOnTurbigen";
+import HowItWorks from "./components/landing/HowItWorks";
+import Team from "./components/landing/Team";
 
 import { NavLink } from "react-router-dom";
 
 import { TbCarFan, TbChartBar, TbServer } from "react-icons/tb";
 import {
+  FiArrowRight, // for the "Launch Protoblade" button (commented out)
   FiDatabase,
+  FiGithub,
+  FiMail,
   FiPlusCircle,
   FiSave,
   FiUploadCloud,
 } from "react-icons/fi";
 import { VscSendToRemoteAgent } from "react-icons/vsc";
 import { LuBookText } from "react-icons/lu";
+import { FaDiscord } from "react-icons/fa";
 
 export default function LandingPage() {
   return (
@@ -30,9 +37,36 @@ export default function LandingPage() {
               </h1>
               <p className="landing-hero_description">
                 Protoblade keeps your design inputs in one place and drives meanline
-                tools for you. Design your machine, submit it and retrieve 1D metrics
-                and geometric plots, with no setup or programming knowledge required.
+                tools for you. Design your machine, submit it and retrieve 1D metrics,
+                geometric plots and 3D CFD ready CAD with no setup or programming knowledge required.
               </p>
+              {/* TEMP (holding page): until launch, the primary action is the
+                  mailing list. At launch, swap in the "Launch Protoblade" button
+                  below as the primary and make the mailing list secondary. */}
+              <div className="landing-hero_actions">
+                {/* <NavLink to="/design" className="primary_button">
+                  Launch Protoblade
+                  <FiArrowRight aria-hidden="true" />
+                </NavLink> */}
+                <a
+                  href="https://buttondown.com/protoblade"
+                  className="primary_button"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FiMail aria-hidden="true" />
+                  Get Updates
+                </a>
+                <a
+                  href="https://discord.gg/QEgWEDrM5"
+                  className="secondary_button"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaDiscord aria-hidden="true" />
+                  Join our Discord
+                </a>
+              </div>
               {/* TEMP (holding page): hidden until launch
               <div className="landing-hero_actions">
                 <NavLink to="/design" className="primary_button">
@@ -52,6 +86,9 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+        <HowItWorks />
+        <BuiltOnTurbigen />
+        <Team />
         {/*<section className="landing-info_section">*/}
         {/*  <div className="landing-info_heading">*/}
         {/*    <span className="landing-info_label">Simple process</span>*/}
